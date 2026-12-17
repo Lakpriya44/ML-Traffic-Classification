@@ -76,14 +76,18 @@ ML-Traffic-Classification/
 │   └── processed/                 cleaned train/test CSV files for every timeout and task
 ├── notebooks/
 │   ├── 01_dataset_inspection.ipynb
-│   └── 02_xgboost_model.ipynb
+│   ├── 02_xgboost_model.ipynb
+│   ├── 06a_random_forest.ipynb
+│   └── 06b_svm.ipynb
 ├── reports/
 │   ├── class_distributions.csv
 │   ├── dataset_audit_summary.csv
 │   ├── figures/                   Logistic Regression confusion matrices
 │   └── results/
 │       ├── logreg_*.csv, logistic_regression_*.csv    Logistic Regression results
-│       └── xgboost/                XGBoost results (figures, tables, model info)
+│       ├── xgboost/                XGBoost results (figures, tables, model info)
+│       ├── random_forest/          tuned Random Forest results
+│       └── svm/                    SVM results
 ├── src/
 │   ├── load_data.py               shared ARFF loader
 │   ├── build_processed.py         builds data/processed/
@@ -184,6 +188,79 @@ _(Member 2: add your notes and conclusions here.)_
 - Most important features (permutation): `flowBytesPerSecond`, `min_flowiat`, `duration`, `max_biat`.
 - Shorter windows work better; 120s is the weakest (fewest training rows).
 
+### Random Forest (Member 3)
+
+- Notebook: `notebooks/06a_random_forest.ipynb` (plain-English explanation above every step)
+- Results: `reports/results/random_forest/` (old fixed-settings run kept in `results/random_forest/` as the baseline)
+- Method: `RandomizedSearchCV` (40 settings) with group 5-fold CV on the training set, scoring macro F1;
+  learning curve, validation curves (`max_depth`, `min_samples_leaf`), OOB score vs number of trees; test set used once.
+- Best settings: `n_estimators=400`, `max_depth=20`, `min_samples_leaf=2`, `min_samples_split=5`, `max_features=0.5`, no class weight
+
+| 14class, 15s | Accuracy | Balanced acc. | Macro P | Macro R | Macro F1 | Weighted F1 | MCC |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Train | 0.976 | 0.961 | 0.963 | 0.961 | 0.962 | 0.976 | 0.973 |
+| 5-fold group CV | 0.837 | 0.804 | 0.822 | 0.804 | 0.811 ± 0.007 | 0.837 | 0.818 |
+| Test (old fixed settings) | 0.847 | 0.803 | 0.821 | 0.803 | 0.811 | 0.847 | 0.829 |
+| **Test (tuned)** | **0.847** | **0.805** | **0.820** | **0.805** | **0.811** | **0.846** | **0.829** |
+
+| Timeout (14class) | CV macro F1 | Test accuracy | Test macro F1 | Test MCC |
+|---|---:|---:|---:|---:|
+| 15s | 0.811 | 0.847 | 0.811 | 0.829 |
+| 30s | 0.792 | 0.834 | 0.797 | 0.813 |
+| 60s | 0.781 | 0.842 | 0.803 | 0.823 |
+| 120s | 0.755 | 0.810 | 0.771 | 0.774 |
+
+7class (extra): test macro F1 0.866 / 0.859 / 0.857 / 0.814 for 15 / 30 / 60 / 120s.
+
+**Conclusions**
+
+- Training scores near 1.0 are expected: every tree is grown deep on its own bootstrap sample. CV (0.811) and OOB (0.815) are the honest scores, and the test score (0.811) matches them.
+- Tuning did not raise the test score over the old forest, but it reduced overfitting (train/CV gap 0.19 to 0.15) by limiting depth and leaf size. Too much regularization (depth ≤ 10, leaf ≥ 8) underfits.
+- More than about 200 trees does not help (OOB curve is flat); balanced class weights did not improve macro F1.
+- Hardest pairs: `BROWSING` ↔ `VPN-BROWSING` (121 test flows), `VPN-CHAT` ↔ `VPN-FT` (45), `VPN-BROWSING` ↔ `VPN-CHAT` (34). Top features (permutation): `flowBytesPerSecond`, `min_flowiat`, `duration`.
+- The learning curve is still rising, so more data would help more than more tuning; 120s (fewest rows) is the weakest timeout.
+
+### SVM (Member 3)
+
+- Notebook: `notebooks/06b_svm.ipynb`
+- Results: `reports/results/svm/`
+- Pipeline: `log1p` (−1 codes set to 0) → `StandardScaler` → `SVC(random_state=42, cache_size=1000)`
+- Method: `GridSearchCV` with group 5-fold CV, scoring macro F1, in two stages: coarse grid (linear / RBF / poly, C 0.1–1000, gamma, degree, class weight; 160 settings)
+  on a stratified 30% subsample, then a refined RBF grid (C and gamma ×0.1 to ×10 around the coarse best) on the full training set.
+  Validation curves for C and gamma, C × gamma heat map, learning curve; test set used once.
+- Best settings: `kernel="rbf"`, `C=100`, `gamma=1`, no class weight
+
+| 14class, 15s | Accuracy | Balanced acc. | Macro P | Macro R | Macro F1 | Weighted F1 | MCC |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Train | 0.936 | 0.924 | 0.927 | 0.924 | 0.925 | 0.936 | 0.929 |
+| 5-fold group CV | 0.843 | 0.823 | 0.825 | 0.823 | 0.823 ± 0.007 | 0.843 | 0.825 |
+| **Test** | **0.850** | **0.822** | **0.821** | **0.822** | **0.820** | **0.849** | **0.832** |
+
+| Kernel (full train, CV) | Train macro F1 | CV macro F1 |
+|---|---:|---:|
+| Linear (C=1000) | 0.602 | 0.587 |
+| Polynomial (degree 3, C=1000, gamma=0.1) | 0.876 | 0.803 |
+| **RBF (C=100, gamma=1)** | **0.927** | **0.823** |
+
+| Timeout (14class) | CV macro F1 | Test accuracy | Test macro F1 | Test MCC |
+|---|---:|---:|---:|---:|
+| 15s | 0.823 | 0.850 | 0.820 | 0.832 |
+| 30s | 0.803 | 0.843 | 0.824 | 0.823 |
+| 60s | 0.777 | 0.839 | 0.801 | 0.820 |
+| 120s | 0.755 | 0.799 | 0.775 | 0.762 |
+
+Training takes about 3 s; prediction 0.32 ms per flow (6,364 support vectors = 44% of training rows).
+
+**Conclusions**
+
+- The class boundaries are non-linear: linear SVM 0.587 vs RBF 0.823 CV macro F1, which explains why Logistic Regression struggles.
+- C and gamma control under/overfitting: small values underfit (both scores low and close), large values raise the training score while validation stops improving or drops. The tuned point has a train/CV gap of 0.10 (Random Forest 0.15).
+- Test macro F1 0.820 matches CV (0.823). The SVM beats the Random Forest on every test metric and is close to XGBoost (0.824), with the most even per-class results (balanced accuracy 0.822).
+- Same hardest pairs as the other models: `BROWSING` ↔ `VPN-BROWSING` (119), `VPN-CHAT` ↔ `VPN-FT` (37), `CHAT` ↔ `VPN-CHAT` (34).
+- Cost: needs scaling, slower prediction than trees, and the grid search on full data is expensive (hence the 30% coarse stage).
+
+Likely examiner questions with answers: `reports/member3_viva_questions.md`.
+
 ### _(Model name)_ (Member 4)
 
 - Notebook / script: _(add path)_
@@ -219,6 +296,8 @@ _(Add your notes and conclusions here.)_
 | Logistic Regression (baseline) | Member 2 | 0.481 | 0.295 | 0.308 | 0.414 |
 | Logistic Regression (balanced) | Member 2 | 0.431 | 0.349 | 0.407 | 0.387 |
 | XGBoost (tuned) | Member 3 | 0.861 | 0.824 | 0.821 | 0.844 |
+| Random Forest (tuned) | Member 3 | 0.847 | 0.811 | 0.805 | 0.829 |
+| SVM, RBF (tuned) | Member 3 | 0.850 | 0.820 | 0.822 | 0.832 |
 | _(add model)_ | Member 4 | | | | |
 | _(add model)_ | Member 5 | | | | |
 
