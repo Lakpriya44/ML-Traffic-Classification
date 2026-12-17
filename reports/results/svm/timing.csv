@@ -1,0 +1,2 @@
+train_time_s,test_predict_time_s,ms_per_flow,support_vectors,support_vector_share
+2.9270801544189453,1.1417298316955566,0.3158312120872909,6364,0.44014108859533857
