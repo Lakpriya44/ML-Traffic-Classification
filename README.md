@@ -12,7 +12,7 @@ Each team member trains and evaluates **one model** on the same processed data, 
 | Member | Name | GitHub | Responsibility | Status |
 |---|---|---|---|---|
 | Member 1 | _(add name)_ | _(add handle)_ | Data inspection, cleaning and processed train/test files | Done |
-| Member 2 | _(add name)_ | _(add handle)_ | Logistic Regression | Done |
+| Member 2 | _(add name)_ | _(add handle)_ | Logistic Regression + ANN (MLP) | Done |
 | Member 3 | _(add name)_ | _(add handle)_ | XGBoost | Done |
 | Member 4 | _(add name)_ | _(add handle)_ | _(add model)_ | _(add status)_ |
 | Member 5 | _(add name)_ | _(add handle)_ | _(add model)_ | _(add status)_ |
@@ -118,21 +118,77 @@ so the results can be compared directly. The main development dataset is **14cla
 
 ### Logistic Regression (Member 2)
 
-- Scripts: `src/models/logistic_regression.py`, `src/models/logistic_regression_all_timeouts.py`
-- Pipeline: `StandardScaler` + `LogisticRegression`, two versions: **baseline** and **balanced** (`class_weight="balanced"`)
-- Run on all four timeouts (14class)
-- Results: `reports/results/logistic_regression_timeout_comparison.csv`, per-run reports `reports/results/logreg_*.csv`,
-  confusion matrices in `reports/figures/`
+- Notebook: `notebooks/04a_logistic_regression.ipynb` (plain-English explanation above every step)
+- Results folder: `reports/results/logistic_regression/` (metrics summary, per-class report, confusion matrices,
+  tuning results and heat map, learning curve, validation curve over `C`, polynomial experiment, timeouts)
+- Shared helpers: `src/common/evaluation.py` (team module, unchanged) and `src/models/member2_utils.py`
+  (log1p step, CV with every metric, most confused pairs)
+- Pipeline: `log1p` (negative `-1` codes clipped to 0 first) → `StandardScaler` → `LogisticRegression(max_iter=5000)`
+- Tuning: `GridSearchCV` with `StratifiedGroupKFold` (5 folds, `group_id`), macro F1, over `C` (0.001 to 100),
+  penalty `l2` / `l1` / `elasticnet` and `class_weight` `None` / `balanced` (36 settings)
+- **Best settings:** L2, `C=100`, no class weights
+- First version (kept for reference): `src/models/logistic_regression*.py`, results `reports/results/logreg_*.csv`
 
-| Timeout | Version | Accuracy | Macro F1 | Balanced acc. | MCC |
-|---|---|---:|---:|---:|---:|
-| 15s | baseline | 0.481 | 0.295 | 0.308 | 0.414 |
-| 15s | balanced | 0.431 | 0.349 | 0.407 | 0.387 |
-| 30s | balanced | 0.353 | 0.324 | 0.395 | 0.316 |
-| 60s | balanced | 0.362 | 0.280 | 0.320 | 0.316 |
-| 120s | balanced | 0.322 | 0.285 | 0.347 | 0.267 |
+| (14class, 15s) | Accuracy | Balanced acc. | Macro F1 | Weighted F1 | MCC |
+|---|---:|---:|---:|---:|---:|
+| Old best (scaler only, balanced, untuned), test | 0.431 | 0.407 | 0.349 | | 0.387 |
+| Train | 0.623 | 0.558 | 0.575 | 0.614 | 0.578 |
+| 5-fold group CV | 0.618 | 0.551 | 0.566 ± 0.015 | 0.609 | 0.572 |
+| **Test (tuned)** | **0.630** | **0.558** | **0.574** | **0.620** | **0.585** |
 
-_(Member 2: add your notes and conclusions here.)_
+| Timeout | CV macro F1 | Test accuracy | Test macro F1 | Test MCC |
+|---|---:|---:|---:|---:|
+| 15s | 0.566 | 0.630 | 0.574 | 0.585 |
+| 30s | 0.515 | 0.555 | 0.498 | 0.495 |
+| 60s | 0.471 | 0.564 | 0.482 | 0.509 |
+| 120s | 0.495 | 0.556 | 0.496 | 0.473 |
+
+**Key findings**
+
+- `log1p` before scaling was the key fix: CV macro F1 went from 0.295 to 0.534 before tuning. The features are very skewed
+  (up to about 6e8), and a few huge values dominated the old model. Tuning `C` added about 0.03.
+- The model **underfits (high bias)**: train, CV and test macro F1 are all about 0.57, the learning curve lines are low and
+  touching (gap 0.008), and the validation curve over `C` never turns down. More data or weaker regularization will not help.
+- **Non-linearity helps:** adding degree-2 polynomial features raises CV macro F1 to 0.709 (+0.14). This motivates the ANN.
+- Accuracy (0.63) is above macro F1 (0.57) because big classes (VOIP, P2P) are easy and small or look-alike classes
+  (MAIL, CHAT, VPN-CHAT, VPN-P2P) are weak. `class_weight="balanced"` raised recall on small classes but lowered macro F1 by about 0.03.
+- Most confused pairs: BROWSING ↔ VPN-BROWSING, VOIP ↔ VPN-VOIP, VPN-BROWSING ↔ VPN-FT. 15s is the best timeout.
+
+### ANN, MLP (Member 2)
+
+- Notebook: `notebooks/04b_ann_mlp.ipynb` (plain-English explanation above and below every step)
+- Results folder: `reports/results/ann_mlp/` (metrics summary, per-class report, confusion matrices, tuning results,
+  epoch curves, overfitting demo, learning curve, validation curves for `alpha` and network size, timeouts, LR vs MLP)
+- Pipeline: `log1p` → `StandardScaler` → `MLPClassifier(early_stopping=True, validation_fraction=0.1, n_iter_no_change=20, max_iter=500)`
+- Tuning: `RandomizedSearchCV` (30 settings) with the same group CV and macro F1, over `hidden_layer_sizes`, `alpha` (1e-5 to 1e-1),
+  `learning_rate_init` (1e-4 to 1e-2), `activation` (relu / tanh) and `batch_size` (64 / 128 / 256)
+- **Best settings:** `hidden_layer_sizes=(256, 128, 64)`, `activation="tanh"`, `alpha=0.0023`, `learning_rate_init=0.0016`, `batch_size=256`
+- The full notebook takes about 1.5 hours on a 4-core laptop.
+
+| (14class, 15s) | Accuracy | Balanced acc. | Macro F1 | Weighted F1 | MCC |
+|---|---:|---:|---:|---:|---:|
+| Train | 0.912 | 0.893 | 0.895 | 0.911 | 0.902 |
+| 5-fold group CV | 0.836 | 0.816 | 0.814 ± 0.011 | 0.835 | 0.817 |
+| **Test (tuned)** | **0.849** | **0.815** | **0.817** | **0.848** | **0.832** |
+
+| Timeout | CV macro F1 | Test accuracy | Test macro F1 | Test MCC |
+|---|---:|---:|---:|---:|
+| 15s | 0.814 | 0.849 | 0.817 | 0.832 |
+| 30s | 0.793 | 0.836 | 0.812 | 0.815 |
+| 60s | 0.765 | 0.811 | 0.766 | 0.788 |
+| 120s | 0.695 | 0.776 | 0.749 | 0.735 |
+
+**Key findings**
+
+- **Why the ANN beats Logistic Regression with 14 classes:** hidden layers with non-linear activations learn curved class
+  boundaries. Test macro F1 rises from 0.574 to **0.817** and every class improves, most of all CHAT (+0.36), MAIL (+0.32)
+  and VPN-P2P (+0.31).
+- **Overfitting is moderate and controlled:** train 0.895 vs test 0.817 (gap 0.078, smaller than XGBoost's). Early stopping keeps
+  the best epoch (epoch 112 of 133). Very large `alpha` (1 or 10) underfits; a bigger unregularized network (512, 256, 128) has a
+  bigger gap (0.084 vs 0.057) and no real gain in CV.
+- The learning curve is still rising (validation 0.57 → 0.82), so more data would help.
+- Accuracy (0.849) and macro F1 (0.817) are close and MCC is 0.832, so the score is not driven only by the big classes.
+- Most confused pairs: BROWSING ↔ VPN-BROWSING, VPN-CHAT ↔ VPN-FT, CHAT ↔ VPN-CHAT. 15s is the best timeout, 120s the weakest.
 
 ### XGBoost (Member 3)
 
@@ -218,6 +274,8 @@ _(Add your notes and conclusions here.)_
 |---|---|---:|---:|---:|---:|
 | Logistic Regression (baseline) | Member 2 | 0.481 | 0.295 | 0.308 | 0.414 |
 | Logistic Regression (balanced) | Member 2 | 0.431 | 0.349 | 0.407 | 0.387 |
+| Logistic Regression (log1p, tuned) | Member 2 | 0.630 | 0.574 | 0.558 | 0.585 |
+| ANN / MLP (tuned) | Member 2 | 0.849 | 0.817 | 0.815 | 0.832 |
 | XGBoost (tuned) | Member 3 | 0.861 | 0.824 | 0.821 | 0.844 |
 | _(add model)_ | Member 4 | | | | |
 | _(add model)_ | Member 5 | | | | |
