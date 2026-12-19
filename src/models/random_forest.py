@@ -1,4 +1,7 @@
-"""Member 3: Random Forest baseline experiments.
+"""Member 3: Random Forest baseline experiments (first version, fixed settings, no tuning).
+
+Kept for reference; the tuned version is notebooks/06a_random_forest.ipynb.
+Outputs go to reports/results/random_forest/first_version/.
 
 Uses Member 1's existing processed train/test CSVs without creating or
 modifying any split.
@@ -33,8 +36,8 @@ from sklearn.metrics import (
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA_DIR = ROOT / "data" / "processed"
-MODEL_DIR = ROOT / "models" / "random_forest"
-RESULT_DIR = ROOT / "results" / "random_forest"
+RESULT_DIR = ROOT / "reports" / "results" / "random_forest" / "first_version"
+MODEL_DIR = RESULT_DIR / "model"  # *.joblib files are not committed (see .gitignore)
 TASKS = ("7class", "14class")
 TIMEOUTS = (15, 30, 60, 120)
 EXCLUDED_COLUMNS = ("label", "group_id", "conflict_flag")

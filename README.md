@@ -3,7 +3,7 @@
 Machine learning project to classify network traffic into application types using **time-based flow features**,
 and to tell apart **normal** traffic from traffic sent through a **VPN**.
 
-Each team member trains and evaluates **one model** on the same processed data, so all models can be compared fairly.
+Each team member trains and evaluates models on the same processed data, so all models can be compared fairly.
 
 ---
 
@@ -27,43 +27,78 @@ Each team member trains and evaluates **one model** on the same processed data, 
 - **Time windows (timeouts):** 15s, 30s, 60s, 120s
 - **Tasks:**
   - `14class`: 7 traffic types x (normal / VPN), e.g. `CHAT`, `VPN-CHAT`, `VOIP`, `VPN-VOIP`
-  - `7class`: the "AllinOne" files with 7 traffic types (`BROWSING`, `CHAT`, `FT`, `MAIL`, `P2P`, `STREAMING`, `VOIP`)
-- **Features:** 21 time-based features that are common to all four timeouts
+  - `7class`: 7 traffic types (`BROWSING`, `CHAT`, `FT`, `MAIL`, `P2P`, `STREAMING`, `VOIP`), made from the 14class files
+    by removing `VPN-` from the label (this gives exactly the labels of the "AllinOne" files)
+- **Features:** all 23 time-based features, the same in every file
 
 ```
-duration, min_fiat, min_biat, max_fiat, max_biat, mean_fiat, mean_biat,
+duration, min_fiat, min_biat, max_fiat, max_biat, mean_fiat, mean_biat, std_fiat, std_biat,
 flowPktsPerSecond, flowBytesPerSecond, min_flowiat, max_flowiat, mean_flowiat, std_flowiat,
 min_active, mean_active, max_active, std_active, min_idle, mean_idle, max_idle, std_idle
 ```
+
+### Important: wrong column names in the 15s, 30s and 120s ARFF files
+
+The headers of the 15s, 30s and 120s files (normal and AllinOne) name the `fiat`/`biat` columns wrongly. The values in
+all 8 files follow the 60s order; only the header text differs:
+
+| Position | Header in 15s / 30s / 120s files | Real content (= 60s header) |
+|---:|---|---|
+| 1, 2 | `total_fiat`, `total_biat` | `min_fiat`, `min_biat` |
+| 3, 4 | `min_fiat`, `min_biat` | `max_fiat`, `max_biat` |
+| 5, 6 | `max_fiat`, `max_biat` | `mean_fiat`, `mean_biat` |
+| 7, 8 | `mean_fiat`, `mean_biat` | `std_fiat`, `std_biat` |
+
+Evidence: with the header names, `min <= mean <= max` holds for **0%** of rows in the 15s, 30s and 120s files. With the
+60s names it holds for 87-95% of rows, and for 100% once the rounding of the stored mean is allowed for; `max_fiat <= duration`
+holds for 100% of rows. `src/load_data.py` renames these columns by position when it loads the files.
+The full check is in `notebooks/01_dataset_inspection.ipynb` and `data/README.md`.
+
+An earlier version of this project kept only the 21 names that appear in both headers. Because of the shift, the 15/30/120s
+files and the 60s files then held different physical features, and some feature-importance names were wrong.
+All processed data and every model below were rebuilt with the 23 correct features (see [Corrections](#corrections)).
 
 ### Data preparation (Member 1)
 
 Done by `src/build_processed.py`. The original ARFF files are never changed.
 
-1. Keep only the 21 common features (the 60s files use different `fiat`/`biat` columns, so only the shared ones are used).
-2. Remove extra exact duplicate rows (same features and same label).
+1. Load each file with `load_arff()`, which fixes the column names (above), and keep all 23 features.
+2. 14class: remove extra exact duplicate rows (same features and same label).
 3. Give rows with identical features the same `group_id`.
 4. Flag rows where the same features appear with more than one label (`conflict_flag = 1`). These rows are kept.
 5. Make a **group-aware, stratified 80/20 train/test split** (`StratifiedGroupKFold`, seed 42),
    so identical feature vectors never appear in both train and test (`group_overlap = 0`).
+6. 7class: take the 14class train and test files and remove `VPN-` from the label. The 7class files have exactly the
+   same rows (same order) and the same test set as the 14class files, so the two tasks can be compared and combined.
+   The script checks row by row that this gives the AllinOne files' labels and features.
 
 Output: `data/processed/{task}_{timeout}s_train.csv` and `..._test.csv`, plus `processing_summary.csv`.
+Details and column descriptions: `data/README.md`.
 
-| Timeout | Task | Raw rows | After dedup | Train | Test |
-|---|---|---:|---:|---:|---:|
-| 15s | 14class | 18,758 | 18,074 | 14,459 | 3,615 |
-| 30s | 14class | 14,651 | 13,638 | 10,910 | 2,728 |
-| 60s | 14class | 15,515 | 14,729 | 11,783 | 2,946 |
-| 120s | 14class | 10,782 | 9,589 | 7,671 | 1,918 |
+| Timeout | Raw rows | After dedup | Train | Test | Conflict rows (14class) |
+|---|---:|---:|---:|---:|---:|
+| 15s | 18,758 | 18,074 | 14,459 | 3,615 | 100 |
+| 30s | 14,651 | 13,638 | 10,910 | 2,728 | 83 |
+| 60s | 15,515 | 14,729 | 11,783 | 2,946 | 174 |
+| 120s | 10,782 | 9,589 | 7,671 | 1,918 | 173 |
+
+The 7class files have the same row counts.
 
 Investigations behind these choices (negative values, `min_flowiat`, duplicates, normal vs AllinOne, schema checks)
-are in `src/investigations/`, and summary reports are in `reports/` (`dataset_audit_summary.csv`, `class_distributions.csv`).
+are in `src/investigations/` and `notebooks/01_dataset_inspection.ipynb`. Summary reports are in `reports/`
+(`dataset_audit_summary.csv`, `class_distributions.csv`, made by `src/preprocessing/01_audit_datasets.py`).
 
 **Main data notes**
 
 - The data is **imbalanced** (for example `MAIL` has far fewer rows than `VOIP` or `BROWSING`),
   so **macro F1** is used as the main score, together with balanced accuracy and MCC.
-- Some features have `-1` values. These were investigated and kept.
+- Many features use `-1` as a "not available" code (about 60% of rows for the `active`/`idle` min/max features at 15s).
+  These values are kept.
+- `min_flowiat` has values below -1 (as low as -1,247), which are impossible for a time gap: 127, 102, 92 and 84 raw rows
+  at 15s, 30s, 60s and 120s. They are kept unchanged; trees are not affected, and the `log1p` step used by Logistic
+  Regression, the MLP and the SVM clips negative values to 0.
+- **Limitation:** the split keeps only **identical** feature vectors together. Flows from the same capture session can be
+  very similar without being identical, and the files have no session ID, so all test scores are probably slightly optimistic.
 
 ---
 
@@ -71,32 +106,44 @@ are in `src/investigations/`, and summary reports are in `reports/` (`dataset_au
 
 ```
 ML-Traffic-Classification/
+├── .github/workflows/
+│   └── protect-main.yml           keyword check and main-branch guard (see "Branch protection checks")
 ├── data/
+│   ├── README.md                  data description, column-name fix, processing steps
 │   ├── raw/Scenario_B/            original ARFF files (15s, 30s, 60s, 120s + AllinOne)
-│   └── processed/                 cleaned train/test CSV files for every timeout and task
+│   └── processed/                 train/test CSV files for every timeout and task (23 features)
 ├── notebooks/
-│   ├── 01_dataset_inspection.ipynb
-│   ├── 02_xgboost_model.ipynb
-│   ├── 06a_random_forest.ipynb
-│   └── 06b_svm.ipynb
+│   ├── 01_dataset_inspection.ipynb   raw data checks and the column-name evidence (Member 1)
+│   ├── 02_xgboost_model.ipynb        XGBoost (Member 3)
+│   ├── 04a_logistic_regression.ipynb Logistic Regression (Member 2)
+│   ├── 04b_ann_mlp.ipynb             ANN / MLP (Member 2)
+│   ├── 06a_random_forest.ipynb       Random Forest (Member 3)
+│   └── 06b_svm.ipynb                 SVM (Member 3)
 ├── reports/
 │   ├── class_distributions.csv
 │   ├── dataset_audit_summary.csv
-│   ├── figures/                   Logistic Regression confusion matrices
-│   └── results/
-│       ├── logreg_*.csv, logistic_regression_*.csv    Logistic Regression results
-│       ├── xgboost/                XGBoost results (figures, tables, model info)
-│       ├── random_forest/          tuned Random Forest results
-│       └── svm/                    SVM results
+│   └── results/                   one folder per model
+│       ├── logistic_regression/   tuned LR; first_version/ = first untuned scripts
+│       ├── ann_mlp/
+│       ├── xgboost/               figures/, tables/, model/
+│       ├── random_forest/         tuned RF; first_version/ = first fixed-settings script
+│       └── svm/
 ├── src/
-│   ├── load_data.py               shared ARFF loader
+│   ├── load_data.py               shared ARFF loader (fixes the column names)
 │   ├── build_processed.py         builds data/processed/
+│   ├── common/evaluation.py       shared metrics, CV splitter and plots
 │   ├── preprocessing/             dataset audit
 │   ├── investigations/            data quality checks
-│   └── models/                    model scripts
+│   └── models/                    model scripts and helpers
+├── scripts/
+│   ├── check_no_ai_mentions.sh    keyword check used by the workflow and the hook
+│   └── hooks/pre-push             optional local pre-push hook
 ├── requirements.txt
 └── README.md
 ```
+
+Saved model files (`*.joblib`) are not committed (see `.gitignore`); each notebook or script writes them into a
+`model/` subfolder of its results folder when it runs.
 
 ---
 
@@ -106,18 +153,27 @@ ML-Traffic-Classification/
 pip install -r requirements.txt
 ```
 
-Python 3.11 was used. To rebuild the processed data (optional, the files are already in the repo):
+All results were produced with Python 3.13 and the exact package versions in `requirements.txt`
+(scikit-learn 1.9.1, xgboost 3.2.0). scikit-learn must stay below 1.10, because 1.10 removed the `penalty`
+argument of `LogisticRegression` used in notebook 04a.
+
+To rebuild the processed data (optional, the files are already in the repo):
 
 ```bash
 cd src
 python build_processed.py
 ```
 
+To reproduce every result, run the first-version scripts from `src/models/` (`logistic_regression.py`,
+`logistic_regression_all_timeouts.py`, `random_forest.py`), then the notebooks from the `notebooks/` folder in this order
+(some notebooks read results of earlier ones): `01`, `04a`, `04b`, `02`, `06a`, `06b`. On a 4-core machine the model
+notebooks take about 20 to 35 minutes each.
+
 ---
 
 ## Models
 
-All models use the same processed files from `data/processed/`, the same 21 features and the same metrics,
+All models use the same processed files from `data/processed/`, the same 23 features and the same metrics,
 so the results can be compared directly. The main development dataset is **14class, 15s**.
 
 ### Logistic Regression (Member 2)
@@ -125,38 +181,39 @@ so the results can be compared directly. The main development dataset is **14cla
 - Notebook: `notebooks/04a_logistic_regression.ipynb` (plain-English explanation above every step)
 - Results folder: `reports/results/logistic_regression/` (metrics summary, per-class report, confusion matrices,
   tuning results and heat map, learning curve, validation curve over `C`, polynomial experiment, timeouts)
-- Shared helpers: `src/common/evaluation.py` (team module, unchanged) and `src/models/member2_utils.py`
+- Shared helpers: `src/common/evaluation.py` (team module) and `src/models/member2_utils.py`
   (log1p step, CV with every metric, most confused pairs)
 - Pipeline: `log1p` (negative `-1` codes clipped to 0 first) → `StandardScaler` → `LogisticRegression(max_iter=5000)`
 - Tuning: `GridSearchCV` with `StratifiedGroupKFold` (5 folds, `group_id`), macro F1, over `C` (0.001 to 100),
   penalty `l2` / `l1` / `elasticnet` and `class_weight` `None` / `balanced` (36 settings)
-- **Best settings:** L2, `C=100`, no class weights
-- First version (kept for reference): `src/models/logistic_regression*.py`, results `reports/results/logreg_*.csv`
+- **Best settings:** L1, `C=10`, no class weights (L1, L2 and elastic-net are within 0.001 of each other)
+- First version (kept for reference): `src/models/logistic_regression*.py` (StandardScaler only, no tuning),
+  results in `reports/results/logistic_regression/first_version/`
 
 | (14class, 15s) | Accuracy | Balanced acc. | Macro F1 | Weighted F1 | MCC |
 |---|---:|---:|---:|---:|---:|
-| Old best (scaler only, balanced, untuned), test | 0.431 | 0.407 | 0.349 | | 0.387 |
-| Train | 0.623 | 0.558 | 0.575 | 0.614 | 0.578 |
-| 5-fold group CV | 0.618 | 0.551 | 0.566 ± 0.015 | 0.609 | 0.572 |
-| **Test (tuned)** | **0.630** | **0.558** | **0.574** | **0.620** | **0.585** |
+| First version (scaler only, balanced, untuned), test | 0.431 | 0.403 | 0.348 | | 0.387 |
+| Train | 0.652 | 0.579 | 0.593 | 0.645 | 0.610 |
+| 5-fold group CV | 0.646 | 0.570 | 0.583 ± 0.008 | 0.638 | 0.604 |
+| **Test (tuned)** | **0.659** | **0.579** | **0.593** | **0.652** | **0.619** |
 
 | Timeout | CV macro F1 | Test accuracy | Test macro F1 | Test MCC |
 |---|---:|---:|---:|---:|
-| 15s | 0.566 | 0.630 | 0.574 | 0.585 |
-| 30s | 0.515 | 0.555 | 0.498 | 0.495 |
-| 60s | 0.471 | 0.564 | 0.482 | 0.509 |
-| 120s | 0.495 | 0.556 | 0.496 | 0.473 |
+| 15s | 0.583 | 0.659 | 0.593 | 0.619 |
+| 30s | 0.530 | 0.609 | 0.531 | 0.557 |
+| 60s | 0.481 | 0.559 | 0.486 | 0.504 |
+| 120s | 0.506 | 0.570 | 0.517 | 0.491 |
 
 **Key findings**
 
-- `log1p` before scaling was the key fix: CV macro F1 went from 0.295 to 0.534 before tuning. The features are very skewed
-  (up to about 6e8), and a few huge values dominated the old model. Tuning `C` added about 0.03.
-- The model **underfits (high bias)**: train, CV and test macro F1 are all about 0.57, the learning curve lines are low and
-  touching (gap 0.008), and the validation curve over `C` never turns down. More data or weaker regularization will not help.
-- **Non-linearity helps:** adding degree-2 polynomial features raises CV macro F1 to 0.709 (+0.14). This motivates the ANN.
-- Accuracy (0.63) is above macro F1 (0.57) because big classes (VOIP, P2P) are easy and small or look-alike classes
-  (MAIL, CHAT, VPN-CHAT, VPN-P2P) are weak. `class_weight="balanced"` raised recall on small classes but lowered macro F1 by about 0.03.
-- Most confused pairs: BROWSING ↔ VPN-BROWSING, VOIP ↔ VPN-VOIP, VPN-BROWSING ↔ VPN-FT. 15s is the best timeout.
+- `log1p` before scaling was the key fix: CV macro F1 went from 0.297 to 0.567 before tuning. The features are very skewed
+  (up to about 6e8), and a few huge values dominated the old model. Tuning added about 0.02.
+- The model **underfits (high bias)**: train, CV and test macro F1 are all about 0.58 to 0.59, the learning curve lines are low
+  and touching (gap 0.011), and the validation curve over `C` never turns down. More data or weaker regularization will not help.
+- **Non-linearity helps:** adding degree-2 polynomial features raises CV macro F1 to 0.742 (+0.16). This motivates the ANN.
+- Accuracy (0.66) is above macro F1 (0.59) because big classes (VOIP, P2P) are easy and small or look-alike classes
+  (MAIL, CHAT, VPN-P2P, VPN-CHAT) are weak. `class_weight="balanced"` raised recall on small classes but lowered macro F1 by about 0.02.
+- Most confused pairs: BROWSING ↔ VPN-BROWSING, VOIP ↔ VPN-VOIP, VPN-CHAT ↔ VPN-FT. 15s is the best timeout.
 
 ### ANN, MLP (Member 2)
 
@@ -167,38 +224,37 @@ so the results can be compared directly. The main development dataset is **14cla
 - Tuning: `RandomizedSearchCV` (30 settings) with the same group CV and macro F1, over `hidden_layer_sizes`, `alpha` (1e-5 to 1e-1),
   `learning_rate_init` (1e-4 to 1e-2), `activation` (relu / tanh) and `batch_size` (64 / 128 / 256)
 - **Best settings:** `hidden_layer_sizes=(256, 128, 64)`, `activation="tanh"`, `alpha=0.0023`, `learning_rate_init=0.0016`, `batch_size=256`
-- The full notebook takes about 1.5 hours on a 4-core laptop.
 
 | (14class, 15s) | Accuracy | Balanced acc. | Macro F1 | Weighted F1 | MCC |
 |---|---:|---:|---:|---:|---:|
-| Train | 0.912 | 0.893 | 0.895 | 0.911 | 0.902 |
-| 5-fold group CV | 0.836 | 0.816 | 0.814 ± 0.011 | 0.835 | 0.817 |
-| **Test (tuned)** | **0.849** | **0.815** | **0.817** | **0.848** | **0.832** |
+| Train | 0.919 | 0.891 | 0.895 | 0.919 | 0.910 |
+| 5-fold group CV | 0.862 | 0.829 | 0.829 ± 0.011 | 0.861 | 0.846 |
+| **Test (tuned)** | **0.863** | **0.821** | **0.827** | **0.862** | **0.847** |
 
 | Timeout | CV macro F1 | Test accuracy | Test macro F1 | Test MCC |
 |---|---:|---:|---:|---:|
-| 15s | 0.814 | 0.849 | 0.817 | 0.832 |
-| 30s | 0.793 | 0.836 | 0.812 | 0.815 |
-| 60s | 0.765 | 0.811 | 0.766 | 0.788 |
-| 120s | 0.695 | 0.776 | 0.749 | 0.735 |
+| 15s | 0.829 | 0.863 | 0.827 | 0.847 |
+| 30s | 0.804 | 0.858 | 0.824 | 0.840 |
+| 60s | 0.766 | 0.834 | 0.784 | 0.814 |
+| 120s | 0.751 | 0.779 | 0.738 | 0.739 |
 
 **Key findings**
 
 - **Why the ANN beats Logistic Regression with 14 classes:** hidden layers with non-linear activations learn curved class
-  boundaries. Test macro F1 rises from 0.574 to **0.817** and every class improves, most of all CHAT (+0.36), MAIL (+0.32)
-  and VPN-P2P (+0.31).
-- **Overfitting is moderate and controlled:** train 0.895 vs test 0.817 (gap 0.078, smaller than XGBoost's). Early stopping keeps
-  the best epoch (epoch 112 of 133). Very large `alpha` (1 or 10) underfits; a bigger unregularized network (512, 256, 128) has a
-  bigger gap (0.084 vs 0.057) and no real gain in CV.
-- The learning curve is still rising (validation 0.57 → 0.82), so more data would help.
-- Accuracy (0.849) and macro F1 (0.817) are close and MCC is 0.832, so the score is not driven only by the big classes.
-- Most confused pairs: BROWSING ↔ VPN-BROWSING, VPN-CHAT ↔ VPN-FT, CHAT ↔ VPN-CHAT. 15s is the best timeout, 120s the weakest.
+  boundaries. Test macro F1 rises from 0.593 to **0.827** and every class improves, most of all CHAT (+0.37), MAIL (+0.37)
+  and FT (+0.26).
+- **Overfitting is moderate and controlled:** train 0.895 vs test 0.827 (gap 0.068, much smaller than XGBoost's). Early stopping keeps
+  the best epoch (epoch 71 of 92). Very large `alpha` (1 or 10) underfits. A bigger unregularized network (512, 256, 128) scores about
+  0.01 higher in CV (within one standard deviation) with a bigger gap (0.080 vs 0.073).
+- The learning curve is still rising (validation 0.54 → 0.835), so more data would help.
+- Accuracy (0.863) and macro F1 (0.827) are close and MCC is 0.847, so the score is not driven only by the big classes.
+- Most confused pairs: BROWSING ↔ VPN-BROWSING, VPN-BROWSING ↔ VPN-CHAT, VPN-CHAT ↔ VPN-FT. 15s is the best timeout, 120s the weakest.
 
 ### XGBoost (Member 3)
 
 - Notebook: `notebooks/02_xgboost_model.ipynb` (markdown explanation in every section)
 - Results folder: `reports/results/xgboost/` (`figures/`, `tables/`, `model/`, `best_params.json`)
-- Needs the `xgboost` package (already in `requirements.txt`). The full notebook takes about 45 minutes on a 12-core laptop.
+- Needs the `xgboost` package (in `requirements.txt`).
 
 **What the notebook does**
 
@@ -212,69 +268,76 @@ so the results can be compared directly. The main development dataset is **14cla
 8. **Validation curves** for `n_estimators`, `max_depth`, `learning_rate`
 9. Final test on the hold-out test set (used only once)
 10. Per-class report, confusion matrix, most common mistakes
-11. Gain and permutation feature importance
-12. Same tuned settings on all four timeouts, and comparison with Logistic Regression
+11. Gain importance, and permutation importance measured on the **training CV folds** (the test set is not used for it)
+12. The 15s settings on all four timeouts, and comparison with Logistic Regression
 
-**Best settings:** `n_estimators=400`, `max_depth=10`, `learning_rate=0.2`, `subsample=0.6`, `colsample_bytree=0.7`,
-`min_child_weight=3`, `gamma=0`, `reg_lambda=5`, `reg_alpha=0.5`, no class weights
+**Best settings:** `n_estimators=300`, `max_depth=10`, `learning_rate=0.05`, `subsample=0.6`, `colsample_bytree=0.5`,
+`min_child_weight=1`, `gamma=0.1`, `reg_lambda=1`, `reg_alpha=0.1`, no class weights
 
 **Results (14class, 15s)**
 
 | | Accuracy | Macro F1 | Balanced acc. | MCC |
 |---|---:|---:|---:|---:|
-| 5-fold CV (train) | 0.850 | 0.822 ± 0.008 | 0.819 | |
-| Test (baseline, default settings) | 0.854 | 0.816 | 0.811 | 0.837 |
-| **Test (tuned)** | **0.861** | **0.824** | **0.821** | **0.844** |
+| 5-fold CV (train) | 0.878 | 0.847 ± 0.005 | 0.841 | |
+| Test (baseline, default settings) | 0.876 | 0.837 | 0.830 | 0.862 |
+| **Test (tuned)** | **0.881** | **0.846** | **0.840** | **0.867** |
+
+The settings were tuned on 15s only and **reused** for the other timeouts (not re-tuned), so the 30s, 60s and 120s rows
+show how the 15s settings transfer:
 
 | Timeout | Accuracy | Macro F1 | MCC |
 |---|---:|---:|---:|
-| 15s | 0.861 | 0.824 | 0.844 |
-| 30s | 0.850 | 0.814 | 0.831 |
-| 60s | 0.867 | 0.823 | 0.851 |
-| 120s | 0.818 | 0.773 | 0.785 |
+| 15s | 0.881 | 0.846 | 0.867 |
+| 30s | 0.873 | 0.835 | 0.857 |
+| 60s | 0.864 | 0.822 | 0.848 |
+| 120s | 0.842 | 0.806 | 0.813 |
 
 **Key findings**
 
-- Macro F1 is about **2.4x higher** than Logistic Regression (0.824 vs 0.349 on 15s), because the class boundaries are non-linear.
-- Tuning gave a small but consistent gain over the default XGBoost (CV macro F1 0.819 → 0.822, test 0.816 → 0.824).
+- XGBoost has the best test scores of all models. Its macro F1 (0.846) is about 0.25 higher than the tuned Logistic Regression
+  (0.593), because the class boundaries are non-linear (the untuned first LR version reached only 0.348).
+- Tuning gave a small but consistent gain over the default XGBoost (CV macro F1 0.844 → 0.847, test 0.837 → 0.846).
 - Balanced class weights raised balanced accuracy a little but lowered macro F1, so they were not used.
-- The model still has a train–validation gap (train macro F1 ≈ 0.98, validation ≈ 0.82), and the learning curve is still rising, so **more data would help**.
-- The boosting curve shows validation log loss is lowest around 180 trees, while macro F1 keeps improving slowly up to 400 trees.
-- Hardest pairs: `BROWSING` ↔ `VPN-BROWSING`, `VPN-CHAT` ↔ `VPN-FT`, `VPN-P2P` → `P2P`. Easiest classes: `VOIP`, `VPN-VOIP` (F1 ≈ 0.99).
-- Most important features (permutation): `flowBytesPerSecond`, `min_flowiat`, `duration`, `max_biat`.
+- The model has a clear train–validation gap (train macro F1 ≈ 0.975, validation ≈ 0.847), and the learning curve is still rising, so **more data would help**.
+- Validation log loss keeps falling slowly up to the 300th tree (learning rate 0.05).
+- Hardest pairs: `BROWSING` ↔ `VPN-BROWSING`, `VPN-CHAT` ↔ `VPN-FT`, `VPN-BROWSING` ↔ `VPN-CHAT`. Easiest classes: `VOIP`, `VPN-VOIP` (F1 ≈ 0.99).
+- Most important features (permutation, training CV folds): `flowBytesPerSecond`, `min_flowiat`, `min_fiat`, `min_biat`, `duration`.
+  `min_fiat` and `min_biat` were missing from the earlier 21-feature files.
 - Shorter windows work better; 120s is the weakest (fewest training rows).
 
 ### Random Forest (Member 3)
 
 - Notebook: `notebooks/06a_random_forest.ipynb` (plain-English explanation above every step)
-- Results: `reports/results/random_forest/` (old fixed-settings run kept in `results/random_forest/` as the baseline)
+- Results: `reports/results/random_forest/` (first fixed-settings version: `src/models/random_forest.py`,
+  results and report in `reports/results/random_forest/first_version/`)
 - Method: `RandomizedSearchCV` (40 settings) with group 5-fold CV on the training set, scoring macro F1;
   learning curve, validation curves (`max_depth`, `min_samples_leaf`), OOB score vs number of trees; test set used once.
+  Permutation importance is measured on the training CV folds.
 - Best settings: `n_estimators=400`, `max_depth=20`, `min_samples_leaf=2`, `min_samples_split=5`, `max_features=0.5`, no class weight
 
 | 14class, 15s | Accuracy | Balanced acc. | Macro P | Macro R | Macro F1 | Weighted F1 | MCC |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Train | 0.976 | 0.961 | 0.963 | 0.961 | 0.962 | 0.976 | 0.973 |
-| 5-fold group CV | 0.837 | 0.804 | 0.822 | 0.804 | 0.811 ± 0.007 | 0.837 | 0.818 |
-| Test (old fixed settings) | 0.847 | 0.803 | 0.821 | 0.803 | 0.811 | 0.847 | 0.829 |
-| **Test (tuned)** | **0.847** | **0.805** | **0.820** | **0.805** | **0.811** | **0.846** | **0.829** |
+| Train | 0.978 | 0.964 | 0.966 | 0.964 | 0.964 | 0.978 | 0.976 |
+| 5-fold group CV | 0.865 | 0.828 | 0.844 | 0.828 | 0.835 ± 0.005 | 0.865 | 0.849 |
+| Test (first version, fixed settings) | 0.866 | 0.819 | 0.836 | 0.819 | 0.826 | 0.866 | 0.851 |
+| **Test (tuned)** | **0.865** | **0.821** | **0.837** | **0.821** | **0.828** | **0.865** | **0.850** |
 
 | Timeout (14class) | CV macro F1 | Test accuracy | Test macro F1 | Test MCC |
 |---|---:|---:|---:|---:|
-| 15s | 0.811 | 0.847 | 0.811 | 0.829 |
-| 30s | 0.792 | 0.834 | 0.797 | 0.813 |
-| 60s | 0.781 | 0.842 | 0.803 | 0.823 |
-| 120s | 0.755 | 0.810 | 0.771 | 0.774 |
+| 15s | 0.835 | 0.865 | 0.828 | 0.850 |
+| 30s | 0.810 | 0.863 | 0.821 | 0.846 |
+| 60s | 0.784 | 0.850 | 0.809 | 0.832 |
+| 120s | 0.769 | 0.828 | 0.788 | 0.796 |
 
-7class (extra): test macro F1 0.866 / 0.859 / 0.857 / 0.814 for 15 / 30 / 60 / 120s.
+7class (extra, same rows and test set as 14class): test macro F1 0.883 / 0.858 / 0.866 / 0.829 for 15 / 30 / 60 / 120s.
 
 **Conclusions**
 
-- Training scores near 1.0 are expected: every tree is grown deep on its own bootstrap sample. CV (0.811) and OOB (0.815) are the honest scores, and the test score (0.811) matches them.
-- Tuning did not raise the test score over the old forest, but it reduced overfitting (train/CV gap 0.19 to 0.15) by limiting depth and leaf size. Too much regularization (depth ≤ 10, leaf ≥ 8) underfits.
+- Training scores near 1.0 are expected: every tree is grown deep on its own bootstrap sample. CV (0.835) and OOB (0.834) are the honest scores, and the test score (0.828) matches them.
+- Tuning did not raise the test score over the first version (0.826), but it reduced overfitting (train/CV gap 0.17 to 0.13) by limiting depth and leaf size. Too much regularization (depth ≤ 10, leaf ≥ 8) underfits.
 - More than about 200 trees does not help (OOB curve is flat); balanced class weights did not improve macro F1.
-- Hardest pairs: `BROWSING` ↔ `VPN-BROWSING` (121 test flows), `VPN-CHAT` ↔ `VPN-FT` (45), `VPN-BROWSING` ↔ `VPN-CHAT` (34). Top features (permutation): `flowBytesPerSecond`, `min_flowiat`, `duration`.
-- The learning curve is still rising, so more data would help more than more tuning; 120s (fewest rows) is the weakest timeout.
+- Hardest pairs: `BROWSING` ↔ `VPN-BROWSING` (73 test flows), `VPN-BROWSING` ↔ `VPN-CHAT` (39), `VPN-CHAT` ↔ `VPN-FT` (39). Top features (permutation): `flowBytesPerSecond`, `min_biat`, `min_flowiat`, `min_fiat`, `duration`.
+- The learning curve flattens over the last step, so better features would probably help more than more tuning; 120s (fewest rows) is the weakest timeout.
 
 ### SVM (Member 3)
 
@@ -288,34 +351,32 @@ so the results can be compared directly. The main development dataset is **14cla
 
 | 14class, 15s | Accuracy | Balanced acc. | Macro P | Macro R | Macro F1 | Weighted F1 | MCC |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Train | 0.936 | 0.924 | 0.927 | 0.924 | 0.925 | 0.936 | 0.929 |
-| 5-fold group CV | 0.843 | 0.823 | 0.825 | 0.823 | 0.823 ± 0.007 | 0.843 | 0.825 |
-| **Test** | **0.850** | **0.822** | **0.821** | **0.822** | **0.820** | **0.849** | **0.832** |
+| Train | 0.966 | 0.945 | 0.948 | 0.945 | 0.946 | 0.965 | 0.962 |
+| 5-fold group CV | 0.865 | 0.833 | 0.838 | 0.833 | 0.834 ± 0.003 | 0.864 | 0.849 |
+| **Test** | **0.861** | **0.828** | **0.830** | **0.828** | **0.828** | **0.861** | **0.845** |
 
 | Kernel (full train, CV) | Train macro F1 | CV macro F1 |
 |---|---:|---:|
-| Linear (C=1000) | 0.602 | 0.587 |
-| Polynomial (degree 3, C=1000, gamma=0.1) | 0.876 | 0.803 |
-| **RBF (C=100, gamma=1)** | **0.927** | **0.823** |
+| Linear (C=1000) | 0.633 | 0.624 |
+| Polynomial (degree 3, C=1000, gamma=0.1) | 0.914 | 0.820 |
+| **RBF (C=100, gamma=1)** | **0.947** | **0.834** |
 
 | Timeout (14class) | CV macro F1 | Test accuracy | Test macro F1 | Test MCC |
 |---|---:|---:|---:|---:|
-| 15s | 0.823 | 0.850 | 0.820 | 0.832 |
-| 30s | 0.803 | 0.843 | 0.824 | 0.823 |
-| 60s | 0.777 | 0.839 | 0.801 | 0.820 |
-| 120s | 0.755 | 0.799 | 0.775 | 0.762 |
+| 15s | 0.834 | 0.861 | 0.828 | 0.845 |
+| 30s | 0.814 | 0.859 | 0.828 | 0.841 |
+| 60s | 0.776 | 0.840 | 0.801 | 0.821 |
+| 120s | 0.770 | 0.820 | 0.785 | 0.787 |
 
-Training takes about 3 s; prediction 0.32 ms per flow (6,364 support vectors = 44% of training rows).
+Training takes about 3 s; prediction 0.31 ms per flow (5,883 support vectors = 41% of training rows).
 
 **Conclusions**
 
-- The class boundaries are non-linear: linear SVM 0.587 vs RBF 0.823 CV macro F1, which explains why Logistic Regression struggles.
-- C and gamma control under/overfitting: small values underfit (both scores low and close), large values raise the training score while validation stops improving or drops. The tuned point has a train/CV gap of 0.10 (Random Forest 0.15).
-- Test macro F1 0.820 matches CV (0.823). The SVM beats the Random Forest on every test metric and is close to XGBoost (0.824), with the most even per-class results (balanced accuracy 0.822).
-- Same hardest pairs as the other models: `BROWSING` ↔ `VPN-BROWSING` (119), `VPN-CHAT` ↔ `VPN-FT` (37), `CHAT` ↔ `VPN-CHAT` (34).
+- The class boundaries are non-linear: linear SVM 0.624 vs RBF 0.834 CV macro F1, which explains why Logistic Regression struggles.
+- C and gamma control under/overfitting: small values underfit (both scores low and close), large values raise the training score while validation stops improving or drops. The tuned point has a train/CV gap of 0.11 (Random Forest 0.13).
+- Test macro F1 0.828 matches CV (0.834). The SVM and the Random Forest have the same test macro F1; the SVM has the higher balanced accuracy (0.828 vs 0.821), the forest the higher accuracy and MCC. Both are below XGBoost (0.846).
+- Same hardest pairs as the other models: `BROWSING` ↔ `VPN-BROWSING` (83), `VPN-BROWSING` ↔ `VPN-CHAT` (40), `VPN-CHAT` ↔ `VPN-FT` (33).
 - Cost: needs scaling, slower prediction than trees, and the grid search on full data is expensive (hence the 30% coarse stage).
-
-Likely examiner questions with answers: `reports/member3_viva_questions.md`.
 
 ### _(Model name)_ (Member 4)
 
@@ -347,28 +408,45 @@ _(Add your notes and conclusions here.)_
 
 ## Model comparison (14class, 15s, test set)
 
-| Model | Member | Accuracy | Macro F1 | Balanced acc. | MCC |
-|---|---|---:|---:|---:|---:|
-| Logistic Regression (baseline) | Member 2 | 0.481 | 0.295 | 0.308 | 0.414 |
-| Logistic Regression (balanced) | Member 2 | 0.431 | 0.349 | 0.407 | 0.387 |
-| Logistic Regression (log1p, tuned) | Member 2 | 0.630 | 0.574 | 0.558 | 0.585 |
-| ANN / MLP (tuned) | Member 2 | 0.849 | 0.817 | 0.815 | 0.832 |
-| XGBoost (tuned) | Member 3 | 0.861 | 0.824 | 0.821 | 0.844 |
-| Random Forest (tuned) | Member 3 | 0.847 | 0.811 | 0.805 | 0.829 |
-| SVM, RBF (tuned) | Member 3 | 0.850 | 0.820 | 0.822 | 0.832 |
-| _(add model)_ | Member 4 | | | | |
-| _(add model)_ | Member 5 | | | | |
+| Model | Member | Accuracy | Macro F1 | Balanced acc. | MCC | CV macro F1 |
+|---|---|---:|---:|---:|---:|---:|
+| Logistic Regression (first version, baseline) | Member 2 | 0.475 | 0.297 | 0.306 | 0.406 | |
+| Logistic Regression (first version, balanced) | Member 2 | 0.431 | 0.348 | 0.403 | 0.387 | |
+| Logistic Regression (log1p, tuned) | Member 2 | 0.659 | 0.593 | 0.579 | 0.619 | 0.583 |
+| ANN / MLP (tuned) | Member 2 | 0.863 | 0.827 | 0.821 | 0.847 | 0.829 |
+| **XGBoost (tuned)** | Member 3 | **0.881** | **0.846** | **0.840** | **0.867** | **0.847** |
+| Random Forest (tuned) | Member 3 | 0.865 | 0.828 | 0.821 | 0.850 | 0.835 |
+| SVM, RBF (tuned) | Member 3 | 0.861 | 0.828 | 0.828 | 0.845 | 0.834 |
+| _(add model)_ | Member 4 | | | | | |
+| _(add model)_ | Member 5 | | | | | |
+
+Macro F1 on every timeout (each model uses its 15s settings on the other timeouts):
+
+| Model | 15s | 30s | 60s | 120s |
+|---|---:|---:|---:|---:|
+| Logistic Regression (tuned) | 0.593 | 0.531 | 0.486 | 0.517 |
+| ANN / MLP | 0.827 | 0.824 | 0.784 | 0.738 |
+| XGBoost | 0.846 | 0.835 | 0.822 | 0.806 |
+| Random Forest | 0.828 | 0.821 | 0.809 | 0.788 |
+| SVM | 0.828 | 0.828 | 0.801 | 0.785 |
+
+**How to compare fairly:** XGBoost, the MLP, the SVM, Logistic Regression and the tuned Random Forest were all tuned with
+the same group-aware 5-fold CV on the training set and use the same test set. The first-version Logistic Regression and
+Random Forest rows use fixed settings without tuning. Differences of about 0.01 macro F1 are about the size of the CV
+standard deviation (0.003 to 0.011).
 
 ---
 
 ## Evaluation rules (please follow for new models)
 
 - Use the files in `data/processed/` only. Do not re-split the data.
-- Use the 21 common features and the `label` column as the target.
-- Use the **training set only** for tuning and cross validation. Use `group_id` with `StratifiedGroupKFold` to avoid leakage.
+- Use all 23 features and the `label` column as the target (`load_split()` in `src/common/evaluation.py` does this).
+- Use the **training set only** for tuning, cross validation and model explanations such as permutation importance.
+  Use `group_id` with `StratifiedGroupKFold` to avoid leakage.
 - Use the **test set once**, for the final result.
 - Report at least: accuracy, macro F1, balanced accuracy, MCC.
-- Save results in your own folder: `reports/results/<model_name>/`.
+- Save results in your own folder: `reports/results/<model_name>/` (saved models in a `model/` subfolder; they are not committed).
+- If a model is tuned on 15s only, say so when you report the other timeouts.
 - Work on your own branch (for example `member4-<model>`) and open a pull request into `main`.
 
 ---
@@ -377,19 +455,51 @@ _(Add your notes and conclusions here.)_
 
 _(Draft, to be checked by the team after all models are finished.)_
 
-- **Non-linear models win clearly.** On 14class, 15s, XGBoost (test macro F1 0.824), SVM with RBF kernel (0.820),
-  ANN / MLP (0.817) and Random Forest (0.811) are all far above tuned Logistic Regression (0.574). The class boundaries
-  in the 21 time-based features are curved, so a linear model cannot separate the 14 classes well.
-- **The top four are very close.** Their differences (about 0.01 macro F1) are about the size of the CV standard deviation
-  (0.007 to 0.015), so none of them is clearly better. XGBoost has the best accuracy and MCC; the SVM has the best balanced
-  accuracy and the smallest train/CV gap among the tree and kernel models.
+- **Non-linear models win clearly.** On 14class, 15s, XGBoost (test macro F1 0.846), Random Forest (0.828), SVM with RBF
+  kernel (0.828) and ANN / MLP (0.827) are all far above tuned Logistic Regression (0.593). The class boundaries in the 23
+  time-based features are curved, so a linear model cannot separate the 14 classes well.
+- **XGBoost is the best model.** It is about 0.02 macro F1 ahead of the other three non-linear models on the test set and in CV
+  (0.847 vs 0.829 to 0.835), which is larger than the CV standard deviations (0.003 to 0.011). It also has the best accuracy,
+  balanced accuracy and MCC. Random Forest, SVM and MLP are very close to each other; the MLP has the smallest train/test gap.
 - **No leakage, honest scores.** All tuning used group-aware 5-fold CV on the training set only, and every model's CV and
-  test scores agree within about 0.01, so the reported test scores are reliable.
-- **The same mistakes appear in every model.** `BROWSING` ↔ `VPN-BROWSING`, `VPN-CHAT` ↔ `VPN-FT` and `CHAT` ↔ `VPN-CHAT`
+  test scores agree within about 0.01. Because near-duplicate flows from the same session can still be on both sides of the
+  split (no session ID exists), all test scores are probably slightly optimistic, for every model in the same way.
+- **The same mistakes appear in every non-linear model.** `BROWSING` ↔ `VPN-BROWSING`, `VPN-CHAT` ↔ `VPN-FT` and `VPN-BROWSING` ↔ `VPN-CHAT`
   are the most confused pairs. The VPN changes the content more than the timing, so this is a limit of the time-based features.
-- **Shorter windows work best.** 15s (and 30s / 60s) give the best scores; 120s is the weakest for every model, partly because it has the fewest rows.
-- **More data would help.** The learning curves of all strong models are still rising. Next steps: more data for the small
-  VPN classes, extra features such as packet sizes, or a two-step model (first the application type, then VPN or not).
+- **Shorter windows work best.** With the 15s settings, 15s gives the best test macro F1 for every model (for the SVM,
+  15s and 30s are equal: 0.828), and 30s is close behind; 120s is the weakest for every model except Logistic Regression
+  (60s), partly because it has the fewest rows. In the earlier results 60s looked about as good as 15s for XGBoost; that
+  came partly from the wrong column names.
+- **The real `min_fiat` / `min_biat` features matter.** They were missing from the earlier 21-feature files and are now among
+  the top five permutation features for XGBoost and Random Forest; every tuned model improved after the fix
+  (test macro F1: Logistic Regression 0.574 → 0.593, MLP 0.817 → 0.827, XGBoost 0.824 → 0.846, Random Forest 0.811 → 0.828,
+  SVM 0.820 → 0.828).
+- **Next steps:** more data for the small VPN classes, extra features such as packet sizes, or a two-step model (first the
+  application type, then VPN or not). This is now possible because the 7class and 14class files share one test set.
+
+---
+
+## Corrections
+
+An audit of the repository found the issues below. All of them are fixed, and all processed data, models, notebooks
+and documents were re-run or rewritten.
+
+| Issue | Fix |
+|---|---|
+| The 15s, 30s and 120s ARFF headers name the `fiat`/`biat` columns wrongly, so the 21 "common" features were different physical features in different files | `load_data.py` renames the columns by position to the 60s names; all files now use the same 23 correct features. Evidence in `notebooks/01_dataset_inspection.ipynb` |
+| 7class files were split on their own, so a flow could be in the 14class train set and the 7class test set | 7class files are now the 14class split with `VPN-` removed from the label (same rows, same test set) |
+| The dataset audit script treated the wrong 15s header as the correct schema | `src/preprocessing/01_audit_datasets.py` now treats the 60s header as correct and reports which files have the shifted header |
+| XGBoost and Random Forest permutation importance used the test set | Both now measure it on the training CV folds (`cv_permutation_importance` in `src/models/member3_utils.py`) |
+| XGBoost timeout table called "tuned" for every timeout | The settings are tuned on 15s only; the notebook and README now say so |
+| README compared XGBoost with the untuned first Logistic Regression only (the "2.4x" claim) | Comparisons now use the tuned Logistic Regression (log1p, scaled, tuned with group CV) |
+| Results in several places (`results/random_forest/`, `reports/figures/`, loose `reports/results/logreg_*.csv`, `artifacts/models/`) | Every model writes to `reports/results/<model>/`; first versions are in `first_version/` subfolders |
+| Member labels for Random Forest were unclear and RF was missing from the model table | Member 3 = XGBoost, Random Forest and SVM; all models are in the comparison table |
+| `notebooks/01_dataset_inspection.ipynb` and `data/README.md` were empty | Both written |
+| `requirements.txt` had no versions | Exact versions pinned |
+| `min_flowiat` values below -1 were not documented | Counted and documented (kept unchanged) |
+| Group split removes only exact duplicates | Stated as a limitation (no session ID exists in the data) |
+
+---
 
 ## Branch protection checks
 

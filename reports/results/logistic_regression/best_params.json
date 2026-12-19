@@ -1,6 +1,6 @@
 {
-  "C": 100,
+  "C": 10,
   "class_weight": null,
-  "penalty": "l2",
-  "solver": "lbfgs"
+  "penalty": "l1",
+  "solver": "saga"
 }

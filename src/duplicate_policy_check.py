@@ -1,18 +1,13 @@
 """
 duplicate_policy_check.py
-Measures exact duplicates and label conflicts on the 21 common features,
+Measures exact duplicates and label conflicts on all 23 features,
 for all timeouts and both tasks. Measures only: nothing is saved or deleted.
 """
 
 import pandas as pd
-from load_data import load_arff, TIMEOUTS
+from load_data import load_arff, TIMEOUTS, FEATURES
 
-COMMON = [
-    'duration', 'min_fiat', 'min_biat', 'max_fiat', 'max_biat', 'mean_fiat',
-    'mean_biat', 'flowPktsPerSecond', 'flowBytesPerSecond', 'min_flowiat',
-    'max_flowiat', 'mean_flowiat', 'std_flowiat', 'min_active', 'mean_active',
-    'max_active', 'std_active', 'min_idle', 'mean_idle', 'max_idle', 'std_idle',
-]
+COMMON = FEATURES  # all 23 features, correctly named by load_arff
 
 
 def analyse(df):

@@ -1,3 +1,7 @@
+"""First version of Logistic Regression on all four timeouts (Member 2): StandardScaler +
+LogisticRegression, baseline and class_weight="balanced", no tuning. Kept for reference.
+Outputs go to reports/results/logistic_regression/first_version/.
+"""
 
 from pathlib import Path
 
@@ -25,26 +29,19 @@ from sklearn.metrics import (
 # --------------------------------------------------
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from load_data import FEATURES  # all 23 features, correctly named  # noqa: E402
 
 DATA_DIR = PROJECT_ROOT / "data" / "processed"
-FIGURES_DIR = PROJECT_ROOT / "reports" / "figures"
-RESULTS_DIR = PROJECT_ROOT / "reports" / "results"
-MODELS_DIR = PROJECT_ROOT / "artifacts" / "models"
+FIGURES_DIR = PROJECT_ROOT / "reports" / "results" / "logistic_regression" / "first_version" / "figures"
+RESULTS_DIR = PROJECT_ROOT / "reports" / "results" / "logistic_regression" / "first_version"
+MODELS_DIR = RESULTS_DIR / "model"  # *.joblib files are not committed (see .gitignore)
 
 TIMEOUTS = [15, 30, 60, 120]
 
 TARGET = "label"
 
-FEATURES = [
-    "duration", "min_fiat", "min_biat",
-    "max_fiat", "max_biat", "mean_fiat",
-    "mean_biat", "flowPktsPerSecond",
-    "flowBytesPerSecond", "min_flowiat",
-    "max_flowiat", "mean_flowiat", "std_flowiat",
-    "min_active", "mean_active", "max_active",
-    "std_active", "min_idle", "mean_idle",
-    "max_idle", "std_idle"
-]
 
 
 # Create output directories

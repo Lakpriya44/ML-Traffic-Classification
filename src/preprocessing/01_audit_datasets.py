@@ -42,36 +42,20 @@ for timeout in TIMEOUTS:
 # ============================================================
 # 3. VERIFIED FEATURE SCHEMA
 # ============================================================
+# The CORRECT header is the one in the 60s files. The 15s, 30s and 120s files
+# use a shifted header text ("total_fiat, total_biat, min_fiat, ..."), but their
+# values follow the 60s order. See src/load_data.py for the evidence.
+# Files with the shifted header are reported as "wrong header" and their columns
+# are renamed by position before the rest of the audit.
 
-FEATURE_COLUMNS = [
-    "duration",
-    "total_fiat",
-    "total_biat",
-    "min_fiat",
-    "min_biat",
-    "max_fiat",
-    "max_biat",
-    "mean_fiat",
-    "mean_biat",
-    "flowPktsPerSecond",
-    "flowBytesPerSecond",
-    "min_flowiat",
-    "max_flowiat",
-    "mean_flowiat",
-    "std_flowiat",
-    "min_active",
-    "mean_active",
-    "max_active",
-    "std_active",
-    "min_idle",
-    "mean_idle",
-    "max_idle",
-    "std_idle",
-]
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from load_data import FEATURES as FEATURE_COLUMNS, WRONG_HEADER  # noqa: E402
 
 TARGET_COLUMN = "class1"
 
 EXPECTED_COLUMNS = FEATURE_COLUMNS + [TARGET_COLUMN]
+WRONG_COLUMNS = WRONG_HEADER + [TARGET_COLUMN]
 
 
 # ============================================================
@@ -162,6 +146,14 @@ def audit_dataset(dataset_name, file_path):
     # --------------------------------------------------------
 
     actual_columns = list(df.columns)
+    if actual_columns == EXPECTED_COLUMNS:
+        header_status = "correct"
+    elif actual_columns == WRONG_COLUMNS:
+        header_status = "wrong (shifted fiat/biat names, renamed by position)"
+        df.columns = EXPECTED_COLUMNS
+        actual_columns = EXPECTED_COLUMNS
+    else:
+        header_status = "unknown"
     schema_matches = actual_columns == EXPECTED_COLUMNS
 
     missing_columns = sorted(set(EXPECTED_COLUMNS) - set(actual_columns))
@@ -170,7 +162,8 @@ def audit_dataset(dataset_name, file_path):
     print(f"\nShape: {df.shape}")
     print(f"Expected columns: {len(EXPECTED_COLUMNS)}")
     print(f"Actual columns: {len(actual_columns)}")
-    print(f"Schema matches: {schema_matches}")
+    print(f"Original header: {header_status}")
+    print(f"Schema matches after renaming: {schema_matches}")
     print(f"Excluded blank records: {excluded_blank_records}")
 
     if not schema_matches:
@@ -261,6 +254,7 @@ def audit_dataset(dataset_name, file_path):
         "dataset": dataset_name,
         "records": len(df),
         "columns": len(df.columns),
+        "original_header": header_status,
         "schema_matches": schema_matches,
         "missing_columns": str(missing_columns) if missing_columns else "None",
         "unexpected_columns": (
@@ -324,6 +318,7 @@ def main():
             [
                 "dataset",
                 "records",
+                "original_header",
                 "schema_matches",
                 "missing_values",
                 "infinite_values",

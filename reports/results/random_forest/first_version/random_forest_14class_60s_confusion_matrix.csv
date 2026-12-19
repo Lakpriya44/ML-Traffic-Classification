@@ -1,0 +1,15 @@
+,predicted_BROWSING,predicted_CHAT,predicted_FT,predicted_MAIL,predicted_P2P,predicted_STREAMING,predicted_VOIP,predicted_VPN-BROWSING,predicted_VPN-CHAT,predicted_VPN-FT,predicted_VPN-MAIL,predicted_VPN-P2P,predicted_VPN-STREAMING,predicted_VPN-VOIP
+actual_BROWSING,443,8,3,3,3,0,0,35,0,3,0,2,0,0
+actual_CHAT,14,107,0,4,3,0,0,2,12,4,0,2,0,3
+actual_FT,8,0,208,8,3,0,2,4,1,6,2,0,0,0
+actual_MAIL,3,1,2,129,1,0,0,2,0,1,6,1,0,1
+actual_P2P,2,2,1,0,181,0,1,2,0,2,0,5,0,4
+actual_STREAMING,6,0,1,0,0,22,0,5,2,4,0,3,1,0
+actual_VOIP,3,0,3,0,0,0,337,4,0,0,0,0,0,12
+actual_VPN-BROWSING,35,7,1,0,1,2,0,414,13,11,0,4,2,2
+actual_VPN-CHAT,4,5,2,3,1,0,2,8,65,1,2,0,0,3
+actual_VPN-FT,5,9,0,9,5,1,0,14,3,113,1,4,2,3
+actual_VPN-MAIL,1,2,3,16,0,0,0,2,0,2,37,1,0,0
+actual_VPN-P2P,1,0,0,0,10,1,1,2,0,1,0,100,3,2
+actual_VPN-STREAMING,0,0,2,1,0,0,0,0,0,1,0,2,33,0
+actual_VPN-VOIP,4,2,0,0,1,0,15,4,0,2,0,1,0,293
