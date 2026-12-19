@@ -500,7 +500,7 @@ and documents were re-run or rewritten.
 
 ## Branch protection checks
 
-Every push and every pull request into `main` runs `.github/workflows/protect-main.yml`. It fails if any commit message, author or committer, file name or file content mentions the blocked AI keywords (including `Co-Authored-By` trailers), and it fails if `main` is force-pushed.
+Every push and every pull request into `main` runs `.github/workflows/protect-main.yml`. It fails if any commit message, author or committer, file name or file content mentions the blocked AI keywords (including `Co-Authored-By` trailers; GitHub's automatic "Merge pull request #N from ..." line is skipped), and it fails if `main` is force-pushed.
 
 To catch this before pushing, enable the local hook once:
 

@@ -18,7 +18,10 @@ RANGE="$HEAD"
 
 echo "Checking commits in $RANGE"
 for sha in $(git rev-list "$RANGE"); do
-  info="$(git show -s --format='%an <%ae>%n%cn <%ce>%n%B' "$sha")"
+  # GitHub's automatic "Merge pull request #N from owner/branch" line only
+  # names a branch, so it is skipped.
+  info="$(git show -s --format='%an <%ae>%n%cn <%ce>%n%B' "$sha" \
+    | grep -Ev '^Merge pull request #[0-9]+ from [^ ]+$' || true)"
   if echo "$info" | grep -Eiq "$PATTERN"; then
     echo "::error::Commit $sha mentions a blocked keyword:"
     echo "$info" | grep -Ein "$PATTERN" | sed 's/^/    /'
