@@ -1,3 +1,7 @@
+"""First version of Logistic Regression (Member 2): StandardScaler + LogisticRegression,
+no tuning, 14class 15s. Kept for reference; the main version is notebooks/04a_logistic_regression.ipynb.
+Outputs go to reports/results/logistic_regression/first_version/.
+"""
 
 from pathlib import Path
 import pandas as pd
@@ -13,17 +17,9 @@ DATA_DIR = PROJECT_ROOT / "data" / "processed"
 TRAIN_FILE = DATA_DIR / "14class_15s_train.csv"
 TEST_FILE = DATA_DIR / "14class_15s_test.csv"
 
-# The 21 numerical features selected during preprocessing
-FEATURES = [
-    "duration", "min_fiat", "min_biat",
-    "max_fiat", "max_biat", "mean_fiat",
-    "mean_biat", "flowPktsPerSecond",
-    "flowBytesPerSecond", "min_flowiat",
-    "max_flowiat", "mean_flowiat", "std_flowiat",
-    "min_active", "mean_active", "max_active",
-    "std_active", "min_idle", "mean_idle",
-    "max_idle", "std_idle"
-]
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from load_data import FEATURES  # all 23 features, correctly named  # noqa: E402
 
 TARGET = "label"
 
@@ -138,7 +134,7 @@ plt.yticks(rotation=0)
 plt.tight_layout()
 
 # Create the figures directory
-FIGURES_DIR = PROJECT_ROOT / "reports" / "figures"
+FIGURES_DIR = PROJECT_ROOT / "reports" / "results" / "logistic_regression" / "first_version" / "figures"
 FIGURES_DIR.mkdir(parents=True, exist_ok=True)
 
 # Save the confusion matrix
@@ -235,7 +231,7 @@ plt.yticks(rotation=0)
 plt.tight_layout()
 
 # Save the confusion matrix
-FIGURES_DIR = PROJECT_ROOT / "reports" / "figures"
+FIGURES_DIR = PROJECT_ROOT / "reports" / "results" / "logistic_regression" / "first_version" / "figures"
 FIGURES_DIR.mkdir(parents=True, exist_ok=True)
 
 plt.savefig(
@@ -253,8 +249,8 @@ print("\nBalanced confusion matrix saved successfully!")
 import joblib
 
 # Create output directories
-RESULTS_DIR = PROJECT_ROOT / "reports" / "results"
-MODELS_DIR = PROJECT_ROOT / "artifacts" / "models"
+RESULTS_DIR = PROJECT_ROOT / "reports" / "results" / "logistic_regression" / "first_version"
+MODELS_DIR = RESULTS_DIR / "model"  # *.joblib files are not committed (see .gitignore)
 
 RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 MODELS_DIR.mkdir(parents=True, exist_ok=True)

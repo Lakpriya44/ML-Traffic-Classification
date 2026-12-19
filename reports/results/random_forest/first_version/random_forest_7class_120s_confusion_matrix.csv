@@ -1,0 +1,8 @@
+,predicted_BROWSING,predicted_CHAT,predicted_FT,predicted_MAIL,predicted_P2P,predicted_STREAMING,predicted_VOIP
+actual_BROWSING,910,11,7,4,13,4,0
+actual_CHAT,30,64,6,6,4,0,0
+actual_FT,41,6,159,7,12,2,0
+actual_MAIL,8,7,6,73,0,1,0
+actual_P2P,15,4,2,0,293,5,0
+actual_STREAMING,10,0,4,0,6,44,0
+actual_VOIP,2,0,2,0,3,0,147

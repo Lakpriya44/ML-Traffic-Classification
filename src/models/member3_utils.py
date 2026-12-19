@@ -77,3 +77,33 @@ def top_confused_pairs(cm_counts, n=3):
             rows.append({"class_a": a, "class_b": b, "a_predicted_as_b": a_as_b,
                          "b_predicted_as_a": b_as_a, "total_confusions": a_as_b + b_as_a})
     return pd.DataFrame(rows).sort_values("total_confusions", ascending=False).head(n).reset_index(drop=True)
+
+
+def cv_permutation_importance(estimator, X, y, groups, scoring="f1_macro", n_repeats=5,
+                              balanced_weights=False, n_jobs=1, random_state=42):
+    """Permutation importance measured on the group-aware CV folds of the TRAINING set.
+
+    For each of the 5 folds the model is trained on the other 4 folds, then each feature is shuffled
+    on the held-out fold and the drop in the score is recorded. The test set is not used, so it stays
+    untouched until the final evaluation. Returns a DataFrame (one row per feature) with the mean and
+    standard deviation over all folds and repeats.
+
+    balanced_weights=True passes balanced sample weights (computed on the training part of each fold)
+    to fit(), for models such as XGBoost that take sample_weight instead of class_weight.
+    """
+    from sklearn.base import clone
+    from sklearn.inspection import permutation_importance
+    from sklearn.utils.class_weight import compute_sample_weight
+
+    y = np.asarray(y)
+    drops = []
+    for tr_idx, va_idx in get_cv().split(X, y, groups=groups):
+        model = clone(estimator)
+        fit_kw = {"sample_weight": compute_sample_weight("balanced", y[tr_idx])} if balanced_weights else {}
+        model.fit(X.iloc[tr_idx], y[tr_idx], **fit_kw)
+        res = permutation_importance(model, X.iloc[va_idx], y[va_idx], scoring=scoring,
+                                     n_repeats=n_repeats, random_state=random_state, n_jobs=n_jobs)
+        drops.append(res.importances)  # shape (n_features, n_repeats)
+    drops = np.concatenate(drops, axis=1)
+    return pd.DataFrame({"permutation_mean": drops.mean(axis=1),
+                         "permutation_std": drops.std(axis=1)}, index=X.columns)

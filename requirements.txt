@@ -1,9 +1,14 @@
-numpy
-pandas
-scipy
-scikit-learn
-matplotlib
-seaborn
-xgboost
-jupyter
-joblib
+# Exact versions used to produce every result in this repository (Python 3.13).
+# scikit-learn must stay below 1.10: notebook 04a uses LogisticRegression(penalty=...),
+# which scikit-learn 1.10 removed.
+numpy==2.5.5
+pandas==3.1.2
+scipy==1.18.1
+scikit-learn==1.9.1
+matplotlib==3.11.2
+seaborn==0.13.2
+xgboost==3.2.0
+joblib==1.6.0
+jupyter==1.1.1
+nbconvert==7.18.0
+ipykernel==7.4.0
