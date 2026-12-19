@@ -106,6 +106,8 @@ are in `src/investigations/` and `notebooks/01_dataset_inspection.ipynb`. Summar
 
 ```
 ML-Traffic-Classification/
+├── .github/workflows/
+│   └── protect-main.yml           keyword check and main-branch guard (see "Branch protection checks")
 ├── data/
 │   ├── README.md                  data description, column-name fix, processing steps
 │   ├── raw/Scenario_B/            original ARFF files (15s, 30s, 60s, 120s + AllinOne)
@@ -134,6 +136,9 @@ ML-Traffic-Classification/
 │   ├── preprocessing/             dataset audit
 │   ├── investigations/            data quality checks
 │   └── models/                    model scripts and helpers
+├── scripts/
+│   ├── check_no_ai_mentions.sh    keyword check used by the workflow and the hook
+│   └── hooks/pre-push             optional local pre-push hook
 ├── requirements.txt
 └── README.md
 ```
@@ -496,3 +501,15 @@ and documents were re-run or rewritten.
 | `requirements.txt` had no versions | Exact versions pinned |
 | `min_flowiat` values below -1 were not documented | Counted and documented (kept unchanged) |
 | Group split removes only exact duplicates | Stated as a limitation (no session ID exists in the data) |
+
+---
+
+## Branch protection checks
+
+Every push and every pull request into `main` runs `.github/workflows/protect-main.yml`. It fails if any commit message, author or committer, file name or file content mentions the blocked AI keywords (including `Co-Authored-By` trailers), and it fails if `main` is force-pushed.
+
+To catch this before pushing, enable the local hook once:
+
+```bash
+git config core.hooksPath scripts/hooks
+```

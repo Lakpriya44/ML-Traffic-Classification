@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Local pre-push hook. Enable once with:  git config core.hooksPath scripts/hooks
+set -euo pipefail
+ZERO=0000000000000000000000000000000000000000
+while read -r local_ref local_sha remote_ref remote_sha; do
+  [ "$local_sha" = "$ZERO" ] && continue
+  bash "$(git rev-parse --show-toplevel)/scripts/check_no_ai_mentions.sh" "$remote_sha" "$local_sha"
+done
