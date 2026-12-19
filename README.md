@@ -13,7 +13,7 @@ Each team member trains and evaluates **one model** on the same processed data, 
 |---|---|---|---|---|
 | Member 1 | _(add name)_ | _(add handle)_ | Data inspection, cleaning and processed train/test files | Done |
 | Member 2 | _(add name)_ | _(add handle)_ | Logistic Regression + ANN (MLP) | Done |
-| Member 3 | _(add name)_ | _(add handle)_ | XGBoost | Done |
+| Member 3 | _(add name)_ | _(add handle)_ | XGBoost, Random Forest, SVM | Done |
 | Member 4 | _(add name)_ | _(add handle)_ | _(add model)_ | _(add status)_ |
 | Member 5 | _(add name)_ | _(add handle)_ | _(add model)_ | _(add status)_ |
 
@@ -375,7 +375,21 @@ _(Add your notes and conclusions here.)_
 
 ## Conclusion
 
-_(To be written by the team after all models are finished.)_
+_(Draft, to be checked by the team after all models are finished.)_
+
+- **Non-linear models win clearly.** On 14class, 15s, XGBoost (test macro F1 0.824), SVM with RBF kernel (0.820),
+  ANN / MLP (0.817) and Random Forest (0.811) are all far above tuned Logistic Regression (0.574). The class boundaries
+  in the 21 time-based features are curved, so a linear model cannot separate the 14 classes well.
+- **The top four are very close.** Their differences (about 0.01 macro F1) are about the size of the CV standard deviation
+  (0.007 to 0.015), so none of them is clearly better. XGBoost has the best accuracy and MCC; the SVM has the best balanced
+  accuracy and the smallest train/CV gap among the tree and kernel models.
+- **No leakage, honest scores.** All tuning used group-aware 5-fold CV on the training set only, and every model's CV and
+  test scores agree within about 0.01, so the reported test scores are reliable.
+- **The same mistakes appear in every model.** `BROWSING` ↔ `VPN-BROWSING`, `VPN-CHAT` ↔ `VPN-FT` and `CHAT` ↔ `VPN-CHAT`
+  are the most confused pairs. The VPN changes the content more than the timing, so this is a limit of the time-based features.
+- **Shorter windows work best.** 15s (and 30s / 60s) give the best scores; 120s is the weakest for every model, partly because it has the fewest rows.
+- **More data would help.** The learning curves of all strong models are still rising. Next steps: more data for the small
+  VPN classes, extra features such as packet sizes, or a two-step model (first the application type, then VPN or not).
 
 ## Branch protection checks
 
