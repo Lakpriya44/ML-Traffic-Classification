@@ -1,4 +1,4 @@
 model,settings,train_macro_f1,cv_macro_f1,cv_std,fit_time_s
-linear (best coarse),"{'kernel': 'linear', 'C': 1000.0, 'class_weight': None}",0.6021943834798853,0.5864528899525968,0.025575575817049463,75.32476215362549
-poly (best coarse),"{'kernel': 'poly', 'C': 1000.0, 'class_weight': None, 'gamma': 0.1, 'degree': 3}",0.875505422509536,0.8027531824224043,0.002307789498821064,29.501271200180053
-rbf (tuned),"{'C': 100.0, 'class_weight': None, 'gamma': 1.0, 'kernel': 'rbf'}",0.9268985781978589,0.8226204171293212,0.007110204877442506,2.074458694458008
+linear (best coarse),"{'kernel': 'linear', 'C': 1000.0, 'class_weight': None}",0.6329660310027154,0.6237652947554556,0.016829649513689003,80.52110180854797
+poly (best coarse),"{'kernel': 'poly', 'C': 1000.0, 'class_weight': None, 'gamma': 0.1, 'degree': 3}",0.9143617869747048,0.8201940533575464,0.004428625233325403,29.319362545013426
+rbf (tuned),"{'C': 100.0, 'class_weight': None, 'gamma': 1.0, 'kernel': 'rbf'}",0.9474511691798698,0.8341668053783857,0.003425221307950026,1.9263264656066894
