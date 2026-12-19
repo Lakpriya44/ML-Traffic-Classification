@@ -73,7 +73,7 @@ def plot_learning_curve(model_name, estimator, X, y, groups, out_root=None):
     for m, s, lab in [("train_mean", "train_std", "Training"), ("val_mean", "val_std", "Validation (CV)")]:
         ax.plot(df.train_size, df[m], marker="o", label=lab)
         ax.fill_between(df.train_size, df[m] - df[s], df[m] + df[s], alpha=0.2)
-    ax.set_xlabel("Training rows"); ax.set_ylabel("Macro F1"); ax.set_ylim(0, 1.02); ax.grid(alpha=0.3)
+    ax.set_xlabel("Training rows"); ax.set_ylabel("Macro F1"); ax.set_xlim(left=0); ax.set_ylim(0, 1.02); ax.grid(alpha=0.3)
     ax.set_title(f"{model_name} learning curve"); ax.legend(); fig.tight_layout()
     fig.savefig(out / "learning_curve.png", dpi=150); plt.close(fig)
     return df
