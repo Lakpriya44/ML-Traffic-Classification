@@ -11,13 +11,10 @@ Each team member trains and evaluates models on the same processed data, so all 
 
 | Member | Name | GitHub | Responsibility | Status |
 |---|---|---|---|---|
-| Member 1 | _(add name)_ | _(add handle)_ | Data inspection, cleaning and processed train/test files | Done |
-| Member 2 | _(add name)_ | _(add handle)_ | Logistic Regression + ANN (MLP) | Done |
-| Member 3 | _(add name)_ | _(add handle)_ | XGBoost, Random Forest, SVM | Done |
-| Member 4 | _(add name)_ | _(add handle)_ | _(add model)_ | _(add status)_ |
-| Member 5 | _(add name)_ | _(add handle)_ | _(add model)_ | _(add status)_ |
-
-> Each member: please fill in your own row and your own section below.
+| Member 1 | Denuwan Lakpriya | @Lakpriya44 | Data inspection, cleaning and processed train/test files | Done |
+| Member 2 | Chandima Wanasinghe | @eg20235941 | Logistic Regression + ANN (MLP) | Done |
+| Member 3 | Heshan Warnasiri | @Heshan16789 | Random Forest, SVM | Done |
+| Member 4 | Sunera Nilwakke | @SsBucci | XGBoost | Done |
 
 ---
 
