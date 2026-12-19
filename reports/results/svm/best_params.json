@@ -1,0 +1,6 @@
+{
+  "C": 100.0,
+  "class_weight": null,
+  "gamma": 1.0,
+  "kernel": "rbf"
+}

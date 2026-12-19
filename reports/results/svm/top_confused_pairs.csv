@@ -1,0 +1,4 @@
+class_a,class_b,a_predicted_as_b,b_predicted_as_a,total_confusions
+BROWSING,VPN-BROWSING,66,53,119
+VPN-CHAT,VPN-FT,16,21,37
+CHAT,VPN-CHAT,11,23,34
