@@ -1,0 +1,1690 @@
+|--- std_fiat <= 7212.67
+|   |--- mean_biat <= 16682.50
+|   |   |--- mean_fiat <= 4.50
+|   |   |   |--- flowBytesPerSecond <= 803.38
+|   |   |   |   |--- flowPktsPerSecond <= 9.75
+|   |   |   |   |   |--- flowPktsPerSecond <= 3.66
+|   |   |   |   |   |   |--- flowBytesPerSecond <= 19.43
+|   |   |   |   |   |   |   |--- class: CHAT
+|   |   |   |   |   |   |--- flowBytesPerSecond >  19.43
+|   |   |   |   |   |   |   |--- mean_flowiat <= 2253316.00
+|   |   |   |   |   |   |   |   |--- class: P2P
+|   |   |   |   |   |   |   |--- mean_flowiat >  2253316.00
+|   |   |   |   |   |   |   |   |--- class: VPN-P2P
+|   |   |   |   |   |--- flowPktsPerSecond >  3.66
+|   |   |   |   |   |   |--- flowPktsPerSecond <= 7.56
+|   |   |   |   |   |   |   |--- duration <= 279489.00
+|   |   |   |   |   |   |   |   |--- flowBytesPerSecond <= 350.27
+|   |   |   |   |   |   |   |   |   |--- class: VPN-P2P
+|   |   |   |   |   |   |   |   |--- flowBytesPerSecond >  350.27
+|   |   |   |   |   |   |   |   |   |--- flowPktsPerSecond <= 7.38
+|   |   |   |   |   |   |   |   |   |   |--- flowBytesPerSecond <= 370.24
+|   |   |   |   |   |   |   |   |   |   |   |--- class: VPN-FT
+|   |   |   |   |   |   |   |   |   |   |--- flowBytesPerSecond >  370.24
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |   |   |   |--- flowPktsPerSecond >  7.38
+|   |   |   |   |   |   |   |   |   |   |--- flowBytesPerSecond <= 387.66
+|   |   |   |   |   |   |   |   |   |   |   |--- class: VPN-FT
+|   |   |   |   |   |   |   |   |   |   |--- flowBytesPerSecond >  387.66
+|   |   |   |   |   |   |   |   |   |   |   |--- class: VPN-FT
+|   |   |   |   |   |   |   |--- duration >  279489.00
+|   |   |   |   |   |   |   |   |--- flowBytesPerSecond <= 363.00
+|   |   |   |   |   |   |   |   |   |--- flowBytesPerSecond <= 328.36
+|   |   |   |   |   |   |   |   |   |   |--- min_flowiat <= 303497.50
+|   |   |   |   |   |   |   |   |   |   |   |--- class: VPN-P2P
+|   |   |   |   |   |   |   |   |   |   |--- min_flowiat >  303497.50
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |   |   |   |--- flowBytesPerSecond >  328.36
+|   |   |   |   |   |   |   |   |   |   |--- class: VPN-FT
+|   |   |   |   |   |   |   |   |--- flowBytesPerSecond >  363.00
+|   |   |   |   |   |   |   |   |   |--- class: VPN-P2P
+|   |   |   |   |   |   |--- flowPktsPerSecond >  7.56
+|   |   |   |   |   |   |   |--- flowBytesPerSecond <= 457.90
+|   |   |   |   |   |   |   |   |--- flowBytesPerSecond <= 376.15
+|   |   |   |   |   |   |   |   |   |--- class: FT
+|   |   |   |   |   |   |   |   |--- flowBytesPerSecond >  376.15
+|   |   |   |   |   |   |   |   |   |--- class: VPN-FT
+|   |   |   |   |   |   |   |--- flowBytesPerSecond >  457.90
+|   |   |   |   |   |   |   |   |--- flowPktsPerSecond <= 9.24
+|   |   |   |   |   |   |   |   |   |--- class: VPN-CHAT
+|   |   |   |   |   |   |   |   |--- flowPktsPerSecond >  9.24
+|   |   |   |   |   |   |   |   |   |--- duration <= 206720.00
+|   |   |   |   |   |   |   |   |   |   |--- class: VPN-FT
+|   |   |   |   |   |   |   |   |   |--- duration >  206720.00
+|   |   |   |   |   |   |   |   |   |   |--- class: VPN-FT
+|   |   |   |   |--- flowPktsPerSecond >  9.75
+|   |   |   |   |   |--- flowBytesPerSecond <= 528.85
+|   |   |   |   |   |   |--- mean_flowiat <= 173410.00
+|   |   |   |   |   |   |   |--- flowPktsPerSecond <= 11.62
+|   |   |   |   |   |   |   |   |--- flowPktsPerSecond <= 11.60
+|   |   |   |   |   |   |   |   |   |--- mean_flowiat <= 172444.50
+|   |   |   |   |   |   |   |   |   |   |--- class: CHAT
+|   |   |   |   |   |   |   |   |   |--- mean_flowiat >  172444.50
+|   |   |   |   |   |   |   |   |   |   |--- flowPktsPerSecond <= 11.59
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 3
+|   |   |   |   |   |   |   |   |   |   |--- flowPktsPerSecond >  11.59
+|   |   |   |   |   |   |   |   |   |   |   |--- class: CHAT
+|   |   |   |   |   |   |   |   |--- flowPktsPerSecond >  11.60
+|   |   |   |   |   |   |   |   |   |--- class: CHAT
+|   |   |   |   |   |   |   |--- flowPktsPerSecond >  11.62
+|   |   |   |   |   |   |   |   |--- min_flowiat <= 169237.00
+|   |   |   |   |   |   |   |   |   |--- class: CHAT
+|   |   |   |   |   |   |   |   |--- min_flowiat >  169237.00
+|   |   |   |   |   |   |   |   |   |--- mean_flowiat <= 170354.00
+|   |   |   |   |   |   |   |   |   |   |--- class: VPN-CHAT
+|   |   |   |   |   |   |   |   |   |--- mean_flowiat >  170354.00
+|   |   |   |   |   |   |   |   |   |   |--- flowBytesPerSecond <= 501.86
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 4
+|   |   |   |   |   |   |   |   |   |   |--- flowBytesPerSecond >  501.86
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |--- mean_flowiat >  173410.00
+|   |   |   |   |   |   |   |--- mean_flowiat <= 185729.00
+|   |   |   |   |   |   |   |   |--- duration <= 173575.00
+|   |   |   |   |   |   |   |   |   |--- class: VPN-CHAT
+|   |   |   |   |   |   |   |   |--- duration >  173575.00
+|   |   |   |   |   |   |   |   |   |--- min_flowiat <= 173636.50
+|   |   |   |   |   |   |   |   |   |   |--- class: CHAT
+|   |   |   |   |   |   |   |   |   |--- min_flowiat >  173636.50
+|   |   |   |   |   |   |   |   |   |   |--- flowBytesPerSecond <= 473.87
+|   |   |   |   |   |   |   |   |   |   |   |--- class: VPN-CHAT
+|   |   |   |   |   |   |   |   |   |   |--- flowBytesPerSecond >  473.87
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 6
+|   |   |   |   |   |   |   |--- mean_flowiat >  185729.00
+|   |   |   |   |   |   |   |   |--- class: CHAT
+|   |   |   |   |   |--- flowBytesPerSecond >  528.85
+|   |   |   |   |   |   |--- duration <= 126993.50
+|   |   |   |   |   |   |   |--- class: VPN-P2P
+|   |   |   |   |   |   |--- duration >  126993.50
+|   |   |   |   |   |   |   |--- duration <= 190129.50
+|   |   |   |   |   |   |   |   |--- flowPktsPerSecond <= 12.07
+|   |   |   |   |   |   |   |   |   |--- duration <= 166061.00
+|   |   |   |   |   |   |   |   |   |   |--- class: CHAT
+|   |   |   |   |   |   |   |   |   |--- duration >  166061.00
+|   |   |   |   |   |   |   |   |   |   |--- class: VPN-FT
+|   |   |   |   |   |   |   |   |--- flowPktsPerSecond >  12.07
+|   |   |   |   |   |   |   |   |   |--- flowBytesPerSecond <= 769.51
+|   |   |   |   |   |   |   |   |   |   |--- class: VPN-FT
+|   |   |   |   |   |   |   |   |   |--- flowBytesPerSecond >  769.51
+|   |   |   |   |   |   |   |   |   |   |--- class: VPN-CHAT
+|   |   |   |   |   |   |   |--- duration >  190129.50
+|   |   |   |   |   |   |   |   |--- class: VPN-CHAT
+|   |   |   |--- flowBytesPerSecond >  803.38
+|   |   |   |   |--- min_flowiat <= 107.00
+|   |   |   |   |   |--- flowBytesPerSecond <= 7252747.25
+|   |   |   |   |   |   |--- duration <= 74560.00
+|   |   |   |   |   |   |   |--- mean_flowiat <= 51.50
+|   |   |   |   |   |   |   |   |--- mean_flowiat <= 25.50
+|   |   |   |   |   |   |   |   |   |--- max_flowiat <= 17.50
+|   |   |   |   |   |   |   |   |   |   |--- class: VPN-FT
+|   |   |   |   |   |   |   |   |   |--- max_flowiat >  17.50
+|   |   |   |   |   |   |   |   |   |   |--- flowBytesPerSecond <= 4090909.12
+|   |   |   |   |   |   |   |   |   |   |   |--- class: VPN-FT
+|   |   |   |   |   |   |   |   |   |   |--- flowBytesPerSecond >  4090909.12
+|   |   |   |   |   |   |   |   |   |   |   |--- class: VPN-FT
+|   |   |   |   |   |   |   |   |--- mean_flowiat >  25.50
+|   |   |   |   |   |   |   |   |   |--- max_flowiat <= 42.00
+|   |   |   |   |   |   |   |   |   |   |--- max_flowiat <= 29.50
+|   |   |   |   |   |   |   |   |   |   |   |--- class: VPN-CHAT
+|   |   |   |   |   |   |   |   |   |   |--- max_flowiat >  29.50
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |   |   |   |--- max_flowiat >  42.00
+|   |   |   |   |   |   |   |   |   |   |--- class: VPN-FT
+|   |   |   |   |   |   |   |--- mean_flowiat >  51.50
+|   |   |   |   |   |   |   |   |--- min_flowiat <= 53.50
+|   |   |   |   |   |   |   |   |   |--- class: STREAMING
+|   |   |   |   |   |   |   |   |--- min_flowiat >  53.50
+|   |   |   |   |   |   |   |   |   |--- class: CHAT
+|   |   |   |   |   |   |--- duration >  74560.00
+|   |   |   |   |   |   |   |--- flowBytesPerSecond <= 19649.85
+|   |   |   |   |   |   |   |   |--- class: VPN-CHAT
+|   |   |   |   |   |   |   |--- flowBytesPerSecond >  19649.85
+|   |   |   |   |   |   |   |   |--- class: FT
+|   |   |   |   |   |--- flowBytesPerSecond >  7252747.25
+|   |   |   |   |   |   |--- flowBytesPerSecond <= 27850000.00
+|   |   |   |   |   |   |   |--- max_flowiat <= 15.50
+|   |   |   |   |   |   |   |   |--- class: STREAMING
+|   |   |   |   |   |   |   |--- max_flowiat >  15.50
+|   |   |   |   |   |   |   |   |--- class: VPN-BROWSING
+|   |   |   |   |   |   |--- flowBytesPerSecond >  27850000.00
+|   |   |   |   |   |   |   |--- min_flowiat <= 8.50
+|   |   |   |   |   |   |   |   |--- class: STREAMING
+|   |   |   |   |   |   |   |--- min_flowiat >  8.50
+|   |   |   |   |   |   |   |   |--- class: STREAMING
+|   |   |   |   |--- min_flowiat >  107.00
+|   |   |   |   |   |--- flowBytesPerSecond <= 3688.93
+|   |   |   |   |   |   |--- max_flowiat <= 71012.00
+|   |   |   |   |   |   |   |--- duration <= 50205.00
+|   |   |   |   |   |   |   |   |--- duration <= 40204.50
+|   |   |   |   |   |   |   |   |   |--- flowPktsPerSecond <= 52.82
+|   |   |   |   |   |   |   |   |   |   |--- class: VPN-VOIP
+|   |   |   |   |   |   |   |   |   |--- flowPktsPerSecond >  52.82
+|   |   |   |   |   |   |   |   |   |   |--- class: VPN-P2P
+|   |   |   |   |   |   |   |   |--- duration >  40204.50
+|   |   |   |   |   |   |   |   |   |--- class: FT
+|   |   |   |   |   |   |   |--- duration >  50205.00
+|   |   |   |   |   |   |   |   |--- flowBytesPerSecond <= 1476.04
+|   |   |   |   |   |   |   |   |   |--- class: CHAT
+|   |   |   |   |   |   |   |   |--- flowBytesPerSecond >  1476.04
+|   |   |   |   |   |   |   |   |   |--- mean_flowiat <= 52700.00
+|   |   |   |   |   |   |   |   |   |   |--- flowPktsPerSecond <= 38.16
+|   |   |   |   |   |   |   |   |   |   |   |--- class: CHAT
+|   |   |   |   |   |   |   |   |   |   |--- flowPktsPerSecond >  38.16
+|   |   |   |   |   |   |   |   |   |   |   |--- class: CHAT
+|   |   |   |   |   |   |   |   |   |--- mean_flowiat >  52700.00
+|   |   |   |   |   |   |   |   |   |   |--- class: CHAT
+|   |   |   |   |   |   |--- max_flowiat >  71012.00
+|   |   |   |   |   |   |   |--- min_flowiat <= 149099.00
+|   |   |   |   |   |   |   |   |--- max_flowiat <= 118478.50
+|   |   |   |   |   |   |   |   |   |--- min_flowiat <= 95693.00
+|   |   |   |   |   |   |   |   |   |   |--- class: VPN-P2P
+|   |   |   |   |   |   |   |   |   |--- min_flowiat >  95693.00
+|   |   |   |   |   |   |   |   |   |   |--- max_flowiat <= 103350.50
+|   |   |   |   |   |   |   |   |   |   |   |--- class: VPN-P2P
+|   |   |   |   |   |   |   |   |   |   |--- max_flowiat >  103350.50
+|   |   |   |   |   |   |   |   |   |   |   |--- class: VPN-P2P
+|   |   |   |   |   |   |   |   |--- max_flowiat >  118478.50
+|   |   |   |   |   |   |   |   |   |--- flowBytesPerSecond <= 1104.29
+|   |   |   |   |   |   |   |   |   |   |--- class: VPN-CHAT
+|   |   |   |   |   |   |   |   |   |--- flowBytesPerSecond >  1104.29
+|   |   |   |   |   |   |   |   |   |   |--- duration <= 125140.00
+|   |   |   |   |   |   |   |   |   |   |   |--- class: P2P
+|   |   |   |   |   |   |   |   |   |   |--- duration >  125140.00
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 5
+|   |   |   |   |   |   |   |--- min_flowiat >  149099.00
+|   |   |   |   |   |   |   |   |--- flowBytesPerSecond <= 1148.14
+|   |   |   |   |   |   |   |   |   |--- max_flowiat <= 405338.50
+|   |   |   |   |   |   |   |   |   |   |--- class: VPN-P2P
+|   |   |   |   |   |   |   |   |   |--- max_flowiat >  405338.50
+|   |   |   |   |   |   |   |   |   |   |--- class: P2P
+|   |   |   |   |   |   |   |   |--- flowBytesPerSecond >  1148.14
+|   |   |   |   |   |   |   |   |   |--- flowBytesPerSecond <= 3172.05
+|   |   |   |   |   |   |   |   |   |   |--- duration <= 176583.00
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 7
+|   |   |   |   |   |   |   |   |   |   |--- duration >  176583.00
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 8
+|   |   |   |   |   |   |   |   |   |--- flowBytesPerSecond >  3172.05
+|   |   |   |   |   |   |   |   |   |   |--- class: P2P
+|   |   |   |   |   |--- flowBytesPerSecond >  3688.93
+|   |   |   |   |   |   |--- flowBytesPerSecond <= 421412.95
+|   |   |   |   |   |   |   |--- flowPktsPerSecond <= 46.11
+|   |   |   |   |   |   |   |   |--- duration <= 160447.50
+|   |   |   |   |   |   |   |   |   |--- class: P2P
+|   |   |   |   |   |   |   |   |--- duration >  160447.50
+|   |   |   |   |   |   |   |   |   |--- class: P2P
+|   |   |   |   |   |   |   |--- flowPktsPerSecond >  46.11
+|   |   |   |   |   |   |   |   |--- flowBytesPerSecond <= 7287.64
+|   |   |   |   |   |   |   |   |   |--- mean_flowiat <= 25608.50
+|   |   |   |   |   |   |   |   |   |   |--- flowPktsPerSecond <= 85.26
+|   |   |   |   |   |   |   |   |   |   |   |--- class: STREAMING
+|   |   |   |   |   |   |   |   |   |   |--- flowPktsPerSecond >  85.26
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |   |   |   |--- mean_flowiat >  25608.50
+|   |   |   |   |   |   |   |   |   |   |--- class: STREAMING
+|   |   |   |   |   |   |   |   |--- flowBytesPerSecond >  7287.64
+|   |   |   |   |   |   |   |   |   |--- min_flowiat <= 1044.50
+|   |   |   |   |   |   |   |   |   |   |--- min_flowiat <= 483.50
+|   |   |   |   |   |   |   |   |   |   |   |--- class: FT
+|   |   |   |   |   |   |   |   |   |   |--- min_flowiat >  483.50
+|   |   |   |   |   |   |   |   |   |   |   |--- class: VPN-VOIP
+|   |   |   |   |   |   |   |   |   |--- min_flowiat >  1044.50
+|   |   |   |   |   |   |   |   |   |   |--- flowBytesPerSecond <= 15830.34
+|   |   |   |   |   |   |   |   |   |   |   |--- class: CHAT
+|   |   |   |   |   |   |   |   |   |   |--- flowBytesPerSecond >  15830.34
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |--- flowBytesPerSecond >  421412.95
+|   |   |   |   |   |   |   |--- max_flowiat <= 145.50
+|   |   |   |   |   |   |   |   |--- class: CHAT
+|   |   |   |   |   |   |   |--- max_flowiat >  145.50
+|   |   |   |   |   |   |   |   |--- class: P2P
+|   |   |--- mean_fiat >  4.50
+|   |   |   |--- min_fiat <= 2156.00
+|   |   |   |   |--- min_biat <= -0.50
+|   |   |   |   |   |--- duration <= 198.50
+|   |   |   |   |   |   |--- min_fiat <= 75.00
+|   |   |   |   |   |   |   |--- mean_fiat <= 40.75
+|   |   |   |   |   |   |   |   |--- flowBytesPerSecond <= 3138461.50
+|   |   |   |   |   |   |   |   |   |--- flowBytesPerSecond <= 2640692.62
+|   |   |   |   |   |   |   |   |   |   |--- class: VPN-MAIL
+|   |   |   |   |   |   |   |   |   |--- flowBytesPerSecond >  2640692.62
+|   |   |   |   |   |   |   |   |   |   |--- class: STREAMING
+|   |   |   |   |   |   |   |   |--- flowBytesPerSecond >  3138461.50
+|   |   |   |   |   |   |   |   |   |--- flowPktsPerSecond <= 93073.59
+|   |   |   |   |   |   |   |   |   |   |--- min_fiat <= 28.50
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |   |   |   |   |--- min_fiat >  28.50
+|   |   |   |   |   |   |   |   |   |   |   |--- class: VPN-MAIL
+|   |   |   |   |   |   |   |   |   |--- flowPktsPerSecond >  93073.59
+|   |   |   |   |   |   |   |   |   |   |--- max_flowiat <= 13.00
+|   |   |   |   |   |   |   |   |   |   |   |--- class: FT
+|   |   |   |   |   |   |   |   |   |   |--- max_flowiat >  13.00
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |   |--- mean_fiat >  40.75
+|   |   |   |   |   |   |   |   |--- flowBytesPerSecond <= 1905119.94
+|   |   |   |   |   |   |   |   |   |--- mean_fiat <= 65.50
+|   |   |   |   |   |   |   |   |   |   |--- mean_fiat <= 64.50
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 4
+|   |   |   |   |   |   |   |   |   |   |--- mean_fiat >  64.50
+|   |   |   |   |   |   |   |   |   |   |   |--- class: VPN-FT
+|   |   |   |   |   |   |   |   |   |--- mean_fiat >  65.50
+|   |   |   |   |   |   |   |   |   |   |--- flowBytesPerSecond <= 1253063.06
+|   |   |   |   |   |   |   |   |   |   |   |--- class: VPN-MAIL
+|   |   |   |   |   |   |   |   |   |   |--- flowBytesPerSecond >  1253063.06
+|   |   |   |   |   |   |   |   |   |   |   |--- class: VPN-CHAT
+|   |   |   |   |   |   |   |   |--- flowBytesPerSecond >  1905119.94
+|   |   |   |   |   |   |   |   |   |--- duration <= 55.50
+|   |   |   |   |   |   |   |   |   |   |--- class: VPN-FT
+|   |   |   |   |   |   |   |   |   |--- duration >  55.50
+|   |   |   |   |   |   |   |   |   |   |--- duration <= 64.50
+|   |   |   |   |   |   |   |   |   |   |   |--- class: FT
+|   |   |   |   |   |   |   |   |   |   |--- duration >  64.50
+|   |   |   |   |   |   |   |   |   |   |   |--- class: VPN-FT
+|   |   |   |   |   |   |--- min_fiat >  75.00
+|   |   |   |   |   |   |   |--- flowPktsPerSecond <= 25003.91
+|   |   |   |   |   |   |   |   |--- flowBytesPerSecond <= 981632.03
+|   |   |   |   |   |   |   |   |   |--- mean_flowiat <= 113.50
+|   |   |   |   |   |   |   |   |   |   |--- flowPktsPerSecond <= 21390.99
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |   |   |   |   |--- flowPktsPerSecond >  21390.99
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |   |   |   |--- mean_flowiat >  113.50
+|   |   |   |   |   |   |   |   |   |   |--- max_flowiat <= 184.50
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 4
+|   |   |   |   |   |   |   |   |   |   |--- max_flowiat >  184.50
+|   |   |   |   |   |   |   |   |   |   |   |--- class: VPN-MAIL
+|   |   |   |   |   |   |   |   |--- flowBytesPerSecond >  981632.03
+|   |   |   |   |   |   |   |   |   |--- duration <= 124.50
+|   |   |   |   |   |   |   |   |   |   |--- flowBytesPerSecond <= 1501418.44
+|   |   |   |   |   |   |   |   |   |   |   |--- class: VPN-MAIL
+|   |   |   |   |   |   |   |   |   |   |--- flowBytesPerSecond >  1501418.44
+|   |   |   |   |   |   |   |   |   |   |   |--- class: VPN-FT
+|   |   |   |   |   |   |   |   |   |--- duration >  124.50
+|   |   |   |   |   |   |   |   |   |   |--- class: VPN-FT
+|   |   |   |   |   |   |   |--- flowPktsPerSecond >  25003.91
+|   |   |   |   |   |   |   |   |--- class: MAIL
+|   |   |   |   |   |--- duration >  198.50
+|   |   |   |   |   |   |--- mean_flowiat <= 573.00
+|   |   |   |   |   |   |   |--- min_flowiat <= 51.00
+|   |   |   |   |   |   |   |   |--- duration <= 651.50
+|   |   |   |   |   |   |   |   |   |--- std_fiat <= 112.78
+|   |   |   |   |   |   |   |   |   |   |--- class: FT
+|   |   |   |   |   |   |   |   |   |--- std_fiat >  112.78
+|   |   |   |   |   |   |   |   |   |   |--- min_flowiat <= 15.50
+|   |   |   |   |   |   |   |   |   |   |   |--- class: FT
+|   |   |   |   |   |   |   |   |   |   |--- min_flowiat >  15.50
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |   |   |--- duration >  651.50
+|   |   |   |   |   |   |   |   |   |--- class: FT
+|   |   |   |   |   |   |   |--- min_flowiat >  51.00
+|   |   |   |   |   |   |   |   |--- flowBytesPerSecond <= 397474.00
+|   |   |   |   |   |   |   |   |   |--- min_flowiat <= 225.00
+|   |   |   |   |   |   |   |   |   |   |--- flowBytesPerSecond <= 278356.01
+|   |   |   |   |   |   |   |   |   |   |   |--- class: FT
+|   |   |   |   |   |   |   |   |   |   |--- flowBytesPerSecond >  278356.01
+|   |   |   |   |   |   |   |   |   |   |   |--- class: FT
+|   |   |   |   |   |   |   |   |   |--- min_flowiat >  225.00
+|   |   |   |   |   |   |   |   |   |   |--- duration <= 296.50
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |   |   |   |   |--- duration >  296.50
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 4
+|   |   |   |   |   |   |   |   |--- flowBytesPerSecond >  397474.00
+|   |   |   |   |   |   |   |   |   |--- max_fiat <= 170.50
+|   |   |   |   |   |   |   |   |   |   |--- class: VPN-CHAT
+|   |   |   |   |   |   |   |   |   |--- max_fiat >  170.50
+|   |   |   |   |   |   |   |   |   |   |--- flowBytesPerSecond <= 564212.56
+|   |   |   |   |   |   |   |   |   |   |   |--- class: VPN-FT
+|   |   |   |   |   |   |   |   |   |   |--- flowBytesPerSecond >  564212.56
+|   |   |   |   |   |   |   |   |   |   |   |--- class: VPN-FT
+|   |   |   |   |   |   |--- mean_flowiat >  573.00
+|   |   |   |   |   |   |   |--- min_flowiat <= 34.00
+|   |   |   |   |   |   |   |   |--- mean_flowiat <= 754.08
+|   |   |   |   |   |   |   |   |   |--- class: FT
+|   |   |   |   |   |   |   |   |--- mean_flowiat >  754.08
+|   |   |   |   |   |   |   |   |   |--- class: VPN-MAIL
+|   |   |   |   |   |   |   |--- min_flowiat >  34.00
+|   |   |   |   |   |   |   |   |--- duration <= 1658.50
+|   |   |   |   |   |   |   |   |   |--- duration <= 727.00
+|   |   |   |   |   |   |   |   |   |   |--- flowBytesPerSecond <= 126084.23
+|   |   |   |   |   |   |   |   |   |   |   |--- class: VPN-MAIL
+|   |   |   |   |   |   |   |   |   |   |--- flowBytesPerSecond >  126084.23
+|   |   |   |   |   |   |   |   |   |   |   |--- class: CHAT
+|   |   |   |   |   |   |   |   |   |--- duration >  727.00
+|   |   |   |   |   |   |   |   |   |   |--- min_flowiat <= 773.00
+|   |   |   |   |   |   |   |   |   |   |   |--- class: FT
+|   |   |   |   |   |   |   |   |   |   |--- min_flowiat >  773.00
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |   |   |--- duration >  1658.50
+|   |   |   |   |   |   |   |   |   |--- min_fiat <= 193.00
+|   |   |   |   |   |   |   |   |   |   |--- class: MAIL
+|   |   |   |   |   |   |   |   |   |--- min_fiat >  193.00
+|   |   |   |   |   |   |   |   |   |   |--- std_flowiat <= 421.08
+|   |   |   |   |   |   |   |   |   |   |   |--- class: STREAMING
+|   |   |   |   |   |   |   |   |   |   |--- std_flowiat >  421.08
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |--- min_biat >  -0.50
+|   |   |   |   |   |--- mean_fiat <= 621.80
+|   |   |   |   |   |   |--- std_flowiat <= 472.85
+|   |   |   |   |   |   |   |--- max_flowiat <= 379.00
+|   |   |   |   |   |   |   |   |--- class: VPN-BROWSING
+|   |   |   |   |   |   |   |--- max_flowiat >  379.00
+|   |   |   |   |   |   |   |   |--- std_flowiat <= 362.12
+|   |   |   |   |   |   |   |   |   |--- class: FT
+|   |   |   |   |   |   |   |   |--- std_flowiat >  362.12
+|   |   |   |   |   |   |   |   |   |--- duration <= 1406.50
+|   |   |   |   |   |   |   |   |   |   |--- class: FT
+|   |   |   |   |   |   |   |   |   |--- duration >  1406.50
+|   |   |   |   |   |   |   |   |   |   |--- class: FT
+|   |   |   |   |   |   |--- std_flowiat >  472.85
+|   |   |   |   |   |   |   |--- flowBytesPerSecond <= 5768313.75
+|   |   |   |   |   |   |   |   |--- mean_fiat <= 560.75
+|   |   |   |   |   |   |   |   |   |--- class: FT
+|   |   |   |   |   |   |   |   |--- mean_fiat >  560.75
+|   |   |   |   |   |   |   |   |   |--- class: VPN-BROWSING
+|   |   |   |   |   |   |   |--- flowBytesPerSecond >  5768313.75
+|   |   |   |   |   |   |   |   |--- mean_biat <= 260.28
+|   |   |   |   |   |   |   |   |   |--- min_biat <= 7.00
+|   |   |   |   |   |   |   |   |   |   |--- class: STREAMING
+|   |   |   |   |   |   |   |   |   |--- min_biat >  7.00
+|   |   |   |   |   |   |   |   |   |   |--- class: FT
+|   |   |   |   |   |   |   |   |--- mean_biat >  260.28
+|   |   |   |   |   |   |   |   |   |--- class: STREAMING
+|   |   |   |   |   |--- mean_fiat >  621.80
+|   |   |   |   |   |   |--- min_biat <= 6.50
+|   |   |   |   |   |   |   |--- duration <= 8916610.00
+|   |   |   |   |   |   |   |   |--- mean_fiat <= 705.33
+|   |   |   |   |   |   |   |   |   |--- class: BROWSING
+|   |   |   |   |   |   |   |   |--- mean_fiat >  705.33
+|   |   |   |   |   |   |   |   |   |--- class: BROWSING
+|   |   |   |   |   |   |   |--- duration >  8916610.00
+|   |   |   |   |   |   |   |   |--- class: STREAMING
+|   |   |   |   |   |   |--- min_biat >  6.50
+|   |   |   |   |   |   |   |--- max_biat <= 901.00
+|   |   |   |   |   |   |   |   |--- class: BROWSING
+|   |   |   |   |   |   |   |--- max_biat >  901.00
+|   |   |   |   |   |   |   |   |--- max_biat <= 24620.00
+|   |   |   |   |   |   |   |   |   |--- mean_biat <= 503.63
+|   |   |   |   |   |   |   |   |   |   |--- class: BROWSING
+|   |   |   |   |   |   |   |   |   |--- mean_biat >  503.63
+|   |   |   |   |   |   |   |   |   |   |--- class: FT
+|   |   |   |   |   |   |   |   |--- max_biat >  24620.00
+|   |   |   |   |   |   |   |   |   |--- class: FT
+|   |   |   |--- min_fiat >  2156.00
+|   |   |   |   |--- flowBytesPerSecond <= 3354.38
+|   |   |   |   |   |--- min_flowiat <= 41724.50
+|   |   |   |   |   |   |--- max_fiat <= 139466.00
+|   |   |   |   |   |   |   |--- min_flowiat <= 60.50
+|   |   |   |   |   |   |   |   |--- class: VPN-CHAT
+|   |   |   |   |   |   |   |--- min_flowiat >  60.50
+|   |   |   |   |   |   |   |   |--- class: VPN-P2P
+|   |   |   |   |   |   |--- max_fiat >  139466.00
+|   |   |   |   |   |   |   |--- min_flowiat <= 643.50
+|   |   |   |   |   |   |   |   |--- duration <= 232718.50
+|   |   |   |   |   |   |   |   |   |--- class: VPN-FT
+|   |   |   |   |   |   |   |   |--- duration >  232718.50
+|   |   |   |   |   |   |   |   |   |--- flowBytesPerSecond <= 1954.25
+|   |   |   |   |   |   |   |   |   |   |--- std_flowiat <= 203502.55
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |   |   |   |   |--- std_flowiat >  203502.55
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |   |   |   |--- flowBytesPerSecond >  1954.25
+|   |   |   |   |   |   |   |   |   |   |--- class: VPN-FT
+|   |   |   |   |   |   |   |--- min_flowiat >  643.50
+|   |   |   |   |   |   |   |   |--- max_flowiat <= 7677239.00
+|   |   |   |   |   |   |   |   |   |--- class: VPN-FT
+|   |   |   |   |   |   |   |   |--- max_flowiat >  7677239.00
+|   |   |   |   |   |   |   |   |   |--- class: STREAMING
+|   |   |   |   |   |--- min_flowiat >  41724.50
+|   |   |   |   |   |   |--- std_flowiat <= 42206.50
+|   |   |   |   |   |   |   |--- max_active <= 6741644.00
+|   |   |   |   |   |   |   |   |--- max_fiat <= 855672.50
+|   |   |   |   |   |   |   |   |   |--- flowBytesPerSecond <= 490.57
+|   |   |   |   |   |   |   |   |   |   |--- flowBytesPerSecond <= 133.24
+|   |   |   |   |   |   |   |   |   |   |   |--- class: VPN-P2P
+|   |   |   |   |   |   |   |   |   |   |--- flowBytesPerSecond >  133.24
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 4
+|   |   |   |   |   |   |   |   |   |--- flowBytesPerSecond >  490.57
+|   |   |   |   |   |   |   |   |   |   |--- mean_fiat <= 141575.00
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |   |   |   |   |--- mean_fiat >  141575.00
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |   |   |--- max_fiat >  855672.50
+|   |   |   |   |   |   |   |   |   |--- mean_fiat <= 1465553.50
+|   |   |   |   |   |   |   |   |   |   |--- flowBytesPerSecond <= 115.93
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 3
+|   |   |   |   |   |   |   |   |   |   |--- flowBytesPerSecond >  115.93
+|   |   |   |   |   |   |   |   |   |   |   |--- class: VPN-STREAMING
+|   |   |   |   |   |   |   |   |   |--- mean_fiat >  1465553.50
+|   |   |   |   |   |   |   |   |   |   |--- mean_active <= 3284713.50
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 4
+|   |   |   |   |   |   |   |   |   |   |--- mean_active >  3284713.50
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |   |--- max_active >  6741644.00
+|   |   |   |   |   |   |   |   |--- min_flowiat <= 9889580.00
+|   |   |   |   |   |   |   |   |   |--- class: STREAMING
+|   |   |   |   |   |   |   |   |--- min_flowiat >  9889580.00
+|   |   |   |   |   |   |   |   |   |--- class: VPN-FT
+|   |   |   |   |   |   |--- std_flowiat >  42206.50
+|   |   |   |   |   |   |   |--- min_fiat <= 6983435.00
+|   |   |   |   |   |   |   |   |--- class: VPN-FT
+|   |   |   |   |   |   |   |--- min_fiat >  6983435.00
+|   |   |   |   |   |   |   |   |--- class: P2P
+|   |   |   |   |--- flowBytesPerSecond >  3354.38
+|   |   |   |   |   |--- mean_flowiat <= 101265.50
+|   |   |   |   |   |   |--- std_flowiat <= 4500.09
+|   |   |   |   |   |   |   |--- duration <= 34041.00
+|   |   |   |   |   |   |   |   |--- mean_fiat <= 3377.50
+|   |   |   |   |   |   |   |   |   |--- class: VPN-P2P
+|   |   |   |   |   |   |   |   |--- mean_fiat >  3377.50
+|   |   |   |   |   |   |   |   |   |--- max_fiat <= 15750.00
+|   |   |   |   |   |   |   |   |   |   |--- class: VPN-P2P
+|   |   |   |   |   |   |   |   |   |--- max_fiat >  15750.00
+|   |   |   |   |   |   |   |   |   |   |--- flowBytesPerSecond <= 5229.22
+|   |   |   |   |   |   |   |   |   |   |   |--- class: VPN-P2P
+|   |   |   |   |   |   |   |   |   |   |--- flowBytesPerSecond >  5229.22
+|   |   |   |   |   |   |   |   |   |   |   |--- class: VPN-P2P
+|   |   |   |   |   |   |   |--- duration >  34041.00
+|   |   |   |   |   |   |   |   |--- class: VOIP
+|   |   |   |   |   |   |--- std_flowiat >  4500.09
+|   |   |   |   |   |   |   |--- flowBytesPerSecond <= 43686.25
+|   |   |   |   |   |   |   |   |--- flowBytesPerSecond <= 27418.51
+|   |   |   |   |   |   |   |   |   |--- max_biat <= 663.50
+|   |   |   |   |   |   |   |   |   |   |--- class: FT
+|   |   |   |   |   |   |   |   |   |--- max_biat >  663.50
+|   |   |   |   |   |   |   |   |   |   |--- class: BROWSING
+|   |   |   |   |   |   |   |   |--- flowBytesPerSecond >  27418.51
+|   |   |   |   |   |   |   |   |   |--- class: VPN-BROWSING
+|   |   |   |   |   |   |   |--- flowBytesPerSecond >  43686.25
+|   |   |   |   |   |   |   |   |--- duration <= 30099.00
+|   |   |   |   |   |   |   |   |   |--- duration <= 29035.50
+|   |   |   |   |   |   |   |   |   |   |--- class: BROWSING
+|   |   |   |   |   |   |   |   |   |--- duration >  29035.50
+|   |   |   |   |   |   |   |   |   |   |--- class: CHAT
+|   |   |   |   |   |   |   |   |--- duration >  30099.00
+|   |   |   |   |   |   |   |   |   |--- max_flowiat <= 27955.50
+|   |   |   |   |   |   |   |   |   |   |--- class: BROWSING
+|   |   |   |   |   |   |   |   |   |--- max_flowiat >  27955.50
+|   |   |   |   |   |   |   |   |   |   |--- class: BROWSING
+|   |   |   |   |   |--- mean_flowiat >  101265.50
+|   |   |   |   |   |   |--- class: VPN-BROWSING
+|   |--- mean_biat >  16682.50
+|   |   |--- std_fiat <= 578.09
+|   |   |   |--- mean_fiat <= 803926.50
+|   |   |   |   |--- duration <= 309742.00
+|   |   |   |   |   |--- max_flowiat <= 204670.50
+|   |   |   |   |   |   |--- max_fiat <= 57170.50
+|   |   |   |   |   |   |   |--- min_flowiat <= 4834.50
+|   |   |   |   |   |   |   |   |--- std_flowiat <= 22936.41
+|   |   |   |   |   |   |   |   |   |--- class: VPN-VOIP
+|   |   |   |   |   |   |   |   |--- std_flowiat >  22936.41
+|   |   |   |   |   |   |   |   |   |--- class: FT
+|   |   |   |   |   |   |   |--- min_flowiat >  4834.50
+|   |   |   |   |   |   |   |   |--- class: STREAMING
+|   |   |   |   |   |   |--- max_fiat >  57170.50
+|   |   |   |   |   |   |   |--- flowBytesPerSecond <= 11736.93
+|   |   |   |   |   |   |   |   |--- min_biat <= 179907.00
+|   |   |   |   |   |   |   |   |   |--- min_biat <= 28204.00
+|   |   |   |   |   |   |   |   |   |   |--- class: FT
+|   |   |   |   |   |   |   |   |   |--- min_biat >  28204.00
+|   |   |   |   |   |   |   |   |   |   |--- class: CHAT
+|   |   |   |   |   |   |   |   |--- min_biat >  179907.00
+|   |   |   |   |   |   |   |   |   |--- class: VPN-BROWSING
+|   |   |   |   |   |   |   |--- flowBytesPerSecond >  11736.93
+|   |   |   |   |   |   |   |   |--- class: P2P
+|   |   |   |   |   |--- max_flowiat >  204670.50
+|   |   |   |   |   |   |--- class: VPN-BROWSING
+|   |   |   |   |--- duration >  309742.00
+|   |   |   |   |   |--- min_biat <= 579324.50
+|   |   |   |   |   |   |--- min_fiat <= 10283.00
+|   |   |   |   |   |   |   |--- duration <= 728378.00
+|   |   |   |   |   |   |   |   |--- mean_biat <= 333212.50
+|   |   |   |   |   |   |   |   |   |--- class: VPN-CHAT
+|   |   |   |   |   |   |   |   |--- mean_biat >  333212.50
+|   |   |   |   |   |   |   |   |   |--- std_flowiat <= 243966.69
+|   |   |   |   |   |   |   |   |   |   |--- class: VPN-FT
+|   |   |   |   |   |   |   |   |   |--- std_flowiat >  243966.69
+|   |   |   |   |   |   |   |   |   |   |--- class: VPN-CHAT
+|   |   |   |   |   |   |   |--- duration >  728378.00
+|   |   |   |   |   |   |   |   |--- class: VPN-FT
+|   |   |   |   |   |   |--- min_fiat >  10283.00
+|   |   |   |   |   |   |   |--- std_flowiat <= 143509.05
+|   |   |   |   |   |   |   |   |--- duration <= 410437.50
+|   |   |   |   |   |   |   |   |   |--- min_flowiat <= 42.50
+|   |   |   |   |   |   |   |   |   |   |--- class: VPN-CHAT
+|   |   |   |   |   |   |   |   |   |--- min_flowiat >  42.50
+|   |   |   |   |   |   |   |   |   |   |--- class: VOIP
+|   |   |   |   |   |   |   |   |--- duration >  410437.50
+|   |   |   |   |   |   |   |   |   |--- class: VPN-CHAT
+|   |   |   |   |   |   |   |--- std_flowiat >  143509.05
+|   |   |   |   |   |   |   |   |--- duration <= 516905.00
+|   |   |   |   |   |   |   |   |   |--- class: P2P
+|   |   |   |   |   |   |   |   |--- duration >  516905.00
+|   |   |   |   |   |   |   |   |   |--- class: VPN-FT
+|   |   |   |   |   |--- min_biat >  579324.50
+|   |   |   |   |   |   |--- mean_active <= 13950000.00
+|   |   |   |   |   |   |   |--- min_flowiat <= 118.00
+|   |   |   |   |   |   |   |   |--- class: VPN-FT
+|   |   |   |   |   |   |   |--- min_flowiat >  118.00
+|   |   |   |   |   |   |   |   |--- flowBytesPerSecond <= 44.45
+|   |   |   |   |   |   |   |   |   |--- class: VPN-FT
+|   |   |   |   |   |   |   |   |--- flowBytesPerSecond >  44.45
+|   |   |   |   |   |   |   |   |   |--- max_idle <= 533403.50
+|   |   |   |   |   |   |   |   |   |   |--- class: P2P
+|   |   |   |   |   |   |   |   |   |--- max_idle >  533403.50
+|   |   |   |   |   |   |   |   |   |   |--- class: P2P
+|   |   |   |   |   |   |--- mean_active >  13950000.00
+|   |   |   |   |   |   |   |--- class: STREAMING
+|   |   |   |--- mean_fiat >  803926.50
+|   |   |   |   |--- min_flowiat <= 44812.50
+|   |   |   |   |   |--- min_flowiat <= 33744.50
+|   |   |   |   |   |   |--- min_flowiat <= 101.00
+|   |   |   |   |   |   |   |--- mean_active <= 3556981.00
+|   |   |   |   |   |   |   |   |--- mean_idle <= 1770157.50
+|   |   |   |   |   |   |   |   |   |--- class: VPN-VOIP
+|   |   |   |   |   |   |   |   |--- mean_idle >  1770157.50
+|   |   |   |   |   |   |   |   |   |--- class: VPN-VOIP
+|   |   |   |   |   |   |   |--- mean_active >  3556981.00
+|   |   |   |   |   |   |   |   |--- min_biat <= 1994324.50
+|   |   |   |   |   |   |   |   |   |--- class: FT
+|   |   |   |   |   |   |   |   |--- min_biat >  1994324.50
+|   |   |   |   |   |   |   |   |   |--- class: VPN-BROWSING
+|   |   |   |   |   |   |--- min_flowiat >  101.00
+|   |   |   |   |   |   |   |--- std_biat <= 288.38
+|   |   |   |   |   |   |   |   |--- min_fiat <= 1884128.00
+|   |   |   |   |   |   |   |   |   |--- flowBytesPerSecond <= 269.14
+|   |   |   |   |   |   |   |   |   |   |--- class: FT
+|   |   |   |   |   |   |   |   |   |--- flowBytesPerSecond >  269.14
+|   |   |   |   |   |   |   |   |   |   |--- class: P2P
+|   |   |   |   |   |   |   |   |--- min_fiat >  1884128.00
+|   |   |   |   |   |   |   |   |   |--- min_flowiat <= 7370.50
+|   |   |   |   |   |   |   |   |   |   |--- class: P2P
+|   |   |   |   |   |   |   |   |   |--- min_flowiat >  7370.50
+|   |   |   |   |   |   |   |   |   |   |--- class: CHAT
+|   |   |   |   |   |   |   |--- std_biat >  288.38
+|   |   |   |   |   |   |   |   |--- std_fiat <= 71.42
+|   |   |   |   |   |   |   |   |   |--- std_idle <= 1335756.81
+|   |   |   |   |   |   |   |   |   |   |--- class: VPN-FT
+|   |   |   |   |   |   |   |   |   |--- std_idle >  1335756.81
+|   |   |   |   |   |   |   |   |   |   |--- class: FT
+|   |   |   |   |   |   |   |   |--- std_fiat >  71.42
+|   |   |   |   |   |   |   |   |   |--- mean_fiat <= 961850.94
+|   |   |   |   |   |   |   |   |   |   |--- class: VOIP
+|   |   |   |   |   |   |   |   |   |--- mean_fiat >  961850.94
+|   |   |   |   |   |   |   |   |   |   |--- class: CHAT
+|   |   |   |   |   |--- min_flowiat >  33744.50
+|   |   |   |   |   |   |--- class: VPN-VOIP
+|   |   |   |   |--- min_flowiat >  44812.50
+|   |   |   |   |   |--- flowBytesPerSecond <= 54.11
+|   |   |   |   |   |   |--- min_flowiat <= 140495.50
+|   |   |   |   |   |   |   |--- class: CHAT
+|   |   |   |   |   |   |--- min_flowiat >  140495.50
+|   |   |   |   |   |   |   |--- class: VPN-FT
+|   |   |   |   |   |--- flowBytesPerSecond >  54.11
+|   |   |   |   |   |   |--- mean_biat <= 4686910.00
+|   |   |   |   |   |   |   |--- std_flowiat <= 1185958.19
+|   |   |   |   |   |   |   |   |--- class: VPN-FT
+|   |   |   |   |   |   |   |--- std_flowiat >  1185958.19
+|   |   |   |   |   |   |   |   |--- class: CHAT
+|   |   |   |   |   |   |--- mean_biat >  4686910.00
+|   |   |   |   |   |   |   |--- std_flowiat <= 3951047.62
+|   |   |   |   |   |   |   |   |--- class: VPN-P2P
+|   |   |   |   |   |   |   |--- std_flowiat >  3951047.62
+|   |   |   |   |   |   |   |   |--- max_fiat <= 10910081.50
+|   |   |   |   |   |   |   |   |   |--- class: P2P
+|   |   |   |   |   |   |   |   |--- max_fiat >  10910081.50
+|   |   |   |   |   |   |   |   |   |--- min_fiat <= 12048659.00
+|   |   |   |   |   |   |   |   |   |   |--- class: VPN-P2P
+|   |   |   |   |   |   |   |   |   |--- min_fiat >  12048659.00
+|   |   |   |   |   |   |   |   |   |   |--- class: P2P
+|   |   |--- std_fiat >  578.09
+|   |   |   |--- mean_biat <= 19953.18
+|   |   |   |   |--- min_biat <= 5.50
+|   |   |   |   |   |--- mean_fiat <= 17942.30
+|   |   |   |   |   |   |--- class: VPN-VOIP
+|   |   |   |   |   |--- mean_fiat >  17942.30
+|   |   |   |   |   |   |--- class: VOIP
+|   |   |   |   |--- min_biat >  5.50
+|   |   |   |   |   |--- std_biat <= 1947.48
+|   |   |   |   |   |   |--- class: VPN-VOIP
+|   |   |   |   |   |--- std_biat >  1947.48
+|   |   |   |   |   |   |--- mean_biat <= 18004.05
+|   |   |   |   |   |   |   |--- class: VPN-VOIP
+|   |   |   |   |   |   |--- mean_biat >  18004.05
+|   |   |   |   |   |   |   |--- std_biat <= 2328.35
+|   |   |   |   |   |   |   |   |--- max_fiat <= 22289.00
+|   |   |   |   |   |   |   |   |   |--- class: VOIP
+|   |   |   |   |   |   |   |   |--- max_fiat >  22289.00
+|   |   |   |   |   |   |   |   |   |--- max_fiat <= 29499.50
+|   |   |   |   |   |   |   |   |   |   |--- class: VPN-VOIP
+|   |   |   |   |   |   |   |   |   |--- max_fiat >  29499.50
+|   |   |   |   |   |   |   |   |   |   |--- class: VOIP
+|   |   |   |   |   |   |   |--- std_biat >  2328.35
+|   |   |   |   |   |   |   |   |--- duration <= 14986608.00
+|   |   |   |   |   |   |   |   |   |--- duration <= 14986372.50
+|   |   |   |   |   |   |   |   |   |   |--- class: VOIP
+|   |   |   |   |   |   |   |   |   |--- duration >  14986372.50
+|   |   |   |   |   |   |   |   |   |   |--- class: VOIP
+|   |   |   |   |   |   |   |   |--- duration >  14986608.00
+|   |   |   |   |   |   |   |   |   |--- class: VOIP
+|   |   |   |--- mean_biat >  19953.18
+|   |   |   |   |--- mean_flowiat <= 465782.09
+|   |   |   |   |   |--- std_biat <= 80158.03
+|   |   |   |   |   |   |--- duration <= 4405856.00
+|   |   |   |   |   |   |   |--- class: CHAT
+|   |   |   |   |   |   |--- duration >  4405856.00
+|   |   |   |   |   |   |   |--- flowBytesPerSecond <= 13805.90
+|   |   |   |   |   |   |   |   |--- class: VOIP
+|   |   |   |   |   |   |   |--- flowBytesPerSecond >  13805.90
+|   |   |   |   |   |   |   |   |--- class: VOIP
+|   |   |   |   |   |--- std_biat >  80158.03
+|   |   |   |   |   |   |--- max_flowiat <= 110259.00
+|   |   |   |   |   |   |   |--- class: VPN-VOIP
+|   |   |   |   |   |   |--- max_flowiat >  110259.00
+|   |   |   |   |   |   |   |--- flowBytesPerSecond <= 1548.95
+|   |   |   |   |   |   |   |   |--- class: VPN-FT
+|   |   |   |   |   |   |   |--- flowBytesPerSecond >  1548.95
+|   |   |   |   |   |   |   |   |--- class: FT
+|   |   |   |   |--- mean_flowiat >  465782.09
+|   |   |   |   |   |--- std_flowiat <= 469900.72
+|   |   |   |   |   |   |--- class: VPN-VOIP
+|   |   |   |   |   |--- std_flowiat >  469900.72
+|   |   |   |   |   |   |--- std_idle <= 628.62
+|   |   |   |   |   |   |   |--- class: VOIP
+|   |   |   |   |   |   |--- std_idle >  628.62
+|   |   |   |   |   |   |   |--- max_biat <= 5011618.50
+|   |   |   |   |   |   |   |   |--- class: CHAT
+|   |   |   |   |   |   |   |--- max_biat >  5011618.50
+|   |   |   |   |   |   |   |   |--- class: CHAT
+|--- std_fiat >  7212.67
+|   |--- flowBytesPerSecond <= 76879.00
+|   |   |--- min_biat <= 17.50
+|   |   |   |--- min_biat <= 4.50
+|   |   |   |   |--- min_biat <= 0.50
+|   |   |   |   |   |--- min_flowiat <= 1.00
+|   |   |   |   |   |   |--- mean_biat <= 49915.67
+|   |   |   |   |   |   |   |--- std_biat <= 61545.12
+|   |   |   |   |   |   |   |   |--- mean_biat <= 32200.31
+|   |   |   |   |   |   |   |   |   |--- mean_fiat <= 3997077.25
+|   |   |   |   |   |   |   |   |   |   |--- std_biat <= 26035.46
+|   |   |   |   |   |   |   |   |   |   |   |--- class: BROWSING
+|   |   |   |   |   |   |   |   |   |   |--- std_biat >  26035.46
+|   |   |   |   |   |   |   |   |   |   |   |--- class: BROWSING
+|   |   |   |   |   |   |   |   |   |--- mean_fiat >  3997077.25
+|   |   |   |   |   |   |   |   |   |   |--- class: VPN-BROWSING
+|   |   |   |   |   |   |   |   |--- mean_biat >  32200.31
+|   |   |   |   |   |   |   |   |   |--- class: P2P
+|   |   |   |   |   |   |   |--- std_biat >  61545.12
+|   |   |   |   |   |   |   |   |--- mean_fiat <= 54781.68
+|   |   |   |   |   |   |   |   |   |--- class: VPN-P2P
+|   |   |   |   |   |   |   |   |--- mean_fiat >  54781.68
+|   |   |   |   |   |   |   |   |   |--- class: BROWSING
+|   |   |   |   |   |   |--- mean_biat >  49915.67
+|   |   |   |   |   |   |   |--- min_fiat <= 4.50
+|   |   |   |   |   |   |   |   |--- mean_fiat <= 138978.08
+|   |   |   |   |   |   |   |   |   |--- class: VPN-FT
+|   |   |   |   |   |   |   |   |--- mean_fiat >  138978.08
+|   |   |   |   |   |   |   |   |   |--- min_idle <= 1517245.00
+|   |   |   |   |   |   |   |   |   |   |--- class: VPN-BROWSING
+|   |   |   |   |   |   |   |   |   |--- min_idle >  1517245.00
+|   |   |   |   |   |   |   |   |   |   |--- class: VPN-BROWSING
+|   |   |   |   |   |   |   |--- min_fiat >  4.50
+|   |   |   |   |   |   |   |   |--- mean_fiat <= 235939.49
+|   |   |   |   |   |   |   |   |   |--- min_fiat <= 49.00
+|   |   |   |   |   |   |   |   |   |   |--- min_active <= 7552785.50
+|   |   |   |   |   |   |   |   |   |   |   |--- class: VPN-CHAT
+|   |   |   |   |   |   |   |   |   |   |--- min_active >  7552785.50
+|   |   |   |   |   |   |   |   |   |   |   |--- class: VPN-BROWSING
+|   |   |   |   |   |   |   |   |   |--- min_fiat >  49.00
+|   |   |   |   |   |   |   |   |   |   |--- std_idle <= 71767.45
+|   |   |   |   |   |   |   |   |   |   |   |--- class: BROWSING
+|   |   |   |   |   |   |   |   |   |   |--- std_idle >  71767.45
+|   |   |   |   |   |   |   |   |   |   |   |--- class: VPN-CHAT
+|   |   |   |   |   |   |   |   |--- mean_fiat >  235939.49
+|   |   |   |   |   |   |   |   |   |--- flowBytesPerSecond <= 1065.72
+|   |   |   |   |   |   |   |   |   |   |--- min_active <= 1479468.00
+|   |   |   |   |   |   |   |   |   |   |   |--- class: VPN-FT
+|   |   |   |   |   |   |   |   |   |   |--- min_active >  1479468.00
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 3
+|   |   |   |   |   |   |   |   |   |--- flowBytesPerSecond >  1065.72
+|   |   |   |   |   |   |   |   |   |   |--- mean_biat <= 305733.62
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 3
+|   |   |   |   |   |   |   |   |   |   |--- mean_biat >  305733.62
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 3
+|   |   |   |   |   |--- min_flowiat >  1.00
+|   |   |   |   |   |   |--- mean_fiat <= 74098.25
+|   |   |   |   |   |   |   |--- duration <= 197297.00
+|   |   |   |   |   |   |   |   |--- min_flowiat <= 76.50
+|   |   |   |   |   |   |   |   |   |--- flowBytesPerSecond <= 16848.39
+|   |   |   |   |   |   |   |   |   |   |--- max_flowiat <= 125893.50
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |   |   |   |   |--- max_flowiat >  125893.50
+|   |   |   |   |   |   |   |   |   |   |   |--- class: VPN-MAIL
+|   |   |   |   |   |   |   |   |   |--- flowBytesPerSecond >  16848.39
+|   |   |   |   |   |   |   |   |   |   |--- class: VPN-MAIL
+|   |   |   |   |   |   |   |   |--- min_flowiat >  76.50
+|   |   |   |   |   |   |   |   |   |--- std_fiat <= 15311.69
+|   |   |   |   |   |   |   |   |   |   |--- class: FT
+|   |   |   |   |   |   |   |   |   |--- std_fiat >  15311.69
+|   |   |   |   |   |   |   |   |   |   |--- min_fiat <= 230.00
+|   |   |   |   |   |   |   |   |   |   |   |--- class: MAIL
+|   |   |   |   |   |   |   |   |   |   |--- min_fiat >  230.00
+|   |   |   |   |   |   |   |   |   |   |   |--- class: MAIL
+|   |   |   |   |   |   |   |--- duration >  197297.00
+|   |   |   |   |   |   |   |   |--- max_fiat <= 235862.50
+|   |   |   |   |   |   |   |   |   |--- class: VPN-FT
+|   |   |   |   |   |   |   |   |--- max_fiat >  235862.50
+|   |   |   |   |   |   |   |   |   |--- class: FT
+|   |   |   |   |   |   |--- mean_fiat >  74098.25
+|   |   |   |   |   |   |   |--- max_idle <= 1414756.50
+|   |   |   |   |   |   |   |   |--- max_flowiat <= 221933.00
+|   |   |   |   |   |   |   |   |   |--- class: STREAMING
+|   |   |   |   |   |   |   |   |--- max_flowiat >  221933.00
+|   |   |   |   |   |   |   |   |   |--- min_flowiat <= 2446.50
+|   |   |   |   |   |   |   |   |   |   |--- class: VPN-P2P
+|   |   |   |   |   |   |   |   |   |--- min_flowiat >  2446.50
+|   |   |   |   |   |   |   |   |   |   |--- class: VPN-P2P
+|   |   |   |   |   |   |   |--- max_idle >  1414756.50
+|   |   |   |   |   |   |   |   |--- min_flowiat <= 274385.00
+|   |   |   |   |   |   |   |   |   |--- flowBytesPerSecond <= 24.06
+|   |   |   |   |   |   |   |   |   |   |--- class: STREAMING
+|   |   |   |   |   |   |   |   |   |--- flowBytesPerSecond >  24.06
+|   |   |   |   |   |   |   |   |   |   |--- duration <= 5310538.50
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |   |   |   |   |--- duration >  5310538.50
+|   |   |   |   |   |   |   |   |   |   |   |--- class: VPN-FT
+|   |   |   |   |   |   |   |   |--- min_flowiat >  274385.00
+|   |   |   |   |   |   |   |   |   |--- class: VPN-VOIP
+|   |   |   |   |--- min_biat >  0.50
+|   |   |   |   |   |--- flowPktsPerSecond <= 332.71
+|   |   |   |   |   |   |--- std_biat <= 8682.13
+|   |   |   |   |   |   |   |--- max_flowiat <= 121039.50
+|   |   |   |   |   |   |   |   |--- class: VOIP
+|   |   |   |   |   |   |   |--- max_flowiat >  121039.50
+|   |   |   |   |   |   |   |   |--- class: BROWSING
+|   |   |   |   |   |   |--- std_biat >  8682.13
+|   |   |   |   |   |   |   |--- min_fiat <= 1059.50
+|   |   |   |   |   |   |   |   |--- min_fiat <= 26.00
+|   |   |   |   |   |   |   |   |   |--- min_biat <= 3.50
+|   |   |   |   |   |   |   |   |   |   |--- mean_biat <= 264866.66
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 5
+|   |   |   |   |   |   |   |   |   |   |--- mean_biat >  264866.66
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 5
+|   |   |   |   |   |   |   |   |   |--- min_biat >  3.50
+|   |   |   |   |   |   |   |   |   |   |--- min_fiat <= 14.50
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 4
+|   |   |   |   |   |   |   |   |   |   |--- min_fiat >  14.50
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |   |   |--- min_fiat >  26.00
+|   |   |   |   |   |   |   |   |   |--- min_biat <= 1.50
+|   |   |   |   |   |   |   |   |   |   |--- min_fiat <= 66.50
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 4
+|   |   |   |   |   |   |   |   |   |   |--- min_fiat >  66.50
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 4
+|   |   |   |   |   |   |   |   |   |--- min_biat >  1.50
+|   |   |   |   |   |   |   |   |   |   |--- flowBytesPerSecond <= 27.21
+|   |   |   |   |   |   |   |   |   |   |   |--- class: BROWSING
+|   |   |   |   |   |   |   |   |   |   |--- flowBytesPerSecond >  27.21
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 6
+|   |   |   |   |   |   |   |--- min_fiat >  1059.50
+|   |   |   |   |   |   |   |   |--- min_flowiat <= 1.50
+|   |   |   |   |   |   |   |   |   |--- min_fiat <= 1638.00
+|   |   |   |   |   |   |   |   |   |   |--- class: VPN-BROWSING
+|   |   |   |   |   |   |   |   |   |--- min_fiat >  1638.00
+|   |   |   |   |   |   |   |   |   |   |--- flowBytesPerSecond <= 4804.72
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |   |   |   |   |--- flowBytesPerSecond >  4804.72
+|   |   |   |   |   |   |   |   |   |   |   |--- class: VPN-BROWSING
+|   |   |   |   |   |   |   |   |--- min_flowiat >  1.50
+|   |   |   |   |   |   |   |   |   |--- std_biat <= 292158.43
+|   |   |   |   |   |   |   |   |   |   |--- class: BROWSING
+|   |   |   |   |   |   |   |   |   |--- std_biat >  292158.43
+|   |   |   |   |   |   |   |   |   |   |--- max_active <= 10031667.00
+|   |   |   |   |   |   |   |   |   |   |   |--- class: FT
+|   |   |   |   |   |   |   |   |   |   |--- max_active >  10031667.00
+|   |   |   |   |   |   |   |   |   |   |   |--- class: BROWSING
+|   |   |   |   |   |--- flowPktsPerSecond >  332.71
+|   |   |   |   |   |   |--- class: FT
+|   |   |   |--- min_biat >  4.50
+|   |   |   |   |--- min_fiat <= 15.50
+|   |   |   |   |   |--- duration <= 14996514.00
+|   |   |   |   |   |   |--- max_fiat <= 7167439.00
+|   |   |   |   |   |   |   |--- duration <= 14110544.00
+|   |   |   |   |   |   |   |   |--- min_active <= 8270590.50
+|   |   |   |   |   |   |   |   |   |--- std_idle <= 1884343.00
+|   |   |   |   |   |   |   |   |   |   |--- mean_biat <= 99908.53
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 7
+|   |   |   |   |   |   |   |   |   |   |--- mean_biat >  99908.53
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 6
+|   |   |   |   |   |   |   |   |   |--- std_idle >  1884343.00
+|   |   |   |   |   |   |   |   |   |   |--- std_flowiat <= 869429.69
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 3
+|   |   |   |   |   |   |   |   |   |   |--- std_flowiat >  869429.69
+|   |   |   |   |   |   |   |   |   |   |   |--- class: BROWSING
+|   |   |   |   |   |   |   |   |--- min_active >  8270590.50
+|   |   |   |   |   |   |   |   |   |--- class: BROWSING
+|   |   |   |   |   |   |   |--- duration >  14110544.00
+|   |   |   |   |   |   |   |   |--- std_flowiat <= 309146.62
+|   |   |   |   |   |   |   |   |   |--- mean_flowiat <= 31231.27
+|   |   |   |   |   |   |   |   |   |   |--- class: BROWSING
+|   |   |   |   |   |   |   |   |   |--- mean_flowiat >  31231.27
+|   |   |   |   |   |   |   |   |   |   |--- class: VPN-FT
+|   |   |   |   |   |   |   |   |--- std_flowiat >  309146.62
+|   |   |   |   |   |   |   |   |   |--- mean_biat <= 201582.64
+|   |   |   |   |   |   |   |   |   |   |--- class: VPN-BROWSING
+|   |   |   |   |   |   |   |   |   |--- mean_biat >  201582.64
+|   |   |   |   |   |   |   |   |   |   |--- std_fiat <= 1030479.12
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |   |   |   |   |--- std_fiat >  1030479.12
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |--- max_fiat >  7167439.00
+|   |   |   |   |   |   |   |--- mean_active <= 6231716.00
+|   |   |   |   |   |   |   |   |--- class: VPN-BROWSING
+|   |   |   |   |   |   |   |--- mean_active >  6231716.00
+|   |   |   |   |   |   |   |   |--- min_fiat <= 9.50
+|   |   |   |   |   |   |   |   |   |--- flowPktsPerSecond <= 7.53
+|   |   |   |   |   |   |   |   |   |   |--- min_biat <= 6.50
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 3
+|   |   |   |   |   |   |   |   |   |   |--- min_biat >  6.50
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 5
+|   |   |   |   |   |   |   |   |   |--- flowPktsPerSecond >  7.53
+|   |   |   |   |   |   |   |   |   |   |--- duration <= 14594948.50
+|   |   |   |   |   |   |   |   |   |   |   |--- class: VPN-BROWSING
+|   |   |   |   |   |   |   |   |   |   |--- duration >  14594948.50
+|   |   |   |   |   |   |   |   |   |   |   |--- class: BROWSING
+|   |   |   |   |   |   |   |   |--- min_fiat >  9.50
+|   |   |   |   |   |   |   |   |   |--- class: VPN-BROWSING
+|   |   |   |   |   |--- duration >  14996514.00
+|   |   |   |   |   |   |--- mean_fiat <= 12718.18
+|   |   |   |   |   |   |   |--- max_active <= 30931800.00
+|   |   |   |   |   |   |   |   |--- class: FT
+|   |   |   |   |   |   |   |--- max_active >  30931800.00
+|   |   |   |   |   |   |   |   |--- class: VPN-STREAMING
+|   |   |   |   |   |   |--- mean_fiat >  12718.18
+|   |   |   |   |   |   |   |--- mean_idle <= 2178908.75
+|   |   |   |   |   |   |   |   |--- class: VOIP
+|   |   |   |   |   |   |   |--- mean_idle >  2178908.75
+|   |   |   |   |   |   |   |   |--- class: BROWSING
+|   |   |   |   |--- min_fiat >  15.50
+|   |   |   |   |   |--- std_flowiat <= 8664.37
+|   |   |   |   |   |   |--- mean_biat <= 17325.81
+|   |   |   |   |   |   |   |--- class: VOIP
+|   |   |   |   |   |   |--- mean_biat >  17325.81
+|   |   |   |   |   |   |   |--- class: VOIP
+|   |   |   |   |   |--- std_flowiat >  8664.37
+|   |   |   |   |   |   |--- min_biat <= 11.50
+|   |   |   |   |   |   |   |--- max_flowiat <= 554653.00
+|   |   |   |   |   |   |   |   |--- flowPktsPerSecond <= 37.55
+|   |   |   |   |   |   |   |   |   |--- max_fiat <= 426553.50
+|   |   |   |   |   |   |   |   |   |   |--- min_fiat <= 234.50
+|   |   |   |   |   |   |   |   |   |   |   |--- class: VPN-BROWSING
+|   |   |   |   |   |   |   |   |   |   |--- min_fiat >  234.50
+|   |   |   |   |   |   |   |   |   |   |   |--- class: BROWSING
+|   |   |   |   |   |   |   |   |   |--- max_fiat >  426553.50
+|   |   |   |   |   |   |   |   |   |   |--- class: BROWSING
+|   |   |   |   |   |   |   |   |--- flowPktsPerSecond >  37.55
+|   |   |   |   |   |   |   |   |   |--- mean_flowiat <= 5911.91
+|   |   |   |   |   |   |   |   |   |   |--- max_flowiat <= 25648.50
+|   |   |   |   |   |   |   |   |   |   |   |--- class: BROWSING
+|   |   |   |   |   |   |   |   |   |   |--- max_flowiat >  25648.50
+|   |   |   |   |   |   |   |   |   |   |   |--- class: VPN-BROWSING
+|   |   |   |   |   |   |   |   |   |--- mean_flowiat >  5911.91
+|   |   |   |   |   |   |   |   |   |   |--- min_flowiat <= 9.50
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 3
+|   |   |   |   |   |   |   |   |   |   |--- min_flowiat >  9.50
+|   |   |   |   |   |   |   |   |   |   |   |--- class: BROWSING
+|   |   |   |   |   |   |   |--- max_flowiat >  554653.00
+|   |   |   |   |   |   |   |   |--- max_biat <= 10551057.00
+|   |   |   |   |   |   |   |   |   |--- min_fiat <= 23.50
+|   |   |   |   |   |   |   |   |   |   |--- min_idle <= 1400263.50
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 3
+|   |   |   |   |   |   |   |   |   |   |--- min_idle >  1400263.50
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 3
+|   |   |   |   |   |   |   |   |   |--- min_fiat >  23.50
+|   |   |   |   |   |   |   |   |   |   |--- max_biat <= 3033306.50
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 4
+|   |   |   |   |   |   |   |   |   |   |--- max_biat >  3033306.50
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 3
+|   |   |   |   |   |   |   |   |--- max_biat >  10551057.00
+|   |   |   |   |   |   |   |   |   |--- mean_flowiat <= 116455.90
+|   |   |   |   |   |   |   |   |   |   |--- class: VPN-STREAMING
+|   |   |   |   |   |   |   |   |   |--- mean_flowiat >  116455.90
+|   |   |   |   |   |   |   |   |   |   |--- max_fiat <= 12293371.50
+|   |   |   |   |   |   |   |   |   |   |   |--- class: VPN-BROWSING
+|   |   |   |   |   |   |   |   |   |   |--- max_fiat >  12293371.50
+|   |   |   |   |   |   |   |   |   |   |   |--- class: BROWSING
+|   |   |   |   |   |   |--- min_biat >  11.50
+|   |   |   |   |   |   |   |--- min_flowiat <= 10.50
+|   |   |   |   |   |   |   |   |--- min_active <= 6052150.50
+|   |   |   |   |   |   |   |   |   |--- flowPktsPerSecond <= 13.61
+|   |   |   |   |   |   |   |   |   |   |--- mean_flowiat <= 286183.88
+|   |   |   |   |   |   |   |   |   |   |   |--- class: BROWSING
+|   |   |   |   |   |   |   |   |   |   |--- mean_flowiat >  286183.88
+|   |   |   |   |   |   |   |   |   |   |   |--- class: BROWSING
+|   |   |   |   |   |   |   |   |   |--- flowPktsPerSecond >  13.61
+|   |   |   |   |   |   |   |   |   |   |--- flowBytesPerSecond <= 28825.83
+|   |   |   |   |   |   |   |   |   |   |   |--- class: VPN-BROWSING
+|   |   |   |   |   |   |   |   |   |   |--- flowBytesPerSecond >  28825.83
+|   |   |   |   |   |   |   |   |   |   |   |--- class: BROWSING
+|   |   |   |   |   |   |   |   |--- min_active >  6052150.50
+|   |   |   |   |   |   |   |   |   |--- max_idle <= 8887275.00
+|   |   |   |   |   |   |   |   |   |   |--- class: VPN-CHAT
+|   |   |   |   |   |   |   |   |   |--- max_idle >  8887275.00
+|   |   |   |   |   |   |   |   |   |   |--- class: VPN-STREAMING
+|   |   |   |   |   |   |   |--- min_flowiat >  10.50
+|   |   |   |   |   |   |   |   |--- min_fiat <= 41.50
+|   |   |   |   |   |   |   |   |   |--- min_idle <= 1833241.00
+|   |   |   |   |   |   |   |   |   |   |--- std_flowiat <= 17933.03
+|   |   |   |   |   |   |   |   |   |   |   |--- class: VPN-BROWSING
+|   |   |   |   |   |   |   |   |   |   |--- std_flowiat >  17933.03
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 3
+|   |   |   |   |   |   |   |   |   |--- min_idle >  1833241.00
+|   |   |   |   |   |   |   |   |   |   |--- min_fiat <= 17.50
+|   |   |   |   |   |   |   |   |   |   |   |--- class: BROWSING
+|   |   |   |   |   |   |   |   |   |   |--- min_fiat >  17.50
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |   |   |--- min_fiat >  41.50
+|   |   |   |   |   |   |   |   |   |--- min_fiat <= 72.00
+|   |   |   |   |   |   |   |   |   |   |--- max_fiat <= 817481.50
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |   |   |   |   |--- max_fiat >  817481.50
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |   |   |   |--- min_fiat >  72.00
+|   |   |   |   |   |   |   |   |   |   |--- duration <= 8041380.50
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |   |   |   |   |--- duration >  8041380.50
+|   |   |   |   |   |   |   |   |   |   |   |--- class: BROWSING
+|   |   |--- min_biat >  17.50
+|   |   |   |--- std_idle <= 3029.95
+|   |   |   |   |--- mean_fiat <= 62532.17
+|   |   |   |   |   |--- duration <= 10780335.00
+|   |   |   |   |   |   |--- min_biat <= 75.00
+|   |   |   |   |   |   |   |--- max_fiat <= 121366.50
+|   |   |   |   |   |   |   |   |--- mean_fiat <= 17166.51
+|   |   |   |   |   |   |   |   |   |--- duration <= 142688.00
+|   |   |   |   |   |   |   |   |   |   |--- class: VPN-BROWSING
+|   |   |   |   |   |   |   |   |   |--- duration >  142688.00
+|   |   |   |   |   |   |   |   |   |   |--- max_flowiat <= 65617.50
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 5
+|   |   |   |   |   |   |   |   |   |   |--- max_flowiat >  65617.50
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |   |   |--- mean_fiat >  17166.51
+|   |   |   |   |   |   |   |   |   |--- mean_fiat <= 39638.50
+|   |   |   |   |   |   |   |   |   |   |--- std_fiat <= 19905.38
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |   |   |   |   |--- std_fiat >  19905.38
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 4
+|   |   |   |   |   |   |   |   |   |--- mean_fiat >  39638.50
+|   |   |   |   |   |   |   |   |   |   |--- std_fiat <= 42445.73
+|   |   |   |   |   |   |   |   |   |   |   |--- class: CHAT
+|   |   |   |   |   |   |   |   |   |   |--- std_fiat >  42445.73
+|   |   |   |   |   |   |   |   |   |   |   |--- class: P2P
+|   |   |   |   |   |   |   |--- max_fiat >  121366.50
+|   |   |   |   |   |   |   |   |--- flowBytesPerSecond <= 34929.12
+|   |   |   |   |   |   |   |   |   |--- std_flowiat <= 36116.04
+|   |   |   |   |   |   |   |   |   |   |--- flowBytesPerSecond <= 15679.19
+|   |   |   |   |   |   |   |   |   |   |   |--- class: MAIL
+|   |   |   |   |   |   |   |   |   |   |--- flowBytesPerSecond >  15679.19
+|   |   |   |   |   |   |   |   |   |   |   |--- class: VPN-BROWSING
+|   |   |   |   |   |   |   |   |   |--- std_flowiat >  36116.04
+|   |   |   |   |   |   |   |   |   |   |--- max_flowiat <= 170906.00
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 5
+|   |   |   |   |   |   |   |   |   |   |--- max_flowiat >  170906.00
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 5
+|   |   |   |   |   |   |   |   |--- flowBytesPerSecond >  34929.12
+|   |   |   |   |   |   |   |   |   |--- mean_biat <= 19733.12
+|   |   |   |   |   |   |   |   |   |   |--- min_flowiat <= 4.50
+|   |   |   |   |   |   |   |   |   |   |   |--- class: VPN-CHAT
+|   |   |   |   |   |   |   |   |   |   |--- min_flowiat >  4.50
+|   |   |   |   |   |   |   |   |   |   |   |--- class: VPN-BROWSING
+|   |   |   |   |   |   |   |   |   |--- mean_biat >  19733.12
+|   |   |   |   |   |   |   |   |   |   |--- std_biat <= 86674.07
+|   |   |   |   |   |   |   |   |   |   |   |--- class: VPN-P2P
+|   |   |   |   |   |   |   |   |   |   |--- std_biat >  86674.07
+|   |   |   |   |   |   |   |   |   |   |   |--- class: BROWSING
+|   |   |   |   |   |   |--- min_biat >  75.00
+|   |   |   |   |   |   |   |--- mean_flowiat <= 4647.46
+|   |   |   |   |   |   |   |   |--- std_flowiat <= 20495.66
+|   |   |   |   |   |   |   |   |   |--- class: FT
+|   |   |   |   |   |   |   |   |--- std_flowiat >  20495.66
+|   |   |   |   |   |   |   |   |   |--- class: FT
+|   |   |   |   |   |   |   |--- mean_flowiat >  4647.46
+|   |   |   |   |   |   |   |   |--- mean_biat <= 7181.12
+|   |   |   |   |   |   |   |   |   |--- max_biat <= 1150.50
+|   |   |   |   |   |   |   |   |   |   |--- class: VPN-CHAT
+|   |   |   |   |   |   |   |   |   |--- max_biat >  1150.50
+|   |   |   |   |   |   |   |   |   |   |--- class: VPN-BROWSING
+|   |   |   |   |   |   |   |   |--- mean_biat >  7181.12
+|   |   |   |   |   |   |   |   |   |--- min_biat <= 15181.50
+|   |   |   |   |   |   |   |   |   |   |--- max_fiat <= 241516.00
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 9
+|   |   |   |   |   |   |   |   |   |   |--- max_fiat >  241516.00
+|   |   |   |   |   |   |   |   |   |   |   |--- class: FT
+|   |   |   |   |   |   |   |   |   |--- min_biat >  15181.50
+|   |   |   |   |   |   |   |   |   |   |--- mean_biat <= 104932.39
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 4
+|   |   |   |   |   |   |   |   |   |   |--- mean_biat >  104932.39
+|   |   |   |   |   |   |   |   |   |   |   |--- class: VOIP
+|   |   |   |   |   |--- duration >  10780335.00
+|   |   |   |   |   |   |--- std_biat <= 567659.97
+|   |   |   |   |   |   |   |--- mean_fiat <= 51201.55
+|   |   |   |   |   |   |   |   |--- mean_flowiat <= 9451.67
+|   |   |   |   |   |   |   |   |   |--- class: FT
+|   |   |   |   |   |   |   |   |--- mean_flowiat >  9451.67
+|   |   |   |   |   |   |   |   |   |--- std_fiat <= 28527.92
+|   |   |   |   |   |   |   |   |   |   |--- class: VOIP
+|   |   |   |   |   |   |   |   |   |--- std_fiat >  28527.92
+|   |   |   |   |   |   |   |   |   |   |--- mean_flowiat <= 13842.93
+|   |   |   |   |   |   |   |   |   |   |   |--- class: VOIP
+|   |   |   |   |   |   |   |   |   |   |--- mean_flowiat >  13842.93
+|   |   |   |   |   |   |   |   |   |   |   |--- class: VOIP
+|   |   |   |   |   |   |   |--- mean_fiat >  51201.55
+|   |   |   |   |   |   |   |   |--- class: VPN-P2P
+|   |   |   |   |   |   |--- std_biat >  567659.97
+|   |   |   |   |   |   |   |--- min_idle <= 8156127.00
+|   |   |   |   |   |   |   |   |--- class: FT
+|   |   |   |   |   |   |   |--- min_idle >  8156127.00
+|   |   |   |   |   |   |   |   |--- mean_flowiat <= 552557.12
+|   |   |   |   |   |   |   |   |   |--- class: VPN-STREAMING
+|   |   |   |   |   |   |   |   |--- mean_flowiat >  552557.12
+|   |   |   |   |   |   |   |   |   |--- min_fiat <= 220.00
+|   |   |   |   |   |   |   |   |   |   |--- class: BROWSING
+|   |   |   |   |   |   |   |   |   |--- min_fiat >  220.00
+|   |   |   |   |   |   |   |   |   |   |--- class: VPN-BROWSING
+|   |   |   |   |--- mean_fiat >  62532.17
+|   |   |   |   |   |--- max_biat <= 263256.50
+|   |   |   |   |   |   |--- flowPktsPerSecond <= 2.30
+|   |   |   |   |   |   |   |--- max_biat <= 244547.50
+|   |   |   |   |   |   |   |   |--- min_flowiat <= 16.50
+|   |   |   |   |   |   |   |   |   |--- mean_biat <= 21143.08
+|   |   |   |   |   |   |   |   |   |   |--- min_flowiat <= 3.50
+|   |   |   |   |   |   |   |   |   |   |   |--- class: BROWSING
+|   |   |   |   |   |   |   |   |   |   |--- min_flowiat >  3.50
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |   |   |   |--- mean_biat >  21143.08
+|   |   |   |   |   |   |   |   |   |   |--- max_biat <= 88299.00
+|   |   |   |   |   |   |   |   |   |   |   |--- class: STREAMING
+|   |   |   |   |   |   |   |   |   |   |--- max_biat >  88299.00
+|   |   |   |   |   |   |   |   |   |   |   |--- class: BROWSING
+|   |   |   |   |   |   |   |   |--- min_flowiat >  16.50
+|   |   |   |   |   |   |   |   |   |--- min_biat <= 49.50
+|   |   |   |   |   |   |   |   |   |   |--- class: VPN-BROWSING
+|   |   |   |   |   |   |   |   |   |--- min_biat >  49.50
+|   |   |   |   |   |   |   |   |   |   |--- std_biat <= 31305.77
+|   |   |   |   |   |   |   |   |   |   |   |--- class: BROWSING
+|   |   |   |   |   |   |   |   |   |   |--- std_biat >  31305.77
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 3
+|   |   |   |   |   |   |   |--- max_biat >  244547.50
+|   |   |   |   |   |   |   |   |--- class: VPN-STREAMING
+|   |   |   |   |   |   |--- flowPktsPerSecond >  2.30
+|   |   |   |   |   |   |   |--- mean_biat <= 60157.52
+|   |   |   |   |   |   |   |   |--- std_biat <= 52.02
+|   |   |   |   |   |   |   |   |   |--- max_flowiat <= 275145.00
+|   |   |   |   |   |   |   |   |   |   |--- class: VPN-BROWSING
+|   |   |   |   |   |   |   |   |   |--- max_flowiat >  275145.00
+|   |   |   |   |   |   |   |   |   |   |--- class: VPN-P2P
+|   |   |   |   |   |   |   |   |--- std_biat >  52.02
+|   |   |   |   |   |   |   |   |   |--- std_flowiat <= 56714.18
+|   |   |   |   |   |   |   |   |   |   |--- std_biat <= 45687.63
+|   |   |   |   |   |   |   |   |   |   |   |--- class: VOIP
+|   |   |   |   |   |   |   |   |   |   |--- std_biat >  45687.63
+|   |   |   |   |   |   |   |   |   |   |   |--- class: BROWSING
+|   |   |   |   |   |   |   |   |   |--- std_flowiat >  56714.18
+|   |   |   |   |   |   |   |   |   |   |--- max_biat <= 146891.50
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 4
+|   |   |   |   |   |   |   |   |   |   |--- max_biat >  146891.50
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 4
+|   |   |   |   |   |   |   |--- mean_biat >  60157.52
+|   |   |   |   |   |   |   |   |--- duration <= 880786.50
+|   |   |   |   |   |   |   |   |   |--- std_flowiat <= 66686.65
+|   |   |   |   |   |   |   |   |   |   |--- flowBytesPerSecond <= 3645.21
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |   |   |   |   |--- flowBytesPerSecond >  3645.21
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 4
+|   |   |   |   |   |   |   |   |   |--- std_flowiat >  66686.65
+|   |   |   |   |   |   |   |   |   |   |--- flowBytesPerSecond <= 1774.15
+|   |   |   |   |   |   |   |   |   |   |   |--- class: FT
+|   |   |   |   |   |   |   |   |   |   |--- flowBytesPerSecond >  1774.15
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 3
+|   |   |   |   |   |   |   |   |--- duration >  880786.50
+|   |   |   |   |   |   |   |   |   |--- std_flowiat <= 84457.81
+|   |   |   |   |   |   |   |   |   |   |--- max_fiat <= 228614.00
+|   |   |   |   |   |   |   |   |   |   |   |--- class: VPN-FT
+|   |   |   |   |   |   |   |   |   |   |--- max_fiat >  228614.00
+|   |   |   |   |   |   |   |   |   |   |   |--- class: VPN-MAIL
+|   |   |   |   |   |   |   |   |   |--- std_flowiat >  84457.81
+|   |   |   |   |   |   |   |   |   |   |--- mean_biat <= 123598.13
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |   |   |   |   |--- mean_biat >  123598.13
+|   |   |   |   |   |   |   |   |   |   |   |--- class: VPN-FT
+|   |   |   |   |   |--- max_biat >  263256.50
+|   |   |   |   |   |   |--- std_flowiat <= 444865.33
+|   |   |   |   |   |   |   |--- duration <= 8605554.00
+|   |   |   |   |   |   |   |   |--- flowBytesPerSecond <= 1795.35
+|   |   |   |   |   |   |   |   |   |--- duration <= 1768583.00
+|   |   |   |   |   |   |   |   |   |   |--- mean_flowiat <= 84074.92
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |   |   |   |   |--- mean_flowiat >  84074.92
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 6
+|   |   |   |   |   |   |   |   |   |--- duration >  1768583.00
+|   |   |   |   |   |   |   |   |   |   |--- mean_flowiat <= 121258.14
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 6
+|   |   |   |   |   |   |   |   |   |   |--- mean_flowiat >  121258.14
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 6
+|   |   |   |   |   |   |   |   |--- flowBytesPerSecond >  1795.35
+|   |   |   |   |   |   |   |   |   |--- min_fiat <= 445.50
+|   |   |   |   |   |   |   |   |   |   |--- max_flowiat <= 290399.50
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 4
+|   |   |   |   |   |   |   |   |   |   |--- max_flowiat >  290399.50
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 8
+|   |   |   |   |   |   |   |   |   |--- min_fiat >  445.50
+|   |   |   |   |   |   |   |   |   |   |--- min_biat <= 439.50
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 3
+|   |   |   |   |   |   |   |   |   |   |--- min_biat >  439.50
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |   |--- duration >  8605554.00
+|   |   |   |   |   |   |   |   |--- mean_biat <= 120638.89
+|   |   |   |   |   |   |   |   |   |--- std_flowiat <= 150107.16
+|   |   |   |   |   |   |   |   |   |   |--- mean_fiat <= 91249.19
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |   |   |   |   |--- mean_fiat >  91249.19
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |   |   |   |--- std_flowiat >  150107.16
+|   |   |   |   |   |   |   |   |   |   |--- class: VPN-CHAT
+|   |   |   |   |   |   |   |   |--- mean_biat >  120638.89
+|   |   |   |   |   |   |   |   |   |--- duration <= 11187340.50
+|   |   |   |   |   |   |   |   |   |   |--- min_flowiat <= 8.00
+|   |   |   |   |   |   |   |   |   |   |   |--- class: FT
+|   |   |   |   |   |   |   |   |   |   |--- min_flowiat >  8.00
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 3
+|   |   |   |   |   |   |   |   |   |--- duration >  11187340.50
+|   |   |   |   |   |   |   |   |   |   |--- min_flowiat <= 11.50
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 5
+|   |   |   |   |   |   |   |   |   |   |--- min_flowiat >  11.50
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 3
+|   |   |   |   |   |   |--- std_flowiat >  444865.33
+|   |   |   |   |   |   |   |--- min_flowiat <= 35.50
+|   |   |   |   |   |   |   |   |--- flowBytesPerSecond <= 523.46
+|   |   |   |   |   |   |   |   |   |--- mean_flowiat <= 323793.14
+|   |   |   |   |   |   |   |   |   |   |--- std_biat <= 936721.59
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 3
+|   |   |   |   |   |   |   |   |   |   |--- std_biat >  936721.59
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 7
+|   |   |   |   |   |   |   |   |   |--- mean_flowiat >  323793.14
+|   |   |   |   |   |   |   |   |   |   |--- min_biat <= 203.00
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 7
+|   |   |   |   |   |   |   |   |   |   |--- min_biat >  203.00
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 8
+|   |   |   |   |   |   |   |   |--- flowBytesPerSecond >  523.46
+|   |   |   |   |   |   |   |   |   |--- min_biat <= 77.50
+|   |   |   |   |   |   |   |   |   |   |--- mean_biat <= 477355.31
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 10
+|   |   |   |   |   |   |   |   |   |   |--- mean_biat >  477355.31
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 7
+|   |   |   |   |   |   |   |   |   |--- min_biat >  77.50
+|   |   |   |   |   |   |   |   |   |   |--- duration <= 10742962.50
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 7
+|   |   |   |   |   |   |   |   |   |   |--- duration >  10742962.50
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |   |--- min_flowiat >  35.50
+|   |   |   |   |   |   |   |   |--- min_biat <= 200673.50
+|   |   |   |   |   |   |   |   |   |--- min_fiat <= 46824.50
+|   |   |   |   |   |   |   |   |   |   |--- min_flowiat <= 104.50
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 6
+|   |   |   |   |   |   |   |   |   |   |--- min_flowiat >  104.50
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 4
+|   |   |   |   |   |   |   |   |   |--- min_fiat >  46824.50
+|   |   |   |   |   |   |   |   |   |   |--- min_fiat <= 155290.00
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 6
+|   |   |   |   |   |   |   |   |   |   |--- min_fiat >  155290.00
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 3
+|   |   |   |   |   |   |   |   |--- min_biat >  200673.50
+|   |   |   |   |   |   |   |   |   |--- min_fiat <= 23742.50
+|   |   |   |   |   |   |   |   |   |   |--- class: VPN-FT
+|   |   |   |   |   |   |   |   |   |--- min_fiat >  23742.50
+|   |   |   |   |   |   |   |   |   |   |--- min_fiat <= 325102.50
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 4
+|   |   |   |   |   |   |   |   |   |   |--- min_fiat >  325102.50
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 5
+|   |   |   |--- std_idle >  3029.95
+|   |   |   |   |--- min_flowiat <= 37.50
+|   |   |   |   |   |--- flowBytesPerSecond <= 396.63
+|   |   |   |   |   |   |--- mean_active <= 4891699.25
+|   |   |   |   |   |   |   |--- min_biat <= 218674.00
+|   |   |   |   |   |   |   |   |--- min_fiat <= 311.00
+|   |   |   |   |   |   |   |   |   |--- min_idle <= 1003341.50
+|   |   |   |   |   |   |   |   |   |   |--- class: FT
+|   |   |   |   |   |   |   |   |   |--- min_idle >  1003341.50
+|   |   |   |   |   |   |   |   |   |   |--- mean_biat <= 1729901.75
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 5
+|   |   |   |   |   |   |   |   |   |   |--- mean_biat >  1729901.75
+|   |   |   |   |   |   |   |   |   |   |   |--- class: FT
+|   |   |   |   |   |   |   |   |--- min_fiat >  311.00
+|   |   |   |   |   |   |   |   |   |--- mean_fiat <= 1608266.75
+|   |   |   |   |   |   |   |   |   |   |--- min_fiat <= 16369.50
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 4
+|   |   |   |   |   |   |   |   |   |   |--- min_fiat >  16369.50
+|   |   |   |   |   |   |   |   |   |   |   |--- class: VPN-CHAT
+|   |   |   |   |   |   |   |   |   |--- mean_fiat >  1608266.75
+|   |   |   |   |   |   |   |   |   |   |--- min_fiat <= 225789.50
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |   |   |   |   |--- min_fiat >  225789.50
+|   |   |   |   |   |   |   |   |   |   |   |--- class: VPN-FT
+|   |   |   |   |   |   |   |--- min_biat >  218674.00
+|   |   |   |   |   |   |   |   |--- class: VPN-FT
+|   |   |   |   |   |   |--- mean_active >  4891699.25
+|   |   |   |   |   |   |   |--- mean_flowiat <= 398541.11
+|   |   |   |   |   |   |   |   |--- min_idle <= 3044964.50
+|   |   |   |   |   |   |   |   |   |--- min_flowiat <= 20.50
+|   |   |   |   |   |   |   |   |   |   |--- mean_biat <= 517827.00
+|   |   |   |   |   |   |   |   |   |   |   |--- class: VPN-CHAT
+|   |   |   |   |   |   |   |   |   |   |--- mean_biat >  517827.00
+|   |   |   |   |   |   |   |   |   |   |   |--- class: VPN-FT
+|   |   |   |   |   |   |   |   |   |--- min_flowiat >  20.50
+|   |   |   |   |   |   |   |   |   |   |--- class: MAIL
+|   |   |   |   |   |   |   |   |--- min_idle >  3044964.50
+|   |   |   |   |   |   |   |   |   |--- mean_idle <= 5146290.25
+|   |   |   |   |   |   |   |   |   |   |--- mean_active <= 7373002.00
+|   |   |   |   |   |   |   |   |   |   |   |--- class: VPN-MAIL
+|   |   |   |   |   |   |   |   |   |   |--- mean_active >  7373002.00
+|   |   |   |   |   |   |   |   |   |   |   |--- class: VPN-CHAT
+|   |   |   |   |   |   |   |   |   |--- mean_idle >  5146290.25
+|   |   |   |   |   |   |   |   |   |   |--- class: MAIL
+|   |   |   |   |   |   |   |--- mean_flowiat >  398541.11
+|   |   |   |   |   |   |   |   |--- flowPktsPerSecond <= 0.94
+|   |   |   |   |   |   |   |   |   |--- std_active <= 3362134.00
+|   |   |   |   |   |   |   |   |   |   |--- min_idle <= 5736408.00
+|   |   |   |   |   |   |   |   |   |   |   |--- class: VPN-BROWSING
+|   |   |   |   |   |   |   |   |   |   |--- min_idle >  5736408.00
+|   |   |   |   |   |   |   |   |   |   |   |--- class: BROWSING
+|   |   |   |   |   |   |   |   |   |--- std_active >  3362134.00
+|   |   |   |   |   |   |   |   |   |   |--- max_active <= 60019916.00
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 3
+|   |   |   |   |   |   |   |   |   |   |--- max_active >  60019916.00
+|   |   |   |   |   |   |   |   |   |   |   |--- class: BROWSING
+|   |   |   |   |   |   |   |   |--- flowPktsPerSecond >  0.94
+|   |   |   |   |   |   |   |   |   |--- flowBytesPerSecond <= 311.05
+|   |   |   |   |   |   |   |   |   |   |--- std_flowiat <= 2813418.50
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 5
+|   |   |   |   |   |   |   |   |   |   |--- std_flowiat >  2813418.50
+|   |   |   |   |   |   |   |   |   |   |   |--- class: VPN-BROWSING
+|   |   |   |   |   |   |   |   |   |--- flowBytesPerSecond >  311.05
+|   |   |   |   |   |   |   |   |   |   |--- min_active <= 2143965.00
+|   |   |   |   |   |   |   |   |   |   |   |--- class: BROWSING
+|   |   |   |   |   |   |   |   |   |   |--- min_active >  2143965.00
+|   |   |   |   |   |   |   |   |   |   |   |--- class: VPN-BROWSING
+|   |   |   |   |   |--- flowBytesPerSecond >  396.63
+|   |   |   |   |   |   |--- std_biat <= 815455.09
+|   |   |   |   |   |   |   |--- min_biat <= 30.50
+|   |   |   |   |   |   |   |   |--- flowBytesPerSecond <= 2512.90
+|   |   |   |   |   |   |   |   |   |--- max_active <= 7049748.50
+|   |   |   |   |   |   |   |   |   |   |--- max_active <= 3128468.00
+|   |   |   |   |   |   |   |   |   |   |   |--- class: VPN-CHAT
+|   |   |   |   |   |   |   |   |   |   |--- max_active >  3128468.00
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 4
+|   |   |   |   |   |   |   |   |   |--- max_active >  7049748.50
+|   |   |   |   |   |   |   |   |   |   |--- class: VPN-MAIL
+|   |   |   |   |   |   |   |   |--- flowBytesPerSecond >  2512.90
+|   |   |   |   |   |   |   |   |   |--- min_flowiat <= 15.50
+|   |   |   |   |   |   |   |   |   |   |--- std_flowiat <= 235050.34
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 3
+|   |   |   |   |   |   |   |   |   |   |--- std_flowiat >  235050.34
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 5
+|   |   |   |   |   |   |   |   |   |--- min_flowiat >  15.50
+|   |   |   |   |   |   |   |   |   |   |--- class: CHAT
+|   |   |   |   |   |   |   |--- min_biat >  30.50
+|   |   |   |   |   |   |   |   |--- flowBytesPerSecond <= 846.60
+|   |   |   |   |   |   |   |   |   |--- mean_biat <= 615388.41
+|   |   |   |   |   |   |   |   |   |   |--- min_fiat <= 1505.50
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 4
+|   |   |   |   |   |   |   |   |   |   |--- min_fiat >  1505.50
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |   |   |   |--- mean_biat >  615388.41
+|   |   |   |   |   |   |   |   |   |   |--- mean_active <= 2948803.00
+|   |   |   |   |   |   |   |   |   |   |   |--- class: VPN-FT
+|   |   |   |   |   |   |   |   |   |   |--- mean_active >  2948803.00
+|   |   |   |   |   |   |   |   |   |   |   |--- class: VPN-FT
+|   |   |   |   |   |   |   |   |--- flowBytesPerSecond >  846.60
+|   |   |   |   |   |   |   |   |   |--- duration <= 12508057.50
+|   |   |   |   |   |   |   |   |   |   |--- min_fiat <= 10.00
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |   |   |   |   |--- min_fiat >  10.00
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |   |   |   |--- duration >  12508057.50
+|   |   |   |   |   |   |   |   |   |   |--- mean_biat <= 284965.12
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 3
+|   |   |   |   |   |   |   |   |   |   |--- mean_biat >  284965.12
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 3
+|   |   |   |   |   |   |--- std_biat >  815455.09
+|   |   |   |   |   |   |   |--- min_fiat <= 105.00
+|   |   |   |   |   |   |   |   |--- mean_biat <= 394127.33
+|   |   |   |   |   |   |   |   |   |--- min_biat <= 33.50
+|   |   |   |   |   |   |   |   |   |   |--- std_flowiat <= 596924.69
+|   |   |   |   |   |   |   |   |   |   |   |--- class: BROWSING
+|   |   |   |   |   |   |   |   |   |   |--- std_flowiat >  596924.69
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 6
+|   |   |   |   |   |   |   |   |   |--- min_biat >  33.50
+|   |   |   |   |   |   |   |   |   |   |--- std_idle <= 2001443.88
+|   |   |   |   |   |   |   |   |   |   |   |--- class: BROWSING
+|   |   |   |   |   |   |   |   |   |   |--- std_idle >  2001443.88
+|   |   |   |   |   |   |   |   |   |   |   |--- class: VPN-FT
+|   |   |   |   |   |   |   |   |--- mean_biat >  394127.33
+|   |   |   |   |   |   |   |   |   |--- flowBytesPerSecond <= 1471.05
+|   |   |   |   |   |   |   |   |   |   |--- min_biat <= 47.50
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 7
+|   |   |   |   |   |   |   |   |   |   |--- min_biat >  47.50
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 5
+|   |   |   |   |   |   |   |   |   |--- flowBytesPerSecond >  1471.05
+|   |   |   |   |   |   |   |   |   |   |--- min_flowiat <= 10.50
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 3
+|   |   |   |   |   |   |   |   |   |   |--- min_flowiat >  10.50
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |   |--- min_fiat >  105.00
+|   |   |   |   |   |   |   |   |--- mean_biat <= 527799.16
+|   |   |   |   |   |   |   |   |   |--- min_flowiat <= 14.50
+|   |   |   |   |   |   |   |   |   |   |--- class: BROWSING
+|   |   |   |   |   |   |   |   |   |--- min_flowiat >  14.50
+|   |   |   |   |   |   |   |   |   |   |--- class: MAIL
+|   |   |   |   |   |   |   |   |--- mean_biat >  527799.16
+|   |   |   |   |   |   |   |   |   |--- min_fiat <= 717.00
+|   |   |   |   |   |   |   |   |   |   |--- mean_fiat <= 588515.84
+|   |   |   |   |   |   |   |   |   |   |   |--- class: BROWSING
+|   |   |   |   |   |   |   |   |   |   |--- mean_fiat >  588515.84
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 5
+|   |   |   |   |   |   |   |   |   |--- min_fiat >  717.00
+|   |   |   |   |   |   |   |   |   |   |--- mean_flowiat <= 842212.34
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 5
+|   |   |   |   |   |   |   |   |   |   |--- mean_flowiat >  842212.34
+|   |   |   |   |   |   |   |   |   |   |   |--- class: BROWSING
+|   |   |   |   |--- min_flowiat >  37.50
+|   |   |   |   |   |--- mean_biat <= 2958348.00
+|   |   |   |   |   |   |--- flowBytesPerSecond <= 1278.98
+|   |   |   |   |   |   |   |--- std_flowiat <= 761506.34
+|   |   |   |   |   |   |   |   |--- min_fiat <= 242.50
+|   |   |   |   |   |   |   |   |   |--- min_fiat <= 55.00
+|   |   |   |   |   |   |   |   |   |   |--- class: VPN-FT
+|   |   |   |   |   |   |   |   |   |--- min_fiat >  55.00
+|   |   |   |   |   |   |   |   |   |   |--- std_idle <= 1285880.44
+|   |   |   |   |   |   |   |   |   |   |   |--- class: VPN-CHAT
+|   |   |   |   |   |   |   |   |   |   |--- std_idle >  1285880.44
+|   |   |   |   |   |   |   |   |   |   |   |--- class: FT
+|   |   |   |   |   |   |   |   |--- min_fiat >  242.50
+|   |   |   |   |   |   |   |   |   |--- min_active <= 1247143.50
+|   |   |   |   |   |   |   |   |   |   |--- class: FT
+|   |   |   |   |   |   |   |   |   |--- min_active >  1247143.50
+|   |   |   |   |   |   |   |   |   |   |--- class: VPN-FT
+|   |   |   |   |   |   |   |--- std_flowiat >  761506.34
+|   |   |   |   |   |   |   |   |--- flowBytesPerSecond <= 427.82
+|   |   |   |   |   |   |   |   |   |--- mean_fiat <= 1157446.62
+|   |   |   |   |   |   |   |   |   |   |--- flowBytesPerSecond <= 217.68
+|   |   |   |   |   |   |   |   |   |   |   |--- class: FT
+|   |   |   |   |   |   |   |   |   |   |--- flowBytesPerSecond >  217.68
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |   |   |   |--- mean_fiat >  1157446.62
+|   |   |   |   |   |   |   |   |   |   |--- min_flowiat <= 4672.50
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 7
+|   |   |   |   |   |   |   |   |   |   |--- min_flowiat >  4672.50
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |   |   |--- flowBytesPerSecond >  427.82
+|   |   |   |   |   |   |   |   |   |--- min_biat <= 358.00
+|   |   |   |   |   |   |   |   |   |   |--- mean_biat <= 531773.25
+|   |   |   |   |   |   |   |   |   |   |   |--- class: VPN-FT
+|   |   |   |   |   |   |   |   |   |   |--- mean_biat >  531773.25
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |   |   |   |--- min_biat >  358.00
+|   |   |   |   |   |   |   |   |   |   |--- min_active <= 2072593.00
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 3
+|   |   |   |   |   |   |   |   |   |   |--- min_active >  2072593.00
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |--- flowBytesPerSecond >  1278.98
+|   |   |   |   |   |   |   |--- mean_biat <= 378866.20
+|   |   |   |   |   |   |   |   |--- class: VPN-FT
+|   |   |   |   |   |   |   |--- mean_biat >  378866.20
+|   |   |   |   |   |   |   |   |--- min_fiat <= 15356.00
+|   |   |   |   |   |   |   |   |   |--- class: CHAT
+|   |   |   |   |   |   |   |   |--- min_fiat >  15356.00
+|   |   |   |   |   |   |   |   |   |--- class: VPN-P2P
+|   |   |   |   |   |--- mean_biat >  2958348.00
+|   |   |   |   |   |   |--- mean_flowiat <= 2162961.62
+|   |   |   |   |   |   |   |--- min_flowiat <= 10199.50
+|   |   |   |   |   |   |   |   |--- min_flowiat <= 227.50
+|   |   |   |   |   |   |   |   |   |--- min_flowiat <= 85.50
+|   |   |   |   |   |   |   |   |   |   |--- flowBytesPerSecond <= 152.73
+|   |   |   |   |   |   |   |   |   |   |   |--- class: CHAT
+|   |   |   |   |   |   |   |   |   |   |--- flowBytesPerSecond >  152.73
+|   |   |   |   |   |   |   |   |   |   |   |--- class: VPN-BROWSING
+|   |   |   |   |   |   |   |   |   |--- min_flowiat >  85.50
+|   |   |   |   |   |   |   |   |   |   |--- min_biat <= 55417.50
+|   |   |   |   |   |   |   |   |   |   |   |--- class: CHAT
+|   |   |   |   |   |   |   |   |   |   |--- min_biat >  55417.50
+|   |   |   |   |   |   |   |   |   |   |   |--- class: P2P
+|   |   |   |   |   |   |   |   |--- min_flowiat >  227.50
+|   |   |   |   |   |   |   |   |   |--- flowBytesPerSecond <= 114.62
+|   |   |   |   |   |   |   |   |   |   |--- class: FT
+|   |   |   |   |   |   |   |   |   |--- flowBytesPerSecond >  114.62
+|   |   |   |   |   |   |   |   |   |   |--- class: VPN-FT
+|   |   |   |   |   |   |   |--- min_flowiat >  10199.50
+|   |   |   |   |   |   |   |   |--- min_flowiat <= 50671.50
+|   |   |   |   |   |   |   |   |   |--- class: CHAT
+|   |   |   |   |   |   |   |   |--- min_flowiat >  50671.50
+|   |   |   |   |   |   |   |   |   |--- class: VPN-FT
+|   |   |   |   |   |   |--- mean_flowiat >  2162961.62
+|   |   |   |   |   |   |   |--- flowBytesPerSecond <= 37.57
+|   |   |   |   |   |   |   |   |--- min_idle <= 3466221.50
+|   |   |   |   |   |   |   |   |   |--- class: FT
+|   |   |   |   |   |   |   |   |--- min_idle >  3466221.50
+|   |   |   |   |   |   |   |   |   |--- class: CHAT
+|   |   |   |   |   |   |   |--- flowBytesPerSecond >  37.57
+|   |   |   |   |   |   |   |   |--- min_flowiat <= 12437.00
+|   |   |   |   |   |   |   |   |   |--- class: P2P
+|   |   |   |   |   |   |   |   |--- min_flowiat >  12437.00
+|   |   |   |   |   |   |   |   |   |--- class: CHAT
+|   |--- flowBytesPerSecond >  76879.00
+|   |   |--- min_biat <= 1.50
+|   |   |   |--- min_fiat <= 0.50
+|   |   |   |   |--- std_biat <= 26442.09
+|   |   |   |   |   |--- class: BROWSING
+|   |   |   |   |--- std_biat >  26442.09
+|   |   |   |   |   |--- class: VPN-P2P
+|   |   |   |--- min_fiat >  0.50
+|   |   |   |   |--- min_flowiat <= -17.00
+|   |   |   |   |   |--- min_fiat <= 25.50
+|   |   |   |   |   |   |--- class: VPN-P2P
+|   |   |   |   |   |--- min_fiat >  25.50
+|   |   |   |   |   |   |--- class: FT
+|   |   |   |   |--- min_flowiat >  -17.00
+|   |   |   |   |   |--- duration <= 2489803.00
+|   |   |   |   |   |   |--- flowBytesPerSecond <= 114296.70
+|   |   |   |   |   |   |   |--- class: BROWSING
+|   |   |   |   |   |   |--- flowBytesPerSecond >  114296.70
+|   |   |   |   |   |   |   |--- class: BROWSING
+|   |   |   |   |   |--- duration >  2489803.00
+|   |   |   |   |   |   |--- min_fiat <= 12.00
+|   |   |   |   |   |   |   |--- max_fiat <= 378230.00
+|   |   |   |   |   |   |   |   |--- std_fiat <= 30402.95
+|   |   |   |   |   |   |   |   |   |--- class: BROWSING
+|   |   |   |   |   |   |   |   |--- std_fiat >  30402.95
+|   |   |   |   |   |   |   |   |   |--- class: VPN-P2P
+|   |   |   |   |   |   |   |--- max_fiat >  378230.00
+|   |   |   |   |   |   |   |   |--- min_biat <= 0.50
+|   |   |   |   |   |   |   |   |   |--- class: BROWSING
+|   |   |   |   |   |   |   |   |--- min_biat >  0.50
+|   |   |   |   |   |   |   |   |   |--- class: FT
+|   |   |   |   |   |   |--- min_fiat >  12.00
+|   |   |   |   |   |   |   |--- mean_fiat <= 7573.33
+|   |   |   |   |   |   |   |   |--- class: FT
+|   |   |   |   |   |   |   |--- mean_fiat >  7573.33
+|   |   |   |   |   |   |   |   |--- min_idle <= 510401.50
+|   |   |   |   |   |   |   |   |   |--- max_fiat <= 553546.00
+|   |   |   |   |   |   |   |   |   |   |--- class: VPN-P2P
+|   |   |   |   |   |   |   |   |   |--- max_fiat >  553546.00
+|   |   |   |   |   |   |   |   |   |   |--- class: VPN-MAIL
+|   |   |   |   |   |   |   |   |--- min_idle >  510401.50
+|   |   |   |   |   |   |   |   |   |--- class: BROWSING
+|   |   |--- min_biat >  1.50
+|   |   |   |--- duration <= 9599683.50
+|   |   |   |   |--- max_fiat <= 154327.00
+|   |   |   |   |   |--- min_biat <= 11.50
+|   |   |   |   |   |   |--- duration <= 737849.00
+|   |   |   |   |   |   |   |--- std_biat <= 14459.03
+|   |   |   |   |   |   |   |   |--- min_fiat <= 7.50
+|   |   |   |   |   |   |   |   |   |--- class: BROWSING
+|   |   |   |   |   |   |   |   |--- min_fiat >  7.50
+|   |   |   |   |   |   |   |   |   |--- class: BROWSING
+|   |   |   |   |   |   |   |--- std_biat >  14459.03
+|   |   |   |   |   |   |   |   |--- class: BROWSING
+|   |   |   |   |   |   |--- duration >  737849.00
+|   |   |   |   |   |   |   |--- class: STREAMING
+|   |   |   |   |   |--- min_biat >  11.50
+|   |   |   |   |   |   |--- mean_fiat <= 3820.28
+|   |   |   |   |   |   |   |--- std_flowiat <= 5878.92
+|   |   |   |   |   |   |   |   |--- class: BROWSING
+|   |   |   |   |   |   |   |--- std_flowiat >  5878.92
+|   |   |   |   |   |   |   |   |--- class: FT
+|   |   |   |   |   |   |--- mean_fiat >  3820.28
+|   |   |   |   |   |   |   |--- flowBytesPerSecond <= 94606.84
+|   |   |   |   |   |   |   |   |--- flowPktsPerSecond <= 215.36
+|   |   |   |   |   |   |   |   |   |--- class: BROWSING
+|   |   |   |   |   |   |   |   |--- flowPktsPerSecond >  215.36
+|   |   |   |   |   |   |   |   |   |--- class: VPN-BROWSING
+|   |   |   |   |   |   |   |--- flowBytesPerSecond >  94606.84
+|   |   |   |   |   |   |   |   |--- max_biat <= 34333.00
+|   |   |   |   |   |   |   |   |   |--- std_fiat <= 18923.64
+|   |   |   |   |   |   |   |   |   |   |--- class: BROWSING
+|   |   |   |   |   |   |   |   |   |--- std_fiat >  18923.64
+|   |   |   |   |   |   |   |   |   |   |--- class: BROWSING
+|   |   |   |   |   |   |   |   |--- max_biat >  34333.00
+|   |   |   |   |   |   |   |   |   |--- max_biat <= 38516.00
+|   |   |   |   |   |   |   |   |   |   |--- class: STREAMING
+|   |   |   |   |   |   |   |   |   |--- max_biat >  38516.00
+|   |   |   |   |   |   |   |   |   |   |--- class: BROWSING
+|   |   |   |   |--- max_fiat >  154327.00
+|   |   |   |   |   |--- flowBytesPerSecond <= 220425.78
+|   |   |   |   |   |   |--- min_fiat <= 7.00
+|   |   |   |   |   |   |   |--- std_flowiat <= 33366.22
+|   |   |   |   |   |   |   |   |--- class: VPN-CHAT
+|   |   |   |   |   |   |   |--- std_flowiat >  33366.22
+|   |   |   |   |   |   |   |   |--- class: VPN-FT
+|   |   |   |   |   |   |--- min_fiat >  7.00
+|   |   |   |   |   |   |   |--- min_biat <= 16.50
+|   |   |   |   |   |   |   |   |--- max_biat <= 289810.00
+|   |   |   |   |   |   |   |   |   |--- class: VPN-FT
+|   |   |   |   |   |   |   |   |--- max_biat >  289810.00
+|   |   |   |   |   |   |   |   |   |--- class: BROWSING
+|   |   |   |   |   |   |   |--- min_biat >  16.50
+|   |   |   |   |   |   |   |   |--- duration <= 2130230.50
+|   |   |   |   |   |   |   |   |   |--- min_fiat <= 32.50
+|   |   |   |   |   |   |   |   |   |   |--- class: VPN-P2P
+|   |   |   |   |   |   |   |   |   |--- min_fiat >  32.50
+|   |   |   |   |   |   |   |   |   |   |--- class: VPN-BROWSING
+|   |   |   |   |   |   |   |   |--- duration >  2130230.50
+|   |   |   |   |   |   |   |   |   |--- mean_idle <= 1247972.50
+|   |   |   |   |   |   |   |   |   |   |--- class: VPN-P2P
+|   |   |   |   |   |   |   |   |   |--- mean_idle >  1247972.50
+|   |   |   |   |   |   |   |   |   |   |--- class: VPN-BROWSING
+|   |   |   |   |   |--- flowBytesPerSecond >  220425.78
+|   |   |   |   |   |   |--- max_flowiat <= 224223.00
+|   |   |   |   |   |   |   |--- max_flowiat <= 202805.50
+|   |   |   |   |   |   |   |   |--- class: FT
+|   |   |   |   |   |   |   |--- max_flowiat >  202805.50
+|   |   |   |   |   |   |   |   |--- duration <= 2258233.50
+|   |   |   |   |   |   |   |   |   |--- class: VPN-STREAMING
+|   |   |   |   |   |   |   |   |--- duration >  2258233.50
+|   |   |   |   |   |   |   |   |   |--- class: VPN-BROWSING
+|   |   |   |   |   |   |--- max_flowiat >  224223.00
+|   |   |   |   |   |   |   |--- max_flowiat <= 326484.50
+|   |   |   |   |   |   |   |   |--- std_fiat <= 31917.11
+|   |   |   |   |   |   |   |   |   |--- min_flowiat <= 2.50
+|   |   |   |   |   |   |   |   |   |   |--- class: VPN-FT
+|   |   |   |   |   |   |   |   |   |--- min_flowiat >  2.50
+|   |   |   |   |   |   |   |   |   |   |--- class: FT
+|   |   |   |   |   |   |   |   |--- std_fiat >  31917.11
+|   |   |   |   |   |   |   |   |   |--- min_biat <= 11.00
+|   |   |   |   |   |   |   |   |   |   |--- class: VPN-FT
+|   |   |   |   |   |   |   |   |   |--- min_biat >  11.00
+|   |   |   |   |   |   |   |   |   |   |--- min_fiat <= 31.50
+|   |   |   |   |   |   |   |   |   |   |   |--- class: VPN-P2P
+|   |   |   |   |   |   |   |   |   |   |--- min_fiat >  31.50
+|   |   |   |   |   |   |   |   |   |   |   |--- class: VPN-FT
+|   |   |   |   |   |   |   |--- max_flowiat >  326484.50
+|   |   |   |   |   |   |   |   |--- std_fiat <= 75051.30
+|   |   |   |   |   |   |   |   |   |--- flowBytesPerSecond <= 379897.58
+|   |   |   |   |   |   |   |   |   |   |--- class: VPN-P2P
+|   |   |   |   |   |   |   |   |   |--- flowBytesPerSecond >  379897.58
+|   |   |   |   |   |   |   |   |   |   |--- duration <= 4578512.50
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |   |   |   |   |--- duration >  4578512.50
+|   |   |   |   |   |   |   |   |   |   |   |--- class: FT
+|   |   |   |   |   |   |   |   |--- std_fiat >  75051.30
+|   |   |   |   |   |   |   |   |   |--- mean_biat <= 6049.91
+|   |   |   |   |   |   |   |   |   |   |--- flowPktsPerSecond <= 486.43
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |   |   |   |   |--- flowPktsPerSecond >  486.43
+|   |   |   |   |   |   |   |   |   |   |   |--- class: FT
+|   |   |   |   |   |   |   |   |   |--- mean_biat >  6049.91
+|   |   |   |   |   |   |   |   |   |   |--- class: FT
+|   |   |   |--- duration >  9599683.50
+|   |   |   |   |--- flowPktsPerSecond <= 2048.78
+|   |   |   |   |   |--- min_fiat <= 6.50
+|   |   |   |   |   |   |--- min_fiat <= 1.50
+|   |   |   |   |   |   |   |--- min_fiat <= 0.50
+|   |   |   |   |   |   |   |   |--- class: VPN-FT
+|   |   |   |   |   |   |   |--- min_fiat >  0.50
+|   |   |   |   |   |   |   |   |--- class: FT
+|   |   |   |   |   |   |--- min_fiat >  1.50
+|   |   |   |   |   |   |   |--- max_active <= 8028463.50
+|   |   |   |   |   |   |   |   |--- mean_biat <= 9163.13
+|   |   |   |   |   |   |   |   |   |--- mean_fiat <= 13400.15
+|   |   |   |   |   |   |   |   |   |   |--- duration <= 14989474.50
+|   |   |   |   |   |   |   |   |   |   |   |--- class: STREAMING
+|   |   |   |   |   |   |   |   |   |   |--- duration >  14989474.50
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |   |   |   |--- mean_fiat >  13400.15
+|   |   |   |   |   |   |   |   |   |   |--- class: BROWSING
+|   |   |   |   |   |   |   |   |--- mean_biat >  9163.13
+|   |   |   |   |   |   |   |   |   |--- class: STREAMING
+|   |   |   |   |   |   |   |--- max_active >  8028463.50
+|   |   |   |   |   |   |   |   |--- min_biat <= 3.50
+|   |   |   |   |   |   |   |   |   |--- class: BROWSING
+|   |   |   |   |   |   |   |   |--- min_biat >  3.50
+|   |   |   |   |   |   |   |   |   |--- mean_biat <= 7402.92
+|   |   |   |   |   |   |   |   |   |   |--- class: STREAMING
+|   |   |   |   |   |   |   |   |   |--- mean_biat >  7402.92
+|   |   |   |   |   |   |   |   |   |   |--- class: STREAMING
+|   |   |   |   |   |--- min_fiat >  6.50
+|   |   |   |   |   |   |--- mean_biat <= 17712.33
+|   |   |   |   |   |   |   |--- std_fiat <= 44017.12
+|   |   |   |   |   |   |   |   |--- mean_biat <= 6045.77
+|   |   |   |   |   |   |   |   |   |--- min_biat <= 11.00
+|   |   |   |   |   |   |   |   |   |   |--- mean_fiat <= 5642.58
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |   |   |   |   |--- mean_fiat >  5642.58
+|   |   |   |   |   |   |   |   |   |   |   |--- class: VPN-STREAMING
+|   |   |   |   |   |   |   |   |   |--- min_biat >  11.00
+|   |   |   |   |   |   |   |   |   |   |--- class: STREAMING
+|   |   |   |   |   |   |   |   |--- mean_biat >  6045.77
+|   |   |   |   |   |   |   |   |   |--- std_flowiat <= 18313.78
+|   |   |   |   |   |   |   |   |   |   |--- duration <= 14632667.50
+|   |   |   |   |   |   |   |   |   |   |   |--- class: STREAMING
+|   |   |   |   |   |   |   |   |   |   |--- duration >  14632667.50
+|   |   |   |   |   |   |   |   |   |   |   |--- class: STREAMING
+|   |   |   |   |   |   |   |   |   |--- std_flowiat >  18313.78
+|   |   |   |   |   |   |   |   |   |   |--- class: STREAMING
+|   |   |   |   |   |   |   |--- std_fiat >  44017.12
+|   |   |   |   |   |   |   |   |--- min_biat <= 13.50
+|   |   |   |   |   |   |   |   |   |--- min_fiat <= 7.50
+|   |   |   |   |   |   |   |   |   |   |--- mean_biat <= 9862.69
+|   |   |   |   |   |   |   |   |   |   |   |--- class: VPN-STREAMING
+|   |   |   |   |   |   |   |   |   |   |--- mean_biat >  9862.69
+|   |   |   |   |   |   |   |   |   |   |   |--- class: STREAMING
+|   |   |   |   |   |   |   |   |   |--- min_fiat >  7.50
+|   |   |   |   |   |   |   |   |   |   |--- class: VPN-STREAMING
+|   |   |   |   |   |   |   |   |--- min_biat >  13.50
+|   |   |   |   |   |   |   |   |   |--- max_idle <= 5875618.00
+|   |   |   |   |   |   |   |   |   |   |--- class: VPN-P2P
+|   |   |   |   |   |   |   |   |   |--- max_idle >  5875618.00
+|   |   |   |   |   |   |   |   |   |   |--- class: VPN-STREAMING
+|   |   |   |   |   |   |--- mean_biat >  17712.33
+|   |   |   |   |   |   |   |--- flowPktsPerSecond <= 76.00
+|   |   |   |   |   |   |   |   |--- class: STREAMING
+|   |   |   |   |   |   |   |--- flowPktsPerSecond >  76.00
+|   |   |   |   |   |   |   |   |--- class: STREAMING
+|   |   |   |   |--- flowPktsPerSecond >  2048.78
+|   |   |   |   |   |--- class: FT

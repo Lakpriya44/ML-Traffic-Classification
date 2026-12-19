@@ -14,7 +14,7 @@ Four team members built the models on the same processed data, features, split a
 | Member 1 | Denuwan Lakpriya | [@Lakpriya44](https://github.com/Lakpriya44) | Data inspection, cleaning and processed train/test files | Done |
 | Member 2 | Chandima Wanasinghe | [@eg20235941](https://github.com/eg20235941) | Logistic Regression + ANN (MLP) | Done |
 | Member 3 | Heshan Warnasiri | [@Heshan16789](https://github.com/Heshan16789) | Random Forest, SVM | Done |
-| Member 4 | Sunera Nilwakke | [@SsBucci](https://github.com/SsBucci) | XGBoost | Done |
+| Member 4 | Sunera Nilwakke | [@SsBucci](https://github.com/SsBucci) | XGBoost, Decision Tree | Done |
 
 ---
 
@@ -112,6 +112,7 @@ ML-Traffic-Classification/
 ├── notebooks/
 │   ├── 01_dataset_inspection.ipynb   raw data checks and the column-name evidence (Member 1)
 │   ├── 02_xgboost_model.ipynb        XGBoost (Member 4)
+│   ├── 02_decision_tree_model.ipynb  Decision Tree (Member 4)
 │   ├── 04a_logistic_regression.ipynb Logistic Regression (Member 2)
 │   ├── 04b_ann_mlp.ipynb             ANN / MLP (Member 2)
 │   ├── 06a_random_forest.ipynb       Random Forest (Member 3)
@@ -123,6 +124,7 @@ ML-Traffic-Classification/
 │       ├── logistic_regression/   tuned LR; first_version/ = first untuned scripts
 │       ├── ann_mlp/
 │       ├── xgboost/               figures/, tables/, model/
+│       ├── decision_tree/         figures/, tables/, model/, tree_rules.txt
 │       ├── random_forest/         tuned RF; first_version/ = first fixed-settings script
 │       └── svm/
 ├── src/
@@ -153,7 +155,8 @@ pip install -r requirements.txt
 ```
 
 All results were produced with Python 3.13 and the exact package versions in `requirements.txt`
-(scikit-learn 1.9.1, xgboost 3.2.0). scikit-learn must stay below 1.10, because 1.10 removed the `penalty`
+(scikit-learn 1.9.1, xgboost 3.2.0), except the Decision Tree: Python 3.11, scikit-learn 1.9.1, numpy 2.4.6,
+pandas 3.1.1. scikit-learn must stay below 1.10, because 1.10 removed the `penalty`
 argument of `LogisticRegression` used in notebook 04a.
 
 To rebuild the processed data (optional, the files are already in the repo):
@@ -165,8 +168,8 @@ python build_processed.py
 
 To reproduce every result, run the first-version scripts from `src/models/` (`logistic_regression.py`,
 `logistic_regression_all_timeouts.py`, `random_forest.py`), then the notebooks from the `notebooks/` folder in this order
-(some notebooks read results of earlier ones): `01`, `04a`, `04b`, `02`, `06a`, `06b`. On a 4-core machine the model
-notebooks take about 20 to 35 minutes each.
+(some notebooks read results of earlier ones): `01`, `04a`, `04b`, `02_xgboost_model`, `06a`, `06b`, `02_decision_tree_model` (last, because it compares with every other model). On a 4-core machine the model
+notebooks take about 20 to 35 minutes each (the Decision Tree only a few minutes).
 
 ---
 
@@ -304,6 +307,39 @@ show how the 15s settings transfer:
   `min_fiat` and `min_biat` were missing from the earlier 21-feature files.
 - Shorter windows work better; 120s is the weakest (fewest training rows).
 
+### Decision Tree (Member 4: Sunera Nilwakke)
+
+- Notebook: `notebooks/02_decision_tree_model.ipynb` (markdown explanation in every section)
+- Results folder: `reports/results/decision_tree/` (`figures/`, `tables/`, `model/`, `best_params.json`, `tree_rules.txt`)
+- Uses all 23 numerical features, with no scaling (trees do not need it)
+- Tuning: `RandomizedSearchCV` (150 settings) with group-aware 5-fold CV, macro F1; learning curves and validation curves
+  (`max_depth`, `min_samples_leaf`, `ccp_alpha`). Permutation importance is measured on the training CV folds.
+- **Best settings:** `criterion="log_loss"`, `max_depth=25`, `min_samples_split=10`, `min_samples_leaf=2`, `max_features=0.7`,
+  `ccp_alpha=0`, no class weights
+
+| (14class, 15s) | Accuracy | Balanced acc. | Macro F1 | Weighted F1 | MCC |
+|---|---:|---:|---:|---:|---:|
+| Train | 0.923 | 0.898 | 0.897 | 0.923 | 0.914 |
+| 5-fold group CV | 0.809 | 0.765 | 0.767 ± 0.010 | 0.809 | |
+| Test (baseline, default settings) | 0.812 | 0.774 | 0.772 | 0.812 | 0.791 |
+| **Test (tuned)** | **0.803** | **0.752** | **0.754** | **0.803** | **0.781** |
+
+| Timeout (15s settings) | Test accuracy | Test macro F1 | Test MCC |
+|---|---:|---:|---:|
+| 15s | 0.803 | 0.754 | 0.781 |
+| 30s | 0.794 | 0.746 | 0.768 |
+| 60s | 0.770 | 0.720 | 0.742 |
+| 120s | 0.760 | 0.704 | 0.716 |
+
+**Key findings**
+
+- The tuned tree is better in CV (0.767 vs 0.756) and half the size (1,051 vs 2,015 leaves), but the default tree scores higher on the
+  test set (0.772 vs 0.754). The tuned tree is kept because settings are chosen by CV only, never by the test set.
+- It beats tuned Logistic Regression (0.593) clearly, but stays below the other non-linear models (0.827 to 0.846): one tree has
+  high variance, which Random Forest and XGBoost reduce by combining many trees.
+- Most important features (permutation, training CV folds): `std_fiat`, `flowBytesPerSecond`, `mean_biat`, `min_biat`, `mean_flowiat`.
+- An earlier version used 21 features with the wrong column names: CV macro F1 0.749, test 0.727.
+
 ### Random Forest (Member 3: Heshan Warnasiri)
 
 - Notebook: `notebooks/06a_random_forest.ipynb` (plain-English explanation above every step)
@@ -388,6 +424,7 @@ Training takes about 3 s; prediction 0.31 ms per flow (5,883 support vectors = 4
 | Logistic Regression (log1p, tuned) | Member 2 (Chandima Wanasinghe) | 0.659 | 0.593 | 0.579 | 0.619 | 0.583 |
 | ANN / MLP (tuned) | Member 2 (Chandima Wanasinghe) | 0.863 | 0.827 | 0.821 | 0.847 | 0.829 |
 | **XGBoost (tuned)** | Member 4 (Sunera Nilwakke) | **0.881** | **0.846** | **0.840** | **0.867** | **0.847** |
+| Decision Tree (tuned) | Member 4 (Sunera Nilwakke) | 0.803 | 0.754 | 0.752 | 0.781 | 0.767 |
 | Random Forest (tuned) | Member 3 (Heshan Warnasiri) | 0.865 | 0.828 | 0.821 | 0.850 | 0.835 |
 | SVM, RBF (tuned) | Member 3 (Heshan Warnasiri) | 0.861 | 0.828 | 0.828 | 0.845 | 0.834 |
 
@@ -398,10 +435,11 @@ Macro F1 on every timeout (each model uses its 15s settings on the other timeout
 | Logistic Regression (tuned) | 0.593 | 0.531 | 0.486 | 0.517 |
 | ANN / MLP | 0.827 | 0.824 | 0.784 | 0.738 |
 | XGBoost | 0.846 | 0.835 | 0.822 | 0.806 |
+| Decision Tree | 0.754 | 0.746 | 0.720 | 0.704 |
 | Random Forest | 0.828 | 0.821 | 0.809 | 0.788 |
 | SVM | 0.828 | 0.828 | 0.801 | 0.785 |
 
-**How to compare fairly:** XGBoost, the MLP, the SVM, Logistic Regression and the tuned Random Forest were all tuned with
+**How to compare fairly:** XGBoost, the Decision Tree, the MLP, the SVM, Logistic Regression and the tuned Random Forest were all tuned with
 the same group-aware 5-fold CV on the training set and use the same test set. The first-version Logistic Regression and
 Random Forest rows use fixed settings without tuning. Differences of about 0.01 macro F1 are about the size of the CV
 standard deviation (0.003 to 0.011).
@@ -431,7 +469,7 @@ standard deviation (0.003 to 0.011).
   (0.847 vs 0.829 to 0.835), which is larger than the CV standard deviations (0.003 to 0.011). It also has the best accuracy,
   balanced accuracy and MCC. Random Forest, SVM and MLP are very close to each other; the MLP has the smallest train/test gap.
 - **No leakage, honest scores.** All tuning used group-aware 5-fold CV on the training set only, and every model's CV and
-  test scores agree within about 0.01. Because near-duplicate flows from the same session can still be on both sides of the
+  test scores agree within about 0.015. Because near-duplicate flows from the same session can still be on both sides of the
   split (no session ID exists), all test scores are probably slightly optimistic, for every model in the same way.
 - **The same mistakes appear in every non-linear model.** `BROWSING` ↔ `VPN-BROWSING`, `VPN-CHAT` ↔ `VPN-FT` and `VPN-BROWSING` ↔ `VPN-CHAT`
   are the most confused pairs. The VPN changes the content more than the timing, so this is a limit of the time-based features.
