@@ -122,7 +122,6 @@ ML-Traffic-Classification/
 ├── reports/
 │   ├── class_distributions.csv
 │   ├── dataset_audit_summary.csv
-│   ├── member3_viva_questions.md
 │   └── results/                   one folder per model
 │       ├── logistic_regression/   tuned LR; first_version/ = first untuned scripts
 │       ├── ann_mlp/
@@ -378,8 +377,6 @@ Training takes about 3 s; prediction 0.31 ms per flow (5,883 support vectors = 4
 - Test macro F1 0.828 matches CV (0.834). The SVM and the Random Forest have the same test macro F1; the SVM has the higher balanced accuracy (0.828 vs 0.821), the forest the higher accuracy and MCC. Both are below XGBoost (0.846).
 - Same hardest pairs as the other models: `BROWSING` ↔ `VPN-BROWSING` (83), `VPN-BROWSING` ↔ `VPN-CHAT` (40), `VPN-CHAT` ↔ `VPN-FT` (33).
 - Cost: needs scaling, slower prediction than trees, and the grid search on full data is expensive (hence the 30% coarse stage).
-
-Likely examiner questions with answers: `reports/member3_viva_questions.md`.
 
 ### _(Model name)_ (Member 4)
 
