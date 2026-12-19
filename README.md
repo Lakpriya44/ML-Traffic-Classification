@@ -11,11 +11,10 @@ Each team member trains and evaluates models on the same processed data, so all 
 
 | Member | Name | GitHub | Responsibility | Status |
 |---|---|---|---|---|
-| Member 1 | _(add name)_ | _(add handle)_ | Data inspection, cleaning and processed train/test files | Done |
-| Member 2 | _(add name)_ | _(add handle)_ | Logistic Regression + ANN (MLP) | Done |
-| Member 3 | _(add name)_ | _(add handle)_ | XGBoost, Random Forest, SVM | Done |
-| Member 4 | _(add name)_ | _(add handle)_ | _(add model)_ | _(add status)_ |
-| Member 5 | _(add name)_ | _(add handle)_ | _(add model)_ | _(add status)_ |
+| Member 1 | Denuwan Lakpriya | [@Lakpriya44](https://github.com/Lakpriya44) | Data inspection, cleaning and processed train/test files | Done |
+| Member 2 | _(add name)_ | [@eg20235941](https://github.com/eg20235941) | Logistic Regression + ANN (MLP) | Done |
+| Member 3 | Heshan Warnasiri | [@Heshan16789](https://github.com/Heshan16789) | Random Forest, SVM | Done |
+| Member 4 | Sunera Nilwakke | [@SsBucci](https://github.com/SsBucci) | XGBoost | Done |
 
 > Each member: please fill in your own row and your own section below.
 
@@ -114,7 +113,7 @@ ML-Traffic-Classification/
 │   └── processed/                 train/test CSV files for every timeout and task (23 features)
 ├── notebooks/
 │   ├── 01_dataset_inspection.ipynb   raw data checks and the column-name evidence (Member 1)
-│   ├── 02_xgboost_model.ipynb        XGBoost (Member 3)
+│   ├── 02_xgboost_model.ipynb        XGBoost (Member 4)
 │   ├── 04a_logistic_regression.ipynb Logistic Regression (Member 2)
 │   ├── 04b_ann_mlp.ipynb             ANN / MLP (Member 2)
 │   ├── 06a_random_forest.ipynb       Random Forest (Member 3)
@@ -250,7 +249,7 @@ so the results can be compared directly. The main development dataset is **14cla
 - Accuracy (0.863) and macro F1 (0.827) are close and MCC is 0.847, so the score is not driven only by the big classes.
 - Most confused pairs: BROWSING ↔ VPN-BROWSING, VPN-BROWSING ↔ VPN-CHAT, VPN-CHAT ↔ VPN-FT. 15s is the best timeout, 120s the weakest.
 
-### XGBoost (Member 3)
+### XGBoost (Member 4)
 
 - Notebook: `notebooks/02_xgboost_model.ipynb` (markdown explanation in every section)
 - Results folder: `reports/results/xgboost/` (`figures/`, `tables/`, `model/`, `best_params.json`)
@@ -378,32 +377,6 @@ Training takes about 3 s; prediction 0.31 ms per flow (5,883 support vectors = 4
 - Same hardest pairs as the other models: `BROWSING` ↔ `VPN-BROWSING` (83), `VPN-BROWSING` ↔ `VPN-CHAT` (40), `VPN-CHAT` ↔ `VPN-FT` (33).
 - Cost: needs scaling, slower prediction than trees, and the grid search on full data is expensive (hence the 30% coarse stage).
 
-### _(Model name)_ (Member 4)
-
-- Notebook / script: _(add path)_
-- Results folder: _(add path)_
-- Method: _(tuning, cross validation, etc.)_
-
-| | Accuracy | Macro F1 | Balanced acc. | MCC |
-|---|---:|---:|---:|---:|
-| CV | | | | |
-| Test | | | | |
-
-_(Add your notes and conclusions here.)_
-
-### _(Model name)_ (Member 5)
-
-- Notebook / script: _(add path)_
-- Results folder: _(add path)_
-- Method: _(tuning, cross validation, etc.)_
-
-| | Accuracy | Macro F1 | Balanced acc. | MCC |
-|---|---:|---:|---:|---:|
-| CV | | | | |
-| Test | | | | |
-
-_(Add your notes and conclusions here.)_
-
 ---
 
 ## Model comparison (14class, 15s, test set)
@@ -414,11 +387,9 @@ _(Add your notes and conclusions here.)_
 | Logistic Regression (first version, balanced) | Member 2 | 0.431 | 0.348 | 0.403 | 0.387 | |
 | Logistic Regression (log1p, tuned) | Member 2 | 0.659 | 0.593 | 0.579 | 0.619 | 0.583 |
 | ANN / MLP (tuned) | Member 2 | 0.863 | 0.827 | 0.821 | 0.847 | 0.829 |
-| **XGBoost (tuned)** | Member 3 | **0.881** | **0.846** | **0.840** | **0.867** | **0.847** |
+| **XGBoost (tuned)** | Member 4 | **0.881** | **0.846** | **0.840** | **0.867** | **0.847** |
 | Random Forest (tuned) | Member 3 | 0.865 | 0.828 | 0.821 | 0.850 | 0.835 |
 | SVM, RBF (tuned) | Member 3 | 0.861 | 0.828 | 0.828 | 0.845 | 0.834 |
-| _(add model)_ | Member 4 | | | | | |
-| _(add model)_ | Member 5 | | | | | |
 
 Macro F1 on every timeout (each model uses its 15s settings on the other timeouts):
 
@@ -447,7 +418,7 @@ standard deviation (0.003 to 0.011).
 - Report at least: accuracy, macro F1, balanced accuracy, MCC.
 - Save results in your own folder: `reports/results/<model_name>/` (saved models in a `model/` subfolder; they are not committed).
 - If a model is tuned on 15s only, say so when you report the other timeouts.
-- Work on your own branch (for example `member4-<model>`) and open a pull request into `main`.
+- Work on your own branch (for example `member<N>-<model>`) and open a pull request into `main`.
 
 ---
 
@@ -493,7 +464,7 @@ and documents were re-run or rewritten.
 | XGBoost timeout table called "tuned" for every timeout | The settings are tuned on 15s only; the notebook and README now say so |
 | README compared XGBoost with the untuned first Logistic Regression only (the "2.4x" claim) | Comparisons now use the tuned Logistic Regression (log1p, scaled, tuned with group CV) |
 | Results in several places (`results/random_forest/`, `reports/figures/`, loose `reports/results/logreg_*.csv`, `artifacts/models/`) | Every model writes to `reports/results/<model>/`; first versions are in `first_version/` subfolders |
-| Member labels for Random Forest were unclear and RF was missing from the model table | Member 3 = XGBoost, Random Forest and SVM; all models are in the comparison table |
+| Member labels for Random Forest were unclear and RF was missing from the model table | Member 3 = Random Forest and SVM, Member 4 = XGBoost; all models are in the comparison table |
 | `notebooks/01_dataset_inspection.ipynb` and `data/README.md` were empty | Both written |
 | `requirements.txt` had no versions | Exact versions pinned |
 | `min_flowiat` values below -1 were not documented | Counted and documented (kept unchanged) |

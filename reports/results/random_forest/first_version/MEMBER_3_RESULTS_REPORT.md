@@ -2,7 +2,7 @@
 
 > This is the **first version** of the Random Forest (fixed settings, no tuning), kept as the baseline.
 > The tuned Random Forest is in `notebooks/06a_random_forest.ipynb` and `reports/results/random_forest/`.
-> Member 3 also built the XGBoost (`notebooks/02_xgboost_model.ipynb`) and SVM (`notebooks/06b_svm.ipynb`) models.
+> Member 3 also built the SVM (`notebooks/06b_svm.ipynb`). XGBoost (`notebooks/02_xgboost_model.ipynb`) is Member 4's model.
 > Script: `src/models/random_forest.py`; outputs in this folder. All numbers below were re-run on the corrected
 > 23-feature processed files.
 
