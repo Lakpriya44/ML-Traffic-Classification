@@ -3,7 +3,7 @@
 Machine learning project to classify network traffic into application types using **time-based flow features**,
 and to tell apart **normal** traffic from traffic sent through a **VPN**.
 
-Each team member trains and evaluates models on the same processed data, so all models can be compared fairly.
+Four team members built the models on the same processed data, features, split and metrics, so all models can be compared fairly.
 
 ---
 
@@ -12,11 +12,9 @@ Each team member trains and evaluates models on the same processed data, so all 
 | Member | Name | GitHub | Responsibility | Status |
 |---|---|---|---|---|
 | Member 1 | Denuwan Lakpriya | [@Lakpriya44](https://github.com/Lakpriya44) | Data inspection, cleaning and processed train/test files | Done |
-| Member 2 | _(add name)_ | [@eg20235941](https://github.com/eg20235941) | Logistic Regression + ANN (MLP) | Done |
+| Member 2 | Chandima Wanasinghe | [@eg20235941](https://github.com/eg20235941) | Logistic Regression + ANN (MLP) | Done |
 | Member 3 | Heshan Warnasiri | [@Heshan16789](https://github.com/Heshan16789) | Random Forest, SVM | Done |
 | Member 4 | Sunera Nilwakke | [@SsBucci](https://github.com/SsBucci) | XGBoost | Done |
-
-> Each member: please fill in your own row and your own section below.
 
 ---
 
@@ -57,7 +55,7 @@ An earlier version of this project kept only the 21 names that appear in both he
 files and the 60s files then held different physical features, and some feature-importance names were wrong.
 All processed data and every model below were rebuilt with the 23 correct features (see [Corrections](#corrections)).
 
-### Data preparation (Member 1)
+### Data preparation (Member 1: Denuwan Lakpriya)
 
 Done by `src/build_processed.py`. The original ARFF files are never changed.
 
@@ -133,6 +131,8 @@ ML-Traffic-Classification/
 │   ├── common/evaluation.py       shared metrics, CV splitter and plots
 │   ├── preprocessing/             dataset audit
 │   ├── investigations/            data quality checks
+│   ├── inspect_dataset.py, analyze_class_distribution.py, diagnose_arff.py,
+│   │   duplicate_policy_check.py, test_60s_in_memory.py   early inspection and check scripts (Member 1)
 │   └── models/                    model scripts and helpers
 ├── scripts/
 │   ├── check_no_ai_mentions.sh    keyword check used by the workflow and the hook
@@ -175,7 +175,7 @@ notebooks take about 20 to 35 minutes each.
 All models use the same processed files from `data/processed/`, the same 23 features and the same metrics,
 so the results can be compared directly. The main development dataset is **14class, 15s**.
 
-### Logistic Regression (Member 2)
+### Logistic Regression (Member 2: Chandima Wanasinghe)
 
 - Notebook: `notebooks/04a_logistic_regression.ipynb` (plain-English explanation above every step)
 - Results folder: `reports/results/logistic_regression/` (metrics summary, per-class report, confusion matrices,
@@ -214,7 +214,7 @@ so the results can be compared directly. The main development dataset is **14cla
   (MAIL, CHAT, VPN-P2P, VPN-CHAT) are weak. `class_weight="balanced"` raised recall on small classes but lowered macro F1 by about 0.02.
 - Most confused pairs: BROWSING ↔ VPN-BROWSING, VOIP ↔ VPN-VOIP, VPN-CHAT ↔ VPN-FT. 15s is the best timeout.
 
-### ANN, MLP (Member 2)
+### ANN, MLP (Member 2: Chandima Wanasinghe)
 
 - Notebook: `notebooks/04b_ann_mlp.ipynb` (plain-English explanation above and below every step)
 - Results folder: `reports/results/ann_mlp/` (metrics summary, per-class report, confusion matrices, tuning results,
@@ -249,7 +249,7 @@ so the results can be compared directly. The main development dataset is **14cla
 - Accuracy (0.863) and macro F1 (0.827) are close and MCC is 0.847, so the score is not driven only by the big classes.
 - Most confused pairs: BROWSING ↔ VPN-BROWSING, VPN-BROWSING ↔ VPN-CHAT, VPN-CHAT ↔ VPN-FT. 15s is the best timeout, 120s the weakest.
 
-### XGBoost (Member 4)
+### XGBoost (Member 4: Sunera Nilwakke)
 
 - Notebook: `notebooks/02_xgboost_model.ipynb` (markdown explanation in every section)
 - Results folder: `reports/results/xgboost/` (`figures/`, `tables/`, `model/`, `best_params.json`)
@@ -304,7 +304,7 @@ show how the 15s settings transfer:
   `min_fiat` and `min_biat` were missing from the earlier 21-feature files.
 - Shorter windows work better; 120s is the weakest (fewest training rows).
 
-### Random Forest (Member 3)
+### Random Forest (Member 3: Heshan Warnasiri)
 
 - Notebook: `notebooks/06a_random_forest.ipynb` (plain-English explanation above every step)
 - Results: `reports/results/random_forest/` (first fixed-settings version: `src/models/random_forest.py`,
@@ -338,7 +338,7 @@ show how the 15s settings transfer:
 - Hardest pairs: `BROWSING` ↔ `VPN-BROWSING` (73 test flows), `VPN-BROWSING` ↔ `VPN-CHAT` (39), `VPN-CHAT` ↔ `VPN-FT` (39). Top features (permutation): `flowBytesPerSecond`, `min_biat`, `min_flowiat`, `min_fiat`, `duration`.
 - The learning curve flattens over the last step, so better features would probably help more than more tuning; 120s (fewest rows) is the weakest timeout.
 
-### SVM (Member 3)
+### SVM (Member 3: Heshan Warnasiri)
 
 - Notebook: `notebooks/06b_svm.ipynb`
 - Results: `reports/results/svm/`
@@ -383,13 +383,13 @@ Training takes about 3 s; prediction 0.31 ms per flow (5,883 support vectors = 4
 
 | Model | Member | Accuracy | Macro F1 | Balanced acc. | MCC | CV macro F1 |
 |---|---|---:|---:|---:|---:|---:|
-| Logistic Regression (first version, baseline) | Member 2 | 0.475 | 0.297 | 0.306 | 0.406 | |
-| Logistic Regression (first version, balanced) | Member 2 | 0.431 | 0.348 | 0.403 | 0.387 | |
-| Logistic Regression (log1p, tuned) | Member 2 | 0.659 | 0.593 | 0.579 | 0.619 | 0.583 |
-| ANN / MLP (tuned) | Member 2 | 0.863 | 0.827 | 0.821 | 0.847 | 0.829 |
-| **XGBoost (tuned)** | Member 4 | **0.881** | **0.846** | **0.840** | **0.867** | **0.847** |
-| Random Forest (tuned) | Member 3 | 0.865 | 0.828 | 0.821 | 0.850 | 0.835 |
-| SVM, RBF (tuned) | Member 3 | 0.861 | 0.828 | 0.828 | 0.845 | 0.834 |
+| Logistic Regression (first version, baseline) | Member 2 (Chandima Wanasinghe) | 0.475 | 0.297 | 0.306 | 0.406 | |
+| Logistic Regression (first version, balanced) | Member 2 (Chandima Wanasinghe) | 0.431 | 0.348 | 0.403 | 0.387 | |
+| Logistic Regression (log1p, tuned) | Member 2 (Chandima Wanasinghe) | 0.659 | 0.593 | 0.579 | 0.619 | 0.583 |
+| ANN / MLP (tuned) | Member 2 (Chandima Wanasinghe) | 0.863 | 0.827 | 0.821 | 0.847 | 0.829 |
+| **XGBoost (tuned)** | Member 4 (Sunera Nilwakke) | **0.881** | **0.846** | **0.840** | **0.867** | **0.847** |
+| Random Forest (tuned) | Member 3 (Heshan Warnasiri) | 0.865 | 0.828 | 0.821 | 0.850 | 0.835 |
+| SVM, RBF (tuned) | Member 3 (Heshan Warnasiri) | 0.861 | 0.828 | 0.828 | 0.845 | 0.834 |
 
 Macro F1 on every timeout (each model uses its 15s settings on the other timeouts):
 
@@ -408,7 +408,7 @@ standard deviation (0.003 to 0.011).
 
 ---
 
-## Evaluation rules (please follow for new models)
+## Evaluation rules (followed by every model; please keep them for new work)
 
 - Use the files in `data/processed/` only. Do not re-split the data.
 - Use all 23 features and the `label` column as the target (`load_split()` in `src/common/evaluation.py` does this).
@@ -418,13 +418,11 @@ standard deviation (0.003 to 0.011).
 - Report at least: accuracy, macro F1, balanced accuracy, MCC.
 - Save results in your own folder: `reports/results/<model_name>/` (saved models in a `model/` subfolder; they are not committed).
 - If a model is tuned on 15s only, say so when you report the other timeouts.
-- Work on your own branch (for example `member<N>-<model>`) and open a pull request into `main`.
+- Work on your own branch and open a pull request into `main` (the keyword check below must pass).
 
 ---
 
 ## Conclusion
-
-_(Draft, to be checked by the team after all models are finished.)_
 
 - **Non-linear models win clearly.** On 14class, 15s, XGBoost (test macro F1 0.846), Random Forest (0.828), SVM with RBF
   kernel (0.828) and ANN / MLP (0.827) are all far above tuned Logistic Regression (0.593). The class boundaries in the 23
