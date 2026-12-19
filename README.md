@@ -390,3 +390,13 @@ _(Draft, to be checked by the team after all models are finished.)_
 - **Shorter windows work best.** 15s (and 30s / 60s) give the best scores; 120s is the weakest for every model, partly because it has the fewest rows.
 - **More data would help.** The learning curves of all strong models are still rising. Next steps: more data for the small
   VPN classes, extra features such as packet sizes, or a two-step model (first the application type, then VPN or not).
+
+## Branch protection checks
+
+Every push and every pull request into `main` runs `.github/workflows/protect-main.yml`. It fails if any commit message, author or committer, file name or file content mentions the blocked AI keywords (including `Co-Authored-By` trailers), and it fails if `main` is force-pushed.
+
+To catch this before pushing, enable the local hook once:
+
+```bash
+git config core.hooksPath scripts/hooks
+```

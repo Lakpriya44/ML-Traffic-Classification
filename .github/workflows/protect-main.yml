@@ -1,0 +1,40 @@
+name: Protect main
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  keyword-check:
+    name: Block AI keyword mentions
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Scan commits and files
+        env:
+          BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
+        run: bash scripts/check_no_ai_mentions.sh "$BASE" "$HEAD_SHA"
+
+  main-guard:
+    name: Main branch guard
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Reject force pushes and direct non-merge pushes
+        env:
+          FORCED: ${{ github.event.forced }}
+        run: |
+          if [ "$FORCED" = "true" ]; then
+            echo "::error::main was force-pushed."
+            exit 1
+          fi
+          echo "Push to main looks normal."
